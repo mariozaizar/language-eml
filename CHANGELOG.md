@@ -1,5 +1,13 @@
 # Change Log
 
+## [v1.4.2](https://github.com/mariozaizar/language-eml/tree/v1.4.2) (2026-11-29)
+[Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.4.1...v1.4.2)
+
+**Security & Documentation:**
+
+- Add official open-source security policy in [`SECURITY.md`](SECURITY.md) covering supported versions, confidential vulnerability reporting channels, and response timelines [\#46](https://github.com/mariozaizar/language-eml/pull/46) ([mariozaizar](https://github.com/mariozaizar))
+- Reference security policy in [`README.md`](README.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md) [\#46](https://github.com/mariozaizar/language-eml/pull/46) ([mariozaizar](https://github.com/mariozaizar))
+
 ## [v1.4.1](https://github.com/mariozaizar/language-eml/tree/v1.4.1) (2026-11-29)
 [Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.4.0...v1.4.1)
 

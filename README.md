@@ -36,4 +36,4 @@ Adds syntax highlighting, snippets, shortcuts, and commands to Email files in At
 
 ## Development
 
-Contributions are greatly appreciated. Please follow our [Contributing Guide](CONTRIBUTING.md) and [Release Process](RELEASE.md).
+Contributions are greatly appreciated. Please follow our [Contributing Guide](CONTRIBUTING.md) and [Release Process](RELEASE.md). For security vulnerabilities, please consult our [Security Policy](SECURITY.md).

@@ -74,6 +74,12 @@ In your editor, open the Command Palette (<kbd>Cmd</kbd>/<kbd>Ctrl</kbd> + <kbd>
 
 ---
 
+## Security Vulnerabilities
+
+If you discover or suspect a security vulnerability, please do not open a public issue. Please follow our confidential reporting process outlined in [SECURITY.md](SECURITY.md).
+
+---
+
 ## Release Process
 
 For versioning conventions, automated GitHub Actions release workflows, and changelog management, see [RELEASE.md](RELEASE.md).
