@@ -22,7 +22,7 @@
     "atom": ">0.50.0",
     "node": "*"
   },
-  "homepage": "https://github.com/mariozaizar/language-eml",
+  "homepage": "https://packages.pulsar-edit.dev/packages/language-eml",
   "keywords": [
     "pulsar",
     "pulsar-package",
