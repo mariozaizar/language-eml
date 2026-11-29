@@ -1,5 +1,16 @@
 # Change Log
 
+## [v1.4.5](https://github.com/mariozaizar/language-eml/tree/v1.4.5) (2026-11-29)
+[Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.4.4...v1.4.5)
+
+**Bug Fixes & Compatibility:**
+
+- Fix `ERR_REQUIRE_ESM` package crash on Pulsar startup by pinning `windows-1251` to CommonJS release `^1.1.0` [\#50](https://github.com/mariozaizar/language-eml/pull/50) ([mariozaizar](https://github.com/mariozaizar))
+- Add safe import and native `TextDecoder('windows-1251')` fallback in `lib/language-eml.coffee` [\#50](https://github.com/mariozaizar/language-eml/pull/50) ([mariozaizar](https://github.com/mariozaizar))
+- Add `utf8` explicitly to `dependencies` in `package.json` [\#50](https://github.com/mariozaizar/language-eml/pull/50) ([mariozaizar](https://github.com/mariozaizar))
+- Configure Dependabot to ignore major bumps on `windows-1251` that drop CommonJS support [\#50](https://github.com/mariozaizar/language-eml/pull/50) ([mariozaizar](https://github.com/mariozaizar))
+- Add automated decoder test suite in `spec/decoders.test.js` validating CommonJS loading and Quoted-Printable decoding [\#50](https://github.com/mariozaizar/language-eml/pull/50) ([mariozaizar](https://github.com/mariozaizar))
+
 ## [v1.4.4](https://github.com/mariozaizar/language-eml/tree/v1.4.4) (2026-11-29)
 [Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.4.3...v1.4.4)
 

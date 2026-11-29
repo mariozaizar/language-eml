@@ -5,8 +5,13 @@ EMLView = require './language-eml-view'
 # External
 url = require 'url'
 utf8 = require 'utf8'
-windows1251 = require 'windows-1251'
 quotedPrintable = require 'quoted-printable'
+
+windows1251 = null
+try
+  windows1251 = require 'windows-1251'
+catch
+  windows1251 = null
 
 AtomPanelView = null
 
@@ -112,7 +117,16 @@ module.exports =
       text = utf8.decode(text)
     catch error
       log "Can't decode using UTF8, trying with Windows1251. Error was: #{error.reason}"
-      text = windows1251.decode(text)
+      if windows1251?.decode
+        try
+          return windows1251.decode(text)
+        catch
+          # fallback to native TextDecoder below
+      if typeof TextDecoder != 'undefined'
+        try
+          decoder = new TextDecoder('windows-1251')
+          bytes = new Uint8Array(text.split('').map((c) -> c.charCodeAt(0)))
+          return decoder.decode(bytes)
 
     text
 
