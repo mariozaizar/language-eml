@@ -9,6 +9,7 @@
 - Implement linear white-space collapsing between adjacent RFC 2047 encoded-words per RFC 2047 §6.2 [\#52](https://github.com/mariozaizar/language-eml/pull/52) ([mariozaizar](https://github.com/mariozaizar))
 - Enhance Quoted-Printable and Base64 decoding (`language-eml:quoted-printable-decode`, `language-eml:base64-decode`) with MIME `Content-Type` charset detection from preceding buffer headers and editor encoding fallbacks [\#52](https://github.com/mariozaizar/language-eml/pull/52) ([mariozaizar](https://github.com/mariozaizar))
 - Add dedicated `lib/decoders.js` module with strict non-backtracking, ReDoS-safe linear regex evaluations (< 5ms) and unit test coverage in `spec/decoders.test.js` [\#52](https://github.com/mariozaizar/language-eml/pull/52) ([mariozaizar](https://github.com/mariozaizar))
+- Add explicit branch protection rules in `AGENTS.md` and `.github/copilot-instructions.md` forbidding AI agents from pushing directly or merging PRs into default branch (`master`) [\#52](https://github.com/mariozaizar/language-eml/pull/52) ([mariozaizar](https://github.com/mariozaizar))
 
 ## [v1.4.6](https://github.com/mariozaizar/language-eml/tree/v1.4.6) (2026-11-29)
 [Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.4.5...v1.4.6)
