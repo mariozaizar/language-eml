@@ -3,6 +3,9 @@
     "url": "https://github.com/mariozaizar/language-eml/issues"
   },
   "main": "./lib/language-eml",
+  "scripts": {
+    "test": "node --test spec/*.test.js"
+  },
   "dependencies": {
     "atom-space-pen-views": "^2.0.5",
     "quoted-printable": "^1.0.1",
