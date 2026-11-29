@@ -1,6 +1,7 @@
 # Atom & Internal
 {CompositeDisposable} = require 'atom'
 EMLView = require './language-eml-view'
+decoders = require './decoders'
 
 # External
 url = require 'url'
@@ -106,51 +107,25 @@ module.exports =
         selectedText = editor.getSelectedText()
 
       log "Selected text:\n#{selectedText}"
-      newText = converter(selectedText)
+      newText = converter(selectedText, editor)
 
       log "Finished"
       editor.insertText(newText, {'select': true})
 
-  quotedPrintableDecode: (text) ->
-    text = quotedPrintable.decode(text)
-    try
-      text = utf8.decode(text)
-    catch error
-      log "Can't decode using UTF8, trying with Windows1251. Error was: #{error.reason}"
-      if windows1251?.decode
-        try
-          return windows1251.decode(text)
-        catch
-          # fallback to native TextDecoder below
-      if typeof TextDecoder != 'undefined'
-        try
-          decoder = new TextDecoder('windows-1251')
-          bytes = new Uint8Array(text.split('').map((c) -> c.charCodeAt(0)))
-          return decoder.decode(bytes)
-
-    text
+  quotedPrintableDecode: (text, editor) ->
+    decoders.quotedPrintableDecode(text, editor)
 
   quotedPrintableEncode: (text) ->
     quotedPrintable.encode(utf8.encode(text))
 
-  base64Decode: (text) ->
-    new Buffer(text, 'base64').toString('utf8')
+  base64Decode: (text, editor) ->
+    decoders.base64Decode(text, editor)
 
   base64Encode: (text) ->
     new Buffer(text).toString('base64')
 
   decodeEncodedWords: (text) ->
-    allEncodedWords = text.match(/=\?utf-8\?B\?(.*)\?=/g)
-    log("Encoded-Words: #{allEncodedWords}")
-
-    if allEncodedWords
-      for element, i in allEncodedWords
-        log("#{i}.- #{element}")
-        elementMatch = element.match(/=\?utf-8\?B\?(.*)\?=/)
-        decodedElement = new Buffer(elementMatch[1], 'base64').toString('utf8')
-        text = text.replace(element, decodedElement)
-
-      text
+    decoders.decodeEncodedWords(text)
 
 #################################################################
 # Helper functions

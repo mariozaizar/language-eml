@@ -1,5 +1,15 @@
 # Change Log
 
+## [v1.5.0](https://github.com/mariozaizar/language-eml/tree/v1.5.0) (2026-11-29)
+[Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.4.6...v1.5.0)
+
+**New Features & Standards Conformance:**
+
+- Add comprehensive RFC 2047 Encoded-Words decoding (`language-eml:encoded-words-decode`) supporting Base64 (`B`) and Quoted-Printable (`Q`) encodings across non-UTF-8 character sets (`windows-1251`, `iso-8859-*`, `koi8-r`, `shift_jis`, etc.) via native `TextDecoder` [\#52](https://github.com/mariozaizar/language-eml/pull/52) ([mariozaizar](https://github.com/mariozaizar))
+- Implement linear white-space collapsing between adjacent RFC 2047 encoded-words per RFC 2047 §6.2 [\#52](https://github.com/mariozaizar/language-eml/pull/52) ([mariozaizar](https://github.com/mariozaizar))
+- Enhance Quoted-Printable and Base64 decoding (`language-eml:quoted-printable-decode`, `language-eml:base64-decode`) with MIME `Content-Type` charset detection from preceding buffer headers and editor encoding fallbacks [\#52](https://github.com/mariozaizar/language-eml/pull/52) ([mariozaizar](https://github.com/mariozaizar))
+- Add dedicated `lib/decoders.js` module with strict non-backtracking, ReDoS-safe linear regex evaluations (< 5ms) and unit test coverage in `spec/decoders.test.js` [\#52](https://github.com/mariozaizar/language-eml/pull/52) ([mariozaizar](https://github.com/mariozaizar))
+
 ## [v1.4.6](https://github.com/mariozaizar/language-eml/tree/v1.4.6) (2026-11-29)
 [Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.4.5...v1.4.6)
 
