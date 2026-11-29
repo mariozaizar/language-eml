@@ -23,8 +23,8 @@ If applicable, add screenshots to help explain your problem.
 
 **Environment (please complete the following information):**
  - OS: [e.g. macOS 14, Ubuntu 22.04, Windows 11]
- - Editor: [e.g. Atom, Pulsar]
- - Editor Build/Version: [e.g. Atom 1.63.1, Pulsar 1.120]
+ - Editor: [e.g. Pulsar, Atom]
+ - Editor Build/Version: [e.g. Pulsar 1.120, Atom 1.63.1]
  - Color Scheme / Theme: [e.g. One Dark, Solarized]
 
 **Additional context**

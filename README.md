@@ -1,5 +1,6 @@
 ![social](https://raw.githubusercontent.com/mariozaizar/language-eml/master/demo/social.png)
 
+[![Pulsar package](https://img.shields.io/badge/Pulsar-language--eml-5942f4?style=flat-square)](https://packages.pulsar-edit.dev/packages/language-eml)
 [![GitHub release](https://img.shields.io/github/v/release/mariozaizar/language-eml?include_prereleases&style=flat-square)](https://github.com/mariozaizar/language-eml/releases)
 [![CI Status](https://img.shields.io/github/actions/workflow/status/mariozaizar/language-eml/codeql-analysis.yml?branch=master&label=CodeQL&style=flat-square)](https://github.com/mariozaizar/language-eml/actions)
 [![GitHub issues](https://img.shields.io/github/issues/mariozaizar/language-eml.svg?style=flat-square)](https://github.com/mariozaizar/language-eml/issues)
@@ -7,7 +8,7 @@
 
 # Language-eml
 
-Email support for **Atom** and **Pulsar** text editors, created by [@mariozaizar](https://about.me/mariozaizar).
+Email support for **Pulsar** and **Atom** (legacy) text editors, created by [@mariozaizar](https://about.me/mariozaizar).
 
 Supports `.eml`, `.msg`, `.mbx`, and `.mbox` files.
 
@@ -41,16 +42,19 @@ Supports `.eml`, `.msg`, `.mbx`, and `.mbox` files.
 
 1. Open **Settings** / **Preferences** (<kbd>Cmd</kbd>/<kbd>Ctrl</kbd> + <kbd>,</kbd>).
 2. Navigate to **Install** and search for `language-eml`.
-3. Or install via terminal:
+3. Or install via terminal using the Pulsar Package Manager (`ppm`):
    ```bash
    ppm install language-eml
    ```
 
-### Atom
+### Atom (Legacy / Archived)
+
+> [!NOTE]
+> GitHub officially sunset Atom on December 15, 2022. `language-eml` remains backwards-compatible with legacy Atom installations, but ongoing development and community support are focused on [Pulsar](https://pulsar-edit.dev).
 
 1. Open **Settings** / **Preferences** (<kbd>Cmd</kbd>/<kbd>Ctrl</kbd> + <kbd>,</kbd>).
 2. Navigate to **Install** and search for `language-eml`.
-3. Or install via terminal:
+3. Or install via terminal using the Atom Package Manager (`apm`):
    ```bash
    apm install language-eml
    ```
@@ -73,9 +77,10 @@ Contributions are greatly appreciated. Please follow our [Contributing Guide](CO
 
 ## Links
 
+* Pulsar Package Registry: [packages.pulsar-edit.dev/packages/language-eml](https://packages.pulsar-edit.dev/packages/language-eml)
 * Email on Sublime Text & bat: [email.sublime-syntax](https://github.com/mariozaizar/email.sublime-syntax)
 * Email on TextMate: [eml-tmLanguage](https://github.com/mariozaizar/eml-tmLanguage)
-* Email on Atom & Pulsar: [language-eml](https://github.com/mariozaizar/language-eml)
+* Email on Pulsar & Atom: [language-eml](https://github.com/mariozaizar/language-eml)
 * Security Policy: [SECURITY.md](SECURITY.md)
 * Contributing Guide: [CONTRIBUTING.md](CONTRIBUTING.md)
 * Code of Conduct: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)

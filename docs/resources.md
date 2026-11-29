@@ -15,9 +15,9 @@
 ### Editor & Platform Documentation
 
 - [Pulsar Documentation](https://pulsar-edit.dev/docs/)
-- [Pulsar Package Registry (`language-eml`)](https://web.pulsar-edit.dev/packages/language-eml)
+- [Pulsar Package Registry (`language-eml`)](https://packages.pulsar-edit.dev/packages/language-eml)
 - [Pulsar GitHub Organization](https://github.com/pulsar-edit)
-- [Atom Documentation Archive](https://github.com/atom/atom)
+- [Atom Documentation Archive (Sunset December 2022)](https://github.com/atom/atom)
 
 ### MIME Decoders & Dependencies
 
