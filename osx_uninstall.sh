@@ -1,5 +1,9 @@
 #!/bin/sh
 
-PACKAGE_PATH=$HOME/.atom/packages/language-eml
-
-rm $PACKAGE_PATH && echo "$PACKAGE_PATH link got removed." || echo "Can't remove $PACKAGE_PATH"
+# Remove package link from Pulsar or Atom packages directory
+for DIR in "$HOME/.pulsar/packages" "$HOME/.atom/packages"; do
+  PACKAGE_PATH="$DIR/language-eml"
+  if [ -L "$PACKAGE_PATH" ] || [ -e "$PACKAGE_PATH" ]; then
+    rm "$PACKAGE_PATH" && echo "Removed $PACKAGE_PATH" || echo "Failed to remove $PACKAGE_PATH"
+  fi
+done

@@ -1,13 +1,30 @@
 #!/bin/sh
 
-# OSX Sierra: "/Users/mzaizar/.atom/packages"
-# Windows 10: "C:\Users\Mario\.atom\packages"
+# Determine editor package directory: check for Pulsar or Atom
+if [ -d "$HOME/.pulsar" ] || command -v ppm >/dev/null 2>&1; then
+  INSTALL_PATH="$HOME/.pulsar/packages"
+  PKG_MGR="ppm"
+elif [ -d "$HOME/.atom" ] || command -v apm >/dev/null 2>&1; then
+  INSTALL_PATH="$HOME/.atom/packages"
+  PKG_MGR="apm"
+else
+  INSTALL_PATH="$HOME/.pulsar/packages"
+  PKG_MGR="ppm"
+fi
 
-INSTALL_PATH=$HOME/.atom/packages;
-PACKAGE_PATH=$INSTALL_PATH/language-eml;
+PACKAGE_PATH="$INSTALL_PATH/language-eml"
 
-mkdir -p $INSTALL_PATH;
-ln -siv $PWD $INSTALL_PATH && echo "This directory got linked in $PACKAGE_PATH" || echo "Can't link this directory to $PACKAGE_PATH"
+mkdir -p "$INSTALL_PATH"
+if [ -L "$PACKAGE_PATH" ] || [ -e "$PACKAGE_PATH" ]; then
+  echo "Target already exists at $PACKAGE_PATH"
+else
+  ln -siv "$PWD" "$PACKAGE_PATH" && echo "Successfully linked $PWD to $PACKAGE_PATH"
+fi
 
-npm install;
-apm rebuild;
+if command -v npm >/dev/null 2>&1; then
+  npm install
+fi
+
+if command -v "$PKG_MGR" >/dev/null 2>&1; then
+  "$PKG_MGR" rebuild
+fi
