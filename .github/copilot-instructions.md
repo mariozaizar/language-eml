@@ -18,6 +18,11 @@ This repository follows the architectural rules, security constraints, and conve
    - Tests run with Node.js built-in test runner: `npm test` (`node --test spec/*.test.js`).
    - When introducing or altering regexes or parsers, always add unit tests in `spec/` verifying both valid parsing and pathological unclosed input resilience.
 
-4. **Standards & Conventions**:
-   - RFC 5322, RFC 2045, and RFC 2047 compliance.
+4. **PR, Versioning & Release Guidelines**:
    - Keep pull requests aligned with [.github/PULL_REQUEST_TEMPLATE.md](PULL_REQUEST_TEMPLATE.md).
+   - Perform end-to-end release preparation for every PR: determine the appropriate SemVer bump (Major, Minor, or Patch), bump `"version"` in `package.json`, stage the new version block in `CHANGELOG.md` with the current date (`YYYY-MM-DD`), and update comparison links.
+   - Keep changelog entries and PR descriptions synchronized as the PR evolves.
+   - The maintainer reviews and merges; merging to `master` automatically tags and publishes the release via `.github/workflows/release.yml`.
+
+5. **Standards Compliance**:
+   - RFC 5322, RFC 2045, and RFC 2047 compliance.

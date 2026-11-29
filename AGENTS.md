@@ -87,10 +87,13 @@ npm test
 - All PRs must follow the structure defined in [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) (`Description of the Change`, `Tasks`, `Benefits`, `Possible Drawbacks`, `References`).
 - Keep PRs focused on a single change, bug fix, or dependency update.
 
-### Versioning & Automated Releases
-This project follows [Semantic Versioning (SemVer)](https://semver.org/):
-- **Patch (`1.4.x`)**: Bug fixes, security patches, docs, or non-breaking regex optimizations.
-- **Minor (`1.x.0`)**: Dependency upgrades across major versions, new commands, snippets, or new MIME decoders.
-- **Major (`x.0.0`)**: Breaking grammar scope changes, dropped engine compatibility.
-
-When a PR bumping `"version"` in `package.json` is merged into `master`, [`.github/workflows/release.yml`](.github/workflows/release.yml) automatically extracts the release notes from `CHANGELOG.md`, tags the commit (`vX.Y.Z`), and publishes the GitHub release.
+### Changelog & Full Release Preparation by AI Agents
+- AI coding agents **must** do all the work required to prepare a complete release in their PRs.
+- Determine and propose the appropriate [Semantic Versioning (SemVer)](https://semver.org/) bump based on the scope of changes:
+  - **Patch** (`1.4.x` -> `1.4.x+1`): Backwards-compatible bug fixes, test additions, documentation updates, or non-breaking regex optimizations.
+  - **Minor** (`1.4.x` -> `1.5.0`): Backwards-compatible new features, dependency upgrades across major versions, new commands, snippets, or new MIME decoders.
+  - **Major** (`1.4.x` -> `2.0.0`): Breaking grammar scope changes, removed commands, or dropped editor compatibility.
+- Bump `"version"` in `package.json` to the proposed version.
+- Stage the proposed version directly in `CHANGELOG.md` with today's date in `YYYY-MM-DD` (e.g., `## [v1.5.0](https://github.com/mariozaizar/language-eml/tree/v1.5.0) (YYYY-MM-DD)`), document all added/changed/fixed features under standard subheadings with PR links, and update the full changelog comparison link.
+- Keep these entries synchronized and accurate as the PR evolves across commits and reviews.
+- *Release Automation*: Agents propose the version bump in `package.json` and stage the release notes in `CHANGELOG.md`; the maintainer reviews and merges the PR. Merging into `master` automatically triggers [`.github/workflows/release.yml`](.github/workflows/release.yml), which extracts release notes from `CHANGELOG.md`, tags the commit (`vX.Y.Z`), and publishes the GitHub Release.

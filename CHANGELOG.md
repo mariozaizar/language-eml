@@ -4,7 +4,7 @@
 
 **Documentation & Repository Hygiene:**
 
-- Add comprehensive AI agent context and architecture guidelines in [`AGENTS.md`](AGENTS.md) and [`.github/copilot-instructions.md`](.github/copilot-instructions.md)
+- Add comprehensive AI agent context, architecture guidelines, and end-to-end SemVer release preparation rules in [`AGENTS.md`](AGENTS.md), [`.github/copilot-instructions.md`](.github/copilot-instructions.md), and [`CONTRIBUTING.md`](CONTRIBUTING.md)
 - Modernize README status badges with live GitHub release and CodeQL CI status
 - Remove obsolete Travis CI configuration (`.travis.yml`)
 - Remove redundant macOS install scripts (`osx_install.sh`, `osx_uninstall.sh`) in favor of standard editor package manager linking (`ppm link` / `apm link`)
