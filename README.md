@@ -1,5 +1,7 @@
-[![GitHub issues](https://img.shields.io/github/issues/mariozaizar/language-eml.svg)](https://github.com/mariozaizar/language-eml/issues)
-[![GitHub license](https://img.shields.io/badge/license-MIT-blue.svg)](https://raw.githubusercontent.com/mariozaizar/language-eml/master/LICENSE.md)
+[![GitHub release](https://img.shields.io/github/v/release/mariozaizar/language-eml?include_prereleases&style=flat-square)](https://github.com/mariozaizar/language-eml/releases)
+[![CI Status](https://img.shields.io/github/actions/workflow/status/mariozaizar/language-eml/codeql-analysis.yml?branch=master&label=CodeQL&style=flat-square)](https://github.com/mariozaizar/language-eml/actions)
+[![GitHub issues](https://img.shields.io/github/issues/mariozaizar/language-eml.svg?style=flat-square)](https://github.com/mariozaizar/language-eml/issues)
+[![GitHub license](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](https://raw.githubusercontent.com/mariozaizar/language-eml/master/LICENSE.md)
 
 # Email support for Atom & Pulsar
 

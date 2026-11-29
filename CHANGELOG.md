@@ -1,5 +1,15 @@
 # Change Log
 
+## [v1.4.1](https://github.com/mariozaizar/language-eml/tree/v1.4.1) (2026-11-29)
+[Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.4.0...v1.4.1)
+
+**Documentation & Repository Hygiene:**
+
+- Add comprehensive AI agent context, architecture guidelines, and end-to-end SemVer release preparation rules in [`AGENTS.md`](AGENTS.md), [`.github/copilot-instructions.md`](.github/copilot-instructions.md), and [`CONTRIBUTING.md`](CONTRIBUTING.md) [\#47](https://github.com/mariozaizar/language-eml/pull/47) ([mariozaizar](https://github.com/mariozaizar))
+- Modernize README status badges with live GitHub release and CodeQL CI status [\#47](https://github.com/mariozaizar/language-eml/pull/47) ([mariozaizar](https://github.com/mariozaizar))
+- Remove obsolete Travis CI configuration (`.travis.yml`) [\#47](https://github.com/mariozaizar/language-eml/pull/47) ([mariozaizar](https://github.com/mariozaizar))
+- Remove redundant macOS install scripts (`osx_install.sh`, `osx_uninstall.sh`) in favor of standard editor package manager linking (`ppm link` / `apm link`) [\#47](https://github.com/mariozaizar/language-eml/pull/47) ([mariozaizar](https://github.com/mariozaizar))
+
 ## [v1.4.0](https://github.com/mariozaizar/language-eml/tree/v1.4.0) (2026-11-29)
 [Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.3.1...v1.4.0)
 
