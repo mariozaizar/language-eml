@@ -5,7 +5,14 @@ name: OSSAR
 
 on:
   push:
+    branches: [ master ]
   pull_request:
+    branches: [ master ]
+
+permissions:
+  contents: read
+  security-events: write
+  actions: read
 
 jobs:
   OSSAR-Scan:
