@@ -17,3 +17,6 @@ updates:
     commit-message:
       prefix: "deps"
       include: "scope"
+    ignore:
+      - dependency-name: "windows-1251"
+        update-types: ["version-update:semver-major"]
