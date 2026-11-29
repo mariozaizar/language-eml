@@ -1,5 +1,13 @@
 # Change Log
 
+## [v1.3.1](https://github.com/mariozaizar/language-eml/tree/v1.3.1) (2026-11-29)
+[Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.3.0...v1.3.1)
+
+**Security Fixes:**
+
+- Fix Code Scanning Alert No. 1: Eliminate catastrophic regular expression backtracking (ReDoS) in HTML body extraction by replacing `/<html(.|\s)*<\/html>/` with non-backtracking `/<html[\s\S]*<\/html>/` in `lib/language-eml-view.js` [\#40](https://github.com/mariozaizar/language-eml/pull/40) ([mariozaizar](https://github.com/mariozaizar), [github-advanced-security[bot]](https://github.com/apps/github-advanced-security))
+- Add automated unit test suite validating regex correctness and ReDoS attack resilience in `spec/language-eml-view.test.js`
+
 ## [v1.3.0](https://github.com/mariozaizar/language-eml/tree/v1.3.0) (2026-11-29)
 [Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.2.5...v1.3.0)
 
