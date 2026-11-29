@@ -1,5 +1,18 @@
 # Change Log
 
+## [Unreleased](https://github.com/mariozaizar/language-eml/tree/HEAD)
+[Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.2.5...HEAD)
+
+**Merged pull requests:**
+
+- Bump activesupport to 6.1.7.10, concurrent-ruby to 1.3.8, and addressable to 2.9.1 [\#37](https://github.com/mariozaizar/language-eml/pull/37) ([mariozaizar](https://github.com/mariozaizar), [dependabot[bot]](https://github.com/apps/dependabot))
+- Bump addressable from 2.5.1 to 2.8.0 [\#33](https://github.com/mariozaizar/language-eml/pull/33) ([dependabot[bot]](https://github.com/apps/dependabot))
+- Remove ~30 MB directory of unused screenshots [\#32](https://github.com/mariozaizar/language-eml/pull/32) ([Alhadis](https://github.com/Alhadis))
+- Create ossar-analysis.yml [\#29](https://github.com/mariozaizar/language-eml/pull/29) ([mariozaizar](https://github.com/mariozaizar))
+- Create codeql-analysis.yml [\#28](https://github.com/mariozaizar/language-eml/pull/28) ([mariozaizar](https://github.com/mariozaizar))
+- Bump activesupport from 5.0.2 to 6.0.3.1 [\#27](https://github.com/mariozaizar/language-eml/pull/27) ([dependabot[bot]](https://github.com/apps/dependabot))
+- Bump rake from 12.0.0 to 13.0.1 [\#26](https://github.com/mariozaizar/language-eml/pull/26) ([dependabot[bot]](https://github.com/apps/dependabot))
+
 ## [v1.2.5](https://github.com/mariozaizar/language-eml/tree/v1.2.5) (2019-06-17)
 [Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.2.4...v1.2.5)
 
