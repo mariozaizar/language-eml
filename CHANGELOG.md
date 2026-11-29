@@ -1,5 +1,15 @@
 # Change Log
 
+## [v1.4.3](https://github.com/mariozaizar/language-eml/tree/v1.4.3) (2026-11-29)
+[Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.4.2...v1.4.3)
+
+**Documentation & Visual Assets:**
+
+- Add official Open Graph social preview banner (`demo/social.png`) featuring Atom & Pulsar email preview styling, matching `email.sublime-syntax` [\#48](https://github.com/mariozaizar/language-eml/pull/48) ([mariozaizar](https://github.com/mariozaizar))
+- Modernize `README.md` with social banner, Pulsar installation instructions, sister project links, and fix broken feature screenshot anchors [\#48](https://github.com/mariozaizar/language-eml/pull/48) ([mariozaizar](https://github.com/mariozaizar))
+- Overhaul `docs/resources.md` with RFC standards (RFC 5322, RFC 2045, RFC 2047), modern Pulsar documentation, and secure HTTPS references [\#48](https://github.com/mariozaizar/language-eml/pull/48) ([mariozaizar](https://github.com/mariozaizar))
+- Update `TODO.md` roadmap tracking completed unit test suite [\#48](https://github.com/mariozaizar/language-eml/pull/48) ([mariozaizar](https://github.com/mariozaizar))
+
 ## [v1.4.2](https://github.com/mariozaizar/language-eml/tree/v1.4.2) (2026-11-29)
 [Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.4.1...v1.4.2)
 

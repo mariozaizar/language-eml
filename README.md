@@ -1,39 +1,82 @@
+![social](https://raw.githubusercontent.com/mariozaizar/language-eml/master/demo/social.png)
+
 [![GitHub release](https://img.shields.io/github/v/release/mariozaizar/language-eml?include_prereleases&style=flat-square)](https://github.com/mariozaizar/language-eml/releases)
 [![CI Status](https://img.shields.io/github/actions/workflow/status/mariozaizar/language-eml/codeql-analysis.yml?branch=master&label=CodeQL&style=flat-square)](https://github.com/mariozaizar/language-eml/actions)
 [![GitHub issues](https://img.shields.io/github/issues/mariozaizar/language-eml.svg?style=flat-square)](https://github.com/mariozaizar/language-eml/issues)
 [![GitHub license](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](https://raw.githubusercontent.com/mariozaizar/language-eml/master/LICENSE.md)
 
-# Email support for Atom & Pulsar
+# Language-eml
 
-Adds syntax highlighting, snippets, shortcuts, and commands to Email files in Atom and Pulsar.
+Email support for **Atom** and **Pulsar** text editors, created by [@mariozaizar](https://about.me/mariozaizar).
 
-![screen shot 2017-03-15 at 4 04 39 pm](https://cloud.githubusercontent.com/assets/164819/23974678/b8134482-0999-11e7-8af7-a10b1cbd7711.png)
+Supports `.eml`, `.msg`, `.mbx`, and `.mbox` files.
+
+---
 
 ## Features
 
 > :bulb: Sublime Text and `bat` users, check out [email.sublime-syntax](https://github.com/mariozaizar/email.sublime-syntax).
 
-* Grammar:
-  * [Syntax highlighting](#eml-grammar) for `.eml`, `.msg`, `.mbx` and `.mbox` files.
-* Snippets:
-  * [Plain-Text email template](#eml-snippets-basic).
+* **Grammar**:
+  * [Syntax highlighting](docs/screenshots.md#syntax-highlighting) for `.eml`, `.msg`, `.mbx`, and `.mbox` files based on [RFC 5322](https://tools.ietf.org/html/rfc5322).
+* **Snippets**:
+  * [Plain-Text email template](docs/screenshots.md#plain-text-email-template).
   * HTML email template.
-  * [Multipart email template](#eml-snippets-multipart).
+  * [Multipart email template](docs/screenshots.md#multipart-email-template).
   * Attachments email template.
-* Commands:
-  * [Preview email](#eml-preview).
-  * [To decode/encode base64](#eml-decode-base64).
-  * [To decode/encode quoted-printable](#eml-quote-printable-decode).
-* Keymaps (shortcuts):
-  * <kbd>ctrl-alt-1</kbd> for email preview.
-  * <kbd>ctrl-alt-2</kbd> for quoted-printable decode.
-  * <kbd>ctrl-alt-3</kbd> for base64 decode.
+* **Commands**:
+  * [Preview email](docs/screenshots.md#email-preview) rendered live in a split pane.
+  * [Base64 decoding](docs/screenshots.md#base64-decoding) for MIME encoded content.
+  * [Quoted-Printable decoding](docs/screenshots.md#qp-quoted-printable-decoding) supporting UTF-8 and Windows-1251.
+* **Keymaps (Shortcuts)**:
+  * <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>1</kbd>: Email preview.
+  * <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>2</kbd>: Quoted-printable decode.
+  * <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>3</kbd>: Base64 decode.
 
-## Install
+---
 
-- **Pulsar**: Preferences → Install → Search `language-eml` (or run `ppm install language-eml`)
-- **Atom**: Preferences → Install → Search `language-eml`
+## Installation
+
+### Pulsar (Recommended)
+
+1. Open **Settings** / **Preferences** (<kbd>Cmd</kbd>/<kbd>Ctrl</kbd> + <kbd>,</kbd>).
+2. Navigate to **Install** and search for `language-eml`.
+3. Or install via terminal:
+   ```bash
+   ppm install language-eml
+   ```
+
+### Atom
+
+1. Open **Settings** / **Preferences** (<kbd>Cmd</kbd>/<kbd>Ctrl</kbd> + <kbd>,</kbd>).
+2. Navigate to **Install** and search for `language-eml`.
+3. Or install via terminal:
+   ```bash
+   apm install language-eml
+   ```
+
+---
+
+## Demos
+
+See [docs/screenshots.md](docs/screenshots.md) for full visual demonstrations and animated GIFs.
+
+![screen shot 2017-03-15 at 4 04 39 pm](https://cloud.githubusercontent.com/assets/164819/23974678/b8134482-0999-11e7-8af7-a10b1cbd7711.png)
+
+---
 
 ## Development
 
 Contributions are greatly appreciated. Please follow our [Contributing Guide](CONTRIBUTING.md) and [Release Process](RELEASE.md). For security vulnerabilities, please consult our [Security Policy](SECURITY.md).
+
+---
+
+## Links
+
+* Email on Sublime Text & bat: [email.sublime-syntax](https://github.com/mariozaizar/email.sublime-syntax)
+* Email on TextMate: [eml-tmLanguage](https://github.com/mariozaizar/eml-tmLanguage)
+* Email on Atom & Pulsar: [language-eml](https://github.com/mariozaizar/language-eml)
+* Security Policy: [SECURITY.md](SECURITY.md)
+* Contributing Guide: [CONTRIBUTING.md](CONTRIBUTING.md)
+* Code of Conduct: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+* Release Process: [RELEASE.md](RELEASE.md)
