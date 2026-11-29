@@ -110,7 +110,8 @@ module.exports =
       newText = converter(selectedText, editor)
 
       log "Finished"
-      editor.insertText(newText, {'select': true})
+      if typeof newText is 'string'
+        editor.insertText(newText, {'select': true})
 
   quotedPrintableDecode: (text, editor) ->
     decoders.quotedPrintableDecode(text, editor)
