@@ -1,0 +1,115 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - master
+      - main
+    paths:
+      - 'package.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Tag and Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Check version and determine if new tag is required
+        id: check_version
+        run: |
+          CURRENT_VERSION=$(jq -r '.version // empty' package.json)
+          if [ -z "$CURRENT_VERSION" ]; then
+            echo "::error::Could not find a valid version in package.json"
+            exit 1
+          fi
+
+          TAG="v${CURRENT_VERSION}"
+          echo "Current package version: ${CURRENT_VERSION}"
+          echo "Target tag: ${TAG}"
+
+          # Compare with previous commit version if available
+          PREV_VERSION=$(git show HEAD^:package.json 2>/dev/null | jq -r '.version // empty' || true)
+          echo "Previous version: ${PREV_VERSION}"
+
+          # Fetch remote tags to verify existence
+          git fetch --tags --depth=1 origin 2>/dev/null || true
+
+          if [ -n "$PREV_VERSION" ] && [ "$PREV_VERSION" = "$CURRENT_VERSION" ] && [ "${{ github.event_name }}" != "workflow_dispatch" ]; then
+            echo "Version in package.json unchanged (${CURRENT_VERSION}). Skipping release."
+            echo "should_release=false" >> "$GITHUB_OUTPUT"
+          elif git rev-parse -q --verify "refs/tags/${TAG}" >/dev/null 2>&1; then
+            echo "Tag ${TAG} already exists in repository. Skipping release."
+            echo "should_release=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "New version detected: ${TAG}"
+            echo "should_release=true" >> "$GITHUB_OUTPUT"
+            echo "version=${CURRENT_VERSION}" >> "$GITHUB_OUTPUT"
+            echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Extract Changelog Notes
+        if: steps.check_version.outputs.should_release == 'true'
+        id: changelog
+        env:
+          VERSION: ${{ steps.check_version.outputs.version }}
+        run: |
+          python3 -c '
+          import os, re
+          version = os.environ.get("VERSION", "")
+          content = ""
+          if os.path.exists("CHANGELOG.md"):
+              with open("CHANGELOG.md") as f:
+                  content = f.read()
+
+          # Match ## [vX.Y.Z] or ## [X.Y.Z] until the next heading ##
+          pattern = rf"## \[v?{re.escape(version)}\].*?\n(.*?)(?=\n## |\Z)"
+          match = re.search(pattern, content, re.DOTALL)
+          if not match:
+              # Fall back to [Unreleased] section if not yet tagged in CHANGELOG
+              match = re.search(r"## \[Unreleased\].*?\n(.*?)(?=\n## |\Z)", content, re.DOTALL)
+
+          notes = match.group(1).strip() if match else ""
+          with open("RELEASE_NOTES.tmp.md", "w") as f:
+              f.write(notes)
+          '
+
+          if [ -s "RELEASE_NOTES.tmp.md" ]; then
+            echo "Found release notes in CHANGELOG.md"
+            echo "has_notes=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No custom notes found in CHANGELOG.md; falling back to auto-generated notes."
+            echo "has_notes=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create Git Tag and GitHub Release
+        if: steps.check_version.outputs.should_release == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.check_version.outputs.tag }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          # Create annotated git tag and push to remote
+          git tag -a "${TAG}" -m "Release ${TAG}"
+          git push origin "${TAG}"
+
+          # Create GitHub Release with release notes
+          if [ "${{ steps.changelog.outputs.has_notes }}" = "true" ]; then
+            gh release create "${TAG}" \
+              --title "${TAG}" \
+              --notes-file RELEASE_NOTES.tmp.md \
+              --generate-notes
+          else
+            gh release create "${TAG}" \
+              --title "${TAG}" \
+              --generate-notes
+          fi
