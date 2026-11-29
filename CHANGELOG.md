@@ -1,5 +1,16 @@
 # Change Log
 
+## [v1.4.4](https://github.com/mariozaizar/language-eml/tree/v1.4.4) (2026-11-29)
+[Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.4.3...v1.4.4)
+
+**Platform Focus & Modernization:**
+
+- Transition primary editor focus from Atom to Pulsar across documentation, package metadata, and community guidelines [\#49](https://github.com/mariozaizar/language-eml/pull/49) ([mariozaizar](https://github.com/mariozaizar))
+- Add Pulsar package registry badge and canonical links (`packages.pulsar-edit.dev/packages/language-eml`) in `README.md` and `docs/resources.md` [\#49](https://github.com/mariozaizar/language-eml/pull/49) ([mariozaizar](https://github.com/mariozaizar))
+- Add explicit `"pulsar": ">=1.0.0"` engine compatibility, keywords (`pulsar`, `pulsar-package`, `rfc5322`), and updated description in `package.json` [\#49](https://github.com/mariozaizar/language-eml/pull/49) ([mariozaizar](https://github.com/mariozaizar))
+- Document Atom sunset context while maintaining full backward-compatibility for legacy Atom installations [\#49](https://github.com/mariozaizar/language-eml/pull/49) ([mariozaizar](https://github.com/mariozaizar))
+- Update GitHub repository About metadata: description, canonical Pulsar homepage URL, and Pulsar discovery topics [\#49](https://github.com/mariozaizar/language-eml/pull/49) ([mariozaizar](https://github.com/mariozaizar))
+
 ## [v1.4.3](https://github.com/mariozaizar/language-eml/tree/v1.4.3) (2026-11-29)
 [Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.4.2...v1.4.3)
 

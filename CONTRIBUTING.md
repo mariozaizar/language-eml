@@ -18,13 +18,13 @@ Thank you for considering contributing to `language-eml`!
    npm install
    ```
 
-To test changes live in an editor (Atom or Pulsar):
+To test changes live in an editor (Pulsar or legacy Atom):
 - Link the package into your packages directory:
   ```bash
-  # Using pulsar package manager (ppm) or apm
+  # Using Pulsar Package Manager (ppm) or apm for legacy Atom
   ppm link # or apm link
   ```
-- Or symlink directly to `~/.pulsar/packages/language-eml` or `~/.atom/packages/language-eml`.
+- Or symlink directly to `~/.pulsar/packages/language-eml` (or `~/.atom/packages/language-eml` for legacy Atom).
 
 ---
 
@@ -52,7 +52,7 @@ In your editor, open the Command Palette (<kbd>Cmd</kbd>/<kbd>Ctrl</kbd> + <kbd>
 
 ## Guidelines & Best Practices
 
-- **Grammar & Scope Naming**: Ensure scopes follow standard TextMate/Atom naming conventions (e.g. `constant.language.eml`, `keyword.other.header.eml`, `markup.raw.quoted-printable.eml`).
+- **Grammar & Scope Naming**: Ensure scopes follow standard TextMate/Pulsar/Atom naming conventions (e.g. `constant.language.eml`, `keyword.other.header.eml`, `markup.raw.quoted-printable.eml`).
 - **Regular Expressions & ReDoS Prevention**: Avoid unbounded quantifier nesting (`(a+)+`) or overlapping alternations (`(.|\s)*`) to prevent catastrophic backtracking (ReDoS). Prefer unambiguous character classes such as `[\s\S]*`.
 - **Backward Compatibility**: Ensure email headers and MIME constructs comply with standard RFC formats.
 

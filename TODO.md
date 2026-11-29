@@ -12,4 +12,4 @@
   - [ ] Lint all code.
 - "Autocomplete" feature
   - [ ] API for mxtoolbox.com (send this email to Email Headers analysis)
-  - [ ] Use https://atom.io/packages/atom-faker for snippets
+  - [ ] Explore faker snippet integration for email test generation (formerly atom-faker)

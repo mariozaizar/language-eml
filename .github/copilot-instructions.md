@@ -10,7 +10,7 @@ This repository follows the architectural rules, security constraints, and conve
    - Verify regex complexity is linear ($O(N)$).
 
 2. **Language & Environment**:
-   - `lib/language-eml.coffee` is written in CoffeeScript for Atom/Pulsar package lifecycle and commands.
+   - `lib/language-eml.coffee` is written in CoffeeScript for Pulsar/Atom package lifecycle and commands.
    - `lib/language-eml-view.js` and `spec/*.test.js` are written in modern JavaScript (ES6+ / Node.js).
    - `grammars/email.cson` is written in CSON (CoffeeScript Object Notation) following TextMate grammar conventions.
 

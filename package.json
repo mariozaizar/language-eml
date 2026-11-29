@@ -11,18 +11,21 @@
     "quoted-printable": "^1.0.1",
     "windows-1251": "^3.0.4"
   },
-  "description": "Email support for Atom and Pulsar (EML, MSG, MBX, MBOX)",
+  "description": "Email support for Pulsar and Atom (EML, MSG, MBX, MBOX)",
   "devDependencies": {
     "atom-space-pen-views": "^2.0.5",
     "quoted-printable": "^1.0.1",
     "windows-1251": "^3.0.4"
   },
   "engines": {
+    "pulsar": ">=1.0.0",
     "atom": ">0.50.0",
     "node": "*"
   },
   "homepage": "https://github.com/mariozaizar/language-eml",
   "keywords": [
+    "pulsar",
+    "pulsar-package",
     "email",
     "e-mail",
     "mail",
@@ -31,6 +34,7 @@
     "msg",
     "mbx",
     "mime",
+    "rfc5322",
     "message/rfc822"
   ],
   "license": "MIT",
@@ -41,5 +45,5 @@
     "type": "git",
     "url": "https://github.com/mariozaizar/language-eml"
   },
-  "version": "1.4.3"
+  "version": "1.4.4"
 }

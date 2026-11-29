@@ -7,7 +7,7 @@ Welcome to `language-eml`. This document provides essential context, architectur
 ## 1. Project Overview & Scope
 
 - **Repository**: [`mariozaizar/language-eml`](https://github.com/mariozaizar/language-eml)
-- **Purpose**: Email file support (EML, MSG, MBX, MBOX) for Atom and Pulsar text editors.
+- **Purpose**: Email file support (EML, MSG, MBX, MBOX) for Pulsar and Atom text editors.
 - **Standards Conformance**:
   - [RFC 5322](https://tools.ietf.org/html/rfc5322): Internet Message Format
   - [RFC 2045](https://tools.ietf.org/html/rfc2045): MIME Part One (Format of Internet Message Bodies)
@@ -21,7 +21,7 @@ Welcome to `language-eml`. This document provides essential context, architectur
 ```
 .
 ├── grammars/
-│   └── email.cson             # TextMate/Atom grammar definitions in CSON format
+│   └── email.cson             # TextMate/Pulsar grammar definitions in CSON format
 ├── lib/
 │   ├── language-eml.coffee    # Main package entry point, command registrations, decoders
 │   └── language-eml-view.js   # Preview renderer view and HTML body extraction logic
