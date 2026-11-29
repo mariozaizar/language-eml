@@ -1,35 +1,87 @@
-### Contributing
+# Contributing to language-eml
 
-> :bulb: Sublime Text users, check: https://github.com/mariozaizar/eml-tmLanguage
+Thank you for considering contributing to `language-eml`!
 
-- Fork this repo.
-- Create a new branch and commit the changes.
-- Test manually and add specs. All new code requires tests to ensure against regressions
-- Send Pull Request. Filling out the PR template is required. Any pull request that does not include enough information to be reviewed in a timely manner may be closed at the maintainers' discretion.
-- Get a +1 from the core team.
-- Get your changes merged.
+> :bulb: Sublime Text and `bat` users, check out [email.sublime-syntax](https://github.com/mariozaizar/email.sublime-syntax).
 
-## Build dependencies
+---
 
-```shell
-npm install # Node package manager install
-apm rebuild # Atom package manager rebuild
+## Development Setup
+
+1. Fork and clone this repository:
+   ```bash
+   git clone https://github.com/<your-username>/language-eml.git
+   cd language-eml
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+To test changes live in an editor (Atom or Pulsar):
+- Link the package into your packages directory:
+  ```bash
+  # Using pulsar package manager (ppm) or apm
+  ppm link # or apm link
+  ```
+- Or symlink directly to `~/.pulsar/packages/language-eml` or `~/.atom/packages/language-eml`.
+
+---
+
+## Testing & Verifying Changes
+
+### 1. Automated Tests
+Run the unit test suite using Node's test runner:
+```bash
+npm test
 ```
 
-## Release new versions
+### 2. Manual & Visual Verification
+- Open any sample email fixture from `spec/fixtures/` (e.g. `spec/fixtures/html_example.eml`, `spec/fixtures/basic_multipart.eml`).
+- Verify syntax highlighting across headers, MIME boundaries, Base64 payloads, and Quoted-Printable text.
+- Test preview commands and shortcuts:
+  - <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>1</kbd>: Email Preview
+  - <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>2</kbd>: Quoted-Printable Decode
+  - <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>3</kbd>: Base64 Decode
 
-*Make sure you have `export ATOM_ACCESS_TOKEN="<123>"` variable to avoid APM authentication errors.
+### 3. Inspecting Grammar Scopes
+In your editor, open the Command Palette (<kbd>Cmd</kbd>/<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd>) and run:
+`Editor: Log Cursor Scope` to inspect the scope tree under the cursor.
 
-```shell
-apm login # You'll need your Atom API token
-apm publish patch # or minor, major
-```
+---
 
-## Update Changelogs
+## Guidelines & Best Practices
 
-*Make sure you have `export CHANGELOG_GITHUB_TOKEN="<123>"` variable to avoid GitHub API rate limit errors.
+- **Grammar & Scope Naming**: Ensure scopes follow standard TextMate/Atom naming conventions (e.g. `constant.language.eml`, `keyword.other.header.eml`, `markup.raw.quoted-printable.eml`).
+- **Regular Expressions & ReDoS Prevention**: Avoid unbounded quantifier nesting (`(a+)+`) or overlapping alternations (`(.|\s)*`) to prevent catastrophic backtracking (ReDoS). Prefer unambiguous character classes such as `[\s\S]*`.
+- **Backward Compatibility**: Ensure email headers and MIME constructs comply with standard RFC formats.
 
-```
-bundle check || bundle install
-bundle exec github_changelog_generator
-```
+---
+
+## Submitting Pull Requests
+
+1. Create a feature branch from `master`.
+2. Keep PRs focused on a single change or fix.
+3. Add or update tests in `spec/` for any new functionality or bug fixes.
+4. Fill out the checklist in the [Pull Request Template](.github/PULL_REQUEST_TEMPLATE.md).
+5. Attach **before / after screenshots** illustrating any visual changes in highlighting or previewing.
+
+### Pull Request Lifecycle & Review Strategy
+
+- **Focus purely on code & tests**: You do not need to manually update `CHANGELOG.md` or manage version tags in your PR.
+- **Clean Merge**: Maintainers review and merge PRs directly into `master`, ensuring contributors retain full commit authorship and GitHub contribution credit.
+- **Release Tracking**: Maintainers curate `CHANGELOG.md`, credits, and release versions on `master` following merge.
+
+---
+
+## Release Process
+
+For versioning conventions, automated GitHub Actions release workflows, and changelog management, see [RELEASE.md](RELEASE.md).
+
+---
+
+## References
+
+- [RFC 5322: Internet Message Format](https://tools.ietf.org/html/rfc5322)
+- [RFC 2045: MIME Part One: Format of Internet Message Bodies](https://tools.ietf.org/html/rfc2045)
+- [RFC 2047: MIME Part Three: Message Header Extensions for Non-ASCII Text](https://tools.ietf.org/html/rfc2047)
