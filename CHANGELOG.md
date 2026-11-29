@@ -7,7 +7,7 @@
 - Add comprehensive AI agent context and architecture guidelines in [`AGENTS.md`](AGENTS.md) and [`.github/copilot-instructions.md`](.github/copilot-instructions.md)
 - Modernize README status badges with live GitHub release and CodeQL CI status
 - Remove obsolete Travis CI configuration (`.travis.yml`)
-- Modernize `osx_install.sh` and `osx_uninstall.sh` to support Pulsar (`ppm`) and Atom (`apm`)
+- Remove redundant macOS install scripts (`osx_install.sh`, `osx_uninstall.sh`) in favor of standard editor package manager linking (`ppm link` / `apm link`)
 
 ## [v1.4.0](https://github.com/mariozaizar/language-eml/tree/v1.4.0) (2026-11-29)
 [Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.3.1...v1.4.0)
