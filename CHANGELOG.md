@@ -2,6 +2,10 @@
 
 ## [Unreleased](https://github.com/mariozaizar/language-eml/compare/v1.3.1...HEAD)
 
+**Security & Dependency Updates:**
+
+- Bump `windows-1251` from 1.1.0 to 3.0.4 [\#44](https://github.com/mariozaizar/language-eml/pull/44) ([dependabot[bot]](https://github.com/apps/dependabot))
+
 **CI & Maintenance:**
 
 - Bump `github/codeql-action` from 1 to 4 across CodeQL and OSSAR workflows [\#43](https://github.com/mariozaizar/language-eml/pull/43) ([dependabot[bot]](https://github.com/apps/dependabot))
