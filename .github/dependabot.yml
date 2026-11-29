@@ -17,12 +17,3 @@ updates:
     commit-message:
       prefix: "deps"
       include: "scope"
-
-  - package-ecosystem: "bundler"
-    directory: "/"
-    schedule:
-      interval: "monthly"
-    open-pull-requests-limit: 5
-    commit-message:
-      prefix: "deps"
-      include: "scope"

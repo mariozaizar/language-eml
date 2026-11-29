@@ -4,6 +4,7 @@
 
 **Security & Dependency Updates:**
 
+- Remove legacy Ruby toolchain (`Gemfile`, `Gemfile.lock`, `.ruby-version`) and bundler Dependabot configuration, resolving 4 ActiveSupport Dependabot security alerts (CVE-2026-126080, CVE-2026-33176, CVE-2026-33169, CVE-2026-33170)
 - Bump `windows-1251` from 1.1.0 to 3.0.4 [\#44](https://github.com/mariozaizar/language-eml/pull/44) ([dependabot[bot]](https://github.com/apps/dependabot))
 
 **CI & Maintenance:**
