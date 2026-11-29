@@ -1,5 +1,12 @@
 # Change Log
 
+## [Unreleased](https://github.com/mariozaizar/language-eml/compare/v1.3.1...HEAD)
+
+**CI & Maintenance:**
+
+- Bump `actions/checkout` from 2 to 7 across CI and release workflows [\#42](https://github.com/mariozaizar/language-eml/pull/42) ([dependabot[bot]](https://github.com/apps/dependabot))
+- Add explicit `permissions` and branch filtering on push triggers in CodeQL and OSSAR workflows to ensure secure SARIF uploads and eliminate unauthorized push scan failures
+
 ## [v1.3.1](https://github.com/mariozaizar/language-eml/tree/v1.3.1) (2026-11-29)
 [Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.3.0...v1.3.1)
 

@@ -5,7 +5,14 @@ name: OSSAR
 
 on:
   push:
+    branches: [ master ]
   pull_request:
+    branches: [ master ]
+
+permissions:
+  contents: read
+  security-events: write
+  actions: read
 
 jobs:
   OSSAR-Scan:
@@ -16,7 +23,7 @@ jobs:
     steps:
       # Checkout your code repository to scan
     - name: Checkout repository
-      uses: actions/checkout@v2
+      uses: actions/checkout@v7
       with:
         # We must fetch at least the immediate parents so that if this is
         # a pull request then we can checkout the head.
