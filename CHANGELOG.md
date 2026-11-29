@@ -1,5 +1,12 @@
 # Change Log
 
+## [v1.4.6](https://github.com/mariozaizar/language-eml/tree/v1.4.6) (2026-11-29)
+[Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.4.5...v1.4.6)
+
+**Documentation & Visual Assets:**
+
+- Replace legacy 2017 demo image in `README.md` Demos section with updated high-resolution Pulsar dark-theme screenshot (`demo/demo.png`) [\#51](https://github.com/mariozaizar/language-eml/pull/51) ([mariozaizar](https://github.com/mariozaizar))
+
 ## [v1.4.5](https://github.com/mariozaizar/language-eml/tree/v1.4.5) (2026-11-29)
 [Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.4.4...v1.4.5)
 
