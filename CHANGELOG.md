@@ -1,17 +1,18 @@
 # Change Log
 
-## [Unreleased](https://github.com/mariozaizar/language-eml/compare/v1.3.1...HEAD)
+## [v1.4.0](https://github.com/mariozaizar/language-eml/tree/v1.4.0) (2026-11-29)
+[Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.3.1...v1.4.0)
 
 **Security & Dependency Updates:**
 
-- Remove legacy Ruby toolchain (`Gemfile`, `Gemfile.lock`, `.ruby-version`) and bundler Dependabot configuration, resolving 4 ActiveSupport Dependabot security alerts (CVE-2026-126080, CVE-2026-33176, CVE-2026-33169, CVE-2026-33170)
+- Remove legacy Ruby toolchain (`Gemfile`, `Gemfile.lock`, `.ruby-version`) and bundler Dependabot configuration, resolving 4 ActiveSupport Dependabot security alerts (CVE-2026-126080, CVE-2026-33176, CVE-2026-33169, CVE-2026-33170) [\#45](https://github.com/mariozaizar/language-eml/pull/45) ([mariozaizar](https://github.com/mariozaizar))
 - Bump `windows-1251` from 1.1.0 to 3.0.4 [\#44](https://github.com/mariozaizar/language-eml/pull/44) ([dependabot[bot]](https://github.com/apps/dependabot))
 
 **CI & Maintenance:**
 
 - Bump `github/codeql-action` from 1 to 4 across CodeQL and OSSAR workflows [\#43](https://github.com/mariozaizar/language-eml/pull/43) ([dependabot[bot]](https://github.com/apps/dependabot))
 - Bump `actions/checkout` from 2 to 7 across CI and release workflows [\#42](https://github.com/mariozaizar/language-eml/pull/42) ([dependabot[bot]](https://github.com/apps/dependabot))
-- Add explicit `permissions` and branch filtering on push triggers in CodeQL and OSSAR workflows to ensure secure SARIF uploads and eliminate unauthorized push scan failures
+- Add explicit `permissions` and branch filtering on push triggers in CodeQL and OSSAR workflows to ensure secure SARIF uploads and eliminate unauthorized push scan failures [\#42](https://github.com/mariozaizar/language-eml/pull/42) ([mariozaizar](https://github.com/mariozaizar))
 
 ## [v1.3.1](https://github.com/mariozaizar/language-eml/tree/v1.3.1) (2026-11-29)
 [Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.3.0...v1.3.1)
