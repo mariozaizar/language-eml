@@ -1,35 +1,37 @@
 ## Resources
 
-Email:
-- Email basics: https://en.wikipedia.org/wiki/Email
-- Multipurpose Internet Mail Extensions (MIME): https://en.wikipedia.org/wiki/MIME
-- QP encoding: https://en.wikipedia.org/wiki/Quoted_printable
-- Base64 encoding: https://en.wikipedia.org/wiki/Base64
-- Content Media Types: http://www.iana.org/assignments/media-types/media-types.xhtml
-- Mbox: https://en.wikipedia.org/wiki/Mbox
+### Email Standards & RFCs
 
-Atom and Node related:
-- manual: http://flight-manual.atom.io/
-- api: https://atom.io/docs/api
-- autocomplete: https://github.com/atom/autocomplete-plus/wiki/Provider-API
-- Keymaps: https://atom.io/docs/latest/behind-atom-keymaps-in-depth
-- Guide: https://github.com/blog/2231-building-your-first-atom-plugin
+- [RFC 5322: Internet Message Format](https://tools.ietf.org/html/rfc5322)
+- [RFC 2045: MIME Part One (Format of Internet Message Bodies)](https://tools.ietf.org/html/rfc2045)
+- [RFC 2047: MIME Part Three (Message Header Extensions for Non-ASCII Text)](https://tools.ietf.org/html/rfc2047)
+- [IANA Content Media Types](https://www.iana.org/assignments/media-types/media-types.xhtml)
+- [Wikipedia: Email](https://en.wikipedia.org/wiki/Email)
+- [Wikipedia: Multipurpose Internet Mail Extensions (MIME)](https://en.wikipedia.org/wiki/MIME)
+- [Wikipedia: Quoted-Printable](https://en.wikipedia.org/wiki/Quoted_printable)
+- [Wikipedia: Base64](https://en.wikipedia.org/wiki/Base64)
+- [Wikipedia: Mbox](https://en.wikipedia.org/wiki/Mbox)
 
-Misc:
-- https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe
-- https://github.com/leemunroe/responsive-html-email-template
-- https://templates.mailchimp.com/
+### Editor & Platform Documentation
 
-Tools:
-- Email Header Analyzer: https://mxtoolbox.com/Public/Tools/EmailHeaders.aspx
-- MIME checker: http://mime.ritey.com/
-- CHANGELOG generator: https://github.com/skywinder/github-changelog-generator
+- [Pulsar Documentation](https://pulsar-edit.dev/docs/)
+- [Pulsar Package Registry (`language-eml`)](https://web.pulsar-edit.dev/packages/language-eml)
+- [Pulsar GitHub Organization](https://github.com/pulsar-edit)
+- [Atom Documentation Archive](https://github.com/atom/atom)
 
-Awesome projects:
-- https://github.com/atom/markdown-preview
-- https://github.com/extesy/atom-text-manipulation
-- https://github.com/mjmlio/atom-mjml-preview
-- https://github.com/mathiasbynens/quoted-printable
-- https://github.com/mathiasbynens/windows-1251
-- https://github.com/sonim1/regex-filter-and-generator
-- https://github.com/webBoxio/atom-html-preview (deprecated)
+### MIME Decoders & Dependencies
+
+- [quoted-printable](https://github.com/mathiasbynens/quoted-printable)
+- [windows-1251](https://github.com/mathiasbynens/windows-1251)
+- [atom-space-pen-views](https://github.com/atom/atom-space-pen-views)
+
+### Sister Projects
+
+- [mariozaizar/email.sublime-syntax](https://github.com/mariozaizar/email.sublime-syntax) (Sublime Text and `bat` syntax highlighting)
+- [mariozaizar/eml-tmLanguage](https://github.com/mariozaizar/eml-tmLanguage) (TextMate grammar)
+
+### External Tools & Templates
+
+- [MxToolbox Email Header Analyzer](https://mxtoolbox.com/Public/Tools/EmailHeaders.aspx)
+- [Responsive HTML Email Template](https://github.com/leemunroe/responsive-html-email-template)
+- [MDN Web Docs: &lt;iframe&gt;](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe)

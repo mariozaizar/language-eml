@@ -8,7 +8,7 @@
   - [ ] Be able to send the email using local MTA: `Email (EML)` > `Send email`
   - [ ] Settings to configure MTA command (sendmail, mailx, cp..)
 - General:
-  - [ ] Fix specs. Write real specs.
+  - [x] Fix specs. Write real specs (implemented native Node.js unit tests in `spec/`).
   - [ ] Lint all code.
 - "Autocomplete" feature
   - [ ] API for mxtoolbox.com (send this email to Email Headers analysis)
