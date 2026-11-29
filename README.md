@@ -65,7 +65,7 @@ Supports `.eml`, `.msg`, `.mbx`, and `.mbox` files.
 
 See [docs/screenshots.md](docs/screenshots.md) for full visual demonstrations and animated GIFs.
 
-![screen shot 2017-03-15 at 4 04 39 pm](https://cloud.githubusercontent.com/assets/164819/23974678/b8134482-0999-11e7-8af7-a10b1cbd7711.png)
+![Pulsar Email Syntax Highlighting](https://raw.githubusercontent.com/mariozaizar/language-eml/master/demo/demo.png)
 
 ---
 
