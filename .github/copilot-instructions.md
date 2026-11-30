@@ -19,6 +19,8 @@ This repository follows the architectural rules, security constraints, and conve
    - When introducing or altering regexes or parsers, always add unit tests in `spec/` verifying both valid parsing and pathological unclosed input resilience.
 
 4. **PR, Versioning & Release Guidelines**:
+   - **Never push directly to default branch**: Never push commits directly to `master`. Always create and push to a topic branch (`feat/*`, `fix/*`, `docs/*`).
+   - **Never merge PRs to default branch**: Never merge pull requests into `master`. Merging is strictly reserved for human maintainers.
    - Keep pull requests aligned with [.github/PULL_REQUEST_TEMPLATE.md](PULL_REQUEST_TEMPLATE.md).
    - Perform end-to-end release preparation for every PR: determine the appropriate SemVer bump (Major, Minor, or Patch), bump `"version"` in `package.json`, stage the new version block in `CHANGELOG.md` with the current date (`YYYY-MM-DD`), and update comparison links.
    - Keep changelog entries and PR descriptions synchronized as the PR evolves.

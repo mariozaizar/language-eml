@@ -83,7 +83,9 @@ npm test
 
 ## 5. Pull Requests & Release Conventions
 
-### Pull Request Rules
+### Pull Request Rules & Branch Protection
+- **Never Push Directly to Default Branch**: AI agents must never push commits directly to the default branch (`master`). Always create and push to a dedicated topic branch (e.g., `feat/*`, `fix/*`, `docs/*`).
+- **Never Merge Pull Requests**: AI agents must never merge pull requests into the default branch (`master`). Merging is strictly reserved for human maintainers after reviewing changes, CI status, and release staging.
 - All PRs must follow the structure defined in [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) (`Description of the Change`, `Tasks`, `Benefits`, `Possible Drawbacks`, `References`).
 - Keep PRs focused on a single change, bug fix, or dependency update.
 
