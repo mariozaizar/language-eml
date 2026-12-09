@@ -1,5 +1,12 @@
 # Change Log
 
+## [v1.5.1](https://github.com/mariozaizar/language-eml/tree/v1.5.1) (2026-12-09)
+[Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.5.0...v1.5.1)
+
+**Documentation:**
+
+- Expand `TODO.md` with planned file format detection, syntax highlighting, navigation, hover preview, command, and fixture synchronization items [\#53](https://github.com/mariozaizar/language-eml/pull/53) ([mariozaizar](https://github.com/mariozaizar))
+
 ## [v1.5.0](https://github.com/mariozaizar/language-eml/tree/v1.5.0) (2026-11-29)
 [Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.4.6...v1.5.0)
 
