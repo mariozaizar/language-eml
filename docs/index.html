@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <script>
+      try {
+        const stored = localStorage.getItem('color-scheme');
+        if (stored === 'light' || stored === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = stored;
+        }
+      } catch (_) {}
+    </script>
+    <title>language-eml — Email support for Pulsar &amp; Atom</title>
+    <meta
+      name="description"
+      content="Email syntax highlighting, live HTML preview, snippets, and RFC 2047/MIME decoders for Pulsar and legacy Atom editors."
+    >
+    <link rel="icon" type="image/png" href="images/icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="language-eml — Pulsar &amp; Atom">
+    <meta
+      property="og:description"
+      content="Email syntax highlighting, live HTML preview, snippets, and RFC 2047/MIME decoders for Pulsar and legacy Atom editors."
+    >
+    <meta property="og:url" content="https://mariozaizar.github.io/language-eml/">
+    <meta property="og:image" content="https://mariozaizar.github.io/language-eml/images/social.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="language-eml — Pulsar &amp; Atom">
+    <meta
+      name="twitter:description"
+      content="Email syntax highlighting, live HTML preview, snippets, and RFC 2047/MIME decoders for Pulsar and legacy Atom editors."
+    >
+    <meta name="twitter:image" content="https://mariozaizar.github.io/language-eml/images/social.png">
+    <link rel="stylesheet" href="styles.css">
+    <script src="theme.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-bar">
+        <a class="brand" href="./">
+          <img
+            class="brand-icon"
+            src="images/icon.png"
+            alt=""
+            width="32"
+            height="32"
+            decoding="async"
+          >
+          <span class="brand-name">language-eml</span>
+        </a>
+
+        <nav class="nav-actions" aria-label="Primary">
+          <div class="nav-links">
+            <a
+              class="nav-link"
+              href="https://github.com/mariozaizar/language-eml#installation"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Get Started
+            </a>
+            <a
+              class="nav-link"
+              href="https://github.com/mariozaizar/language-eml/blob/master/CHANGELOG.md"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              News
+            </a>
+            <a
+              class="nav-sponsor"
+              href="https://github.com/sponsors/mariozaizar"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg
+                class="sponsor-heart"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+              </svg>
+              <span>Sponsor</span>
+            </a>
+          </div>
+
+          <div class="nav-icons">
+            <button
+              type="button"
+              id="theme-toggle"
+              class="icon-button"
+              title="Toggle color theme"
+            >
+              <span class="theme-option theme-option-to-dark">
+                <svg
+                  class="nav-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+                <span class="sr-only">Switch to dark theme</span>
+              </span>
+              <span class="theme-option theme-option-to-light">
+                <svg
+                  class="nav-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <path d="M12 2v2"></path>
+                  <path d="M12 20v2"></path>
+                  <path d="m4.93 4.93 1.41 1.41"></path>
+                  <path d="m17.66 17.66 1.41 1.41"></path>
+                  <path d="M2 12h2"></path>
+                  <path d="M20 12h2"></path>
+                  <path d="m6.34 17.66-1.41 1.41"></path>
+                  <path d="m19.07 4.93-1.41 1.41"></path>
+                </svg>
+                <span class="sr-only">Switch to light theme</span>
+              </span>
+            </button>
+
+            <a
+              class="icon-button"
+              href="https://github.com/mariozaizar/language-eml"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub repository"
+              title="GitHub repository"
+            >
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"
+                ></path>
+              </svg>
+            </a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <h1 id="hero-title" class="hero-title">
+              Feature-rich email support for <span class="accent-text">Pulsar</span>
+            </h1>
+            <p class="hero-lead">
+              Email syntax highlighting, live HTML preview, authoring snippets, and
+              RFC 2047/MIME decoders for Pulsar and legacy Atom editors.
+            </p>
+
+            <div class="hero-actions">
+              <a
+                class="button button-primary"
+                href="https://packages.pulsar-edit.dev/packages/language-eml"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Pulsar Package Registry
+              </a>
+              <a
+                class="button button-secondary"
+                href="https://github.com/mariozaizar/language-eml/blob/master/docs/screenshots.md"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Demos &amp; Screenshots
+              </a>
+            </div>
+
+            <div class="cli-box" aria-label="Install via CLI">
+              <code id="cli-command" class="cli-code">ppm install language-eml</code>
+              <button
+                type="button"
+                id="copy-cli"
+                class="cli-copy"
+                aria-label="Copy install command"
+              >
+                Copy
+              </button>
+              <span id="copy-status" class="sr-only" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <button
+              type="button"
+              id="screenshot-trigger"
+              class="screenshot-trigger"
+              commandfor="screenshot-lightbox"
+              command="show-modal"
+              aria-label="View full-resolution screenshot"
+              title="Click to view full resolution"
+            >
+              <img
+                class="screenshot screenshot-light"
+                src="images/light.png"
+                alt="language-eml email syntax highlighting in Pulsar light theme"
+                width="3164"
+                height="1922"
+                decoding="async"
+                fetchpriority="high"
+              >
+              <img
+                class="screenshot screenshot-dark"
+                src="images/dark.png"
+                alt="language-eml email syntax highlighting in Pulsar dark theme"
+                width="3164"
+                height="1922"
+                decoding="async"
+                fetchpriority="high"
+              >
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="features" aria-labelledby="features-heading">
+        <div class="container">
+          <div class="features-header">
+            <h2 id="features-heading" class="features-heading">
+              Everything you need for raw emails
+            </h2>
+            <p class="features-subheading">
+              Read, preview, decode, and author RFC 5322 messages directly inside Pulsar and Atom.
+            </p>
+          </div>
+          <div class="features-grid">
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <h3 class="feature-title">RFC 5322 highlighting</h3>
+              <p class="feature-desc">
+                Highlights headers, MIME boundaries, quoted-printable blocks, and embedded bodies across .eml, .msg, .mbx, and .mbox files.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </div>
+              <h3 class="feature-title">Live email preview</h3>
+              <p class="feature-desc">
+                Render raw email messages live in a side-by-side split pane with Ctrl+Alt+1 directly inside Pulsar.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                  <path d="M3 3v5h5"></path>
+                  <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+                  <path d="M16 16h5v5"></path>
+                </svg>
+              </div>
+              <h3 class="feature-title">Base64 decoding</h3>
+              <p class="feature-desc">
+                Decode MIME Base64 blocks in place with Ctrl+Alt+3 and automatic Content-Type charset detection.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+              </div>
+              <h3 class="feature-title">Quoted-Printable decoding</h3>
+              <p class="feature-desc">
+                Decode Quoted-Printable content with Ctrl+Alt+2 across UTF-8, Windows-1251, ISO-8859, and other charsets.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m5 8 6 6"></path>
+                  <path d="m4 14 6-6 2-3"></path>
+                  <path d="M2 5h12"></path>
+                  <path d="M7 2h1"></path>
+                  <path d="m22 22-5-10-5 10"></path>
+                  <path d="M14 18h6"></path>
+                </svg>
+              </div>
+              <h3 class="feature-title">RFC 2047 Encoded-Words</h3>
+              <p class="feature-desc">
+                Convert internationalized Base64 and Q-encoded header sequences into readable Unicode with RFC 2047 whitespace collapsing.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="12" y1="18" x2="12" y2="12"></line>
+                  <line x1="9" y1="15" x2="15" y2="15"></line>
+                </svg>
+              </div>
+              <h3 class="feature-title">Email authoring snippets</h3>
+              <p class="feature-desc">
+                Scaffold Plain-Text, HTML, Multipart, and attachment email templates in seconds with built-in snippets.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="M6 8h.001"></path>
+                  <path d="M10 8h.001"></path>
+                  <path d="M14 8h.001"></path>
+                  <path d="M18 8h.001"></path>
+                  <path d="M8 12h.001"></path>
+                  <path d="M12 12h.001"></path>
+                  <path d="M16 12h.001"></path>
+                  <path d="M7 16h10"></path>
+                </svg>
+              </div>
+              <h3 class="feature-title">Shortcuts &amp; menus</h3>
+              <p class="feature-desc">
+                Trigger previews and decoders instantly with Ctrl+Alt+1/2/3 keymaps, context menus, or the Command Palette.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </div>
+              <h3 class="feature-title">Pulsar &amp; legacy Atom</h3>
+              <p class="feature-desc">
+                Actively maintained for Pulsar (&gt;=1.0.0) with linear-time ReDoS-safe decoders while remaining backwards-compatible with Atom.
+              </p>
+            </article>
+          </div>
+
+          <div class="features-more">
+            <a
+              class="features-more-link"
+              href="https://github.com/mariozaizar/language-eml/blob/master/docs/screenshots.md"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Explore full demos and screenshots</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-bar">
+        <p class="footer-copy">
+          &copy; 2019&ndash;2026
+          <a
+            href="https://github.com/mariozaizar"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Mario Zaizar</a>
+          &middot;
+          <a
+            href="https://github.com/mariozaizar/language-eml/blob/master/LICENSE.md"
+            target="_blank"
+            rel="noopener noreferrer"
+          >MIT License</a>
+        </p>
+        <div class="footer-links">
+          <a
+            href="https://github.com/mariozaizar/language-eml"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+          <a
+            href="https://github.com/mariozaizar/language-eml/blob/master/CONTRIBUTING.md"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Get Involved
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <dialog
+      id="screenshot-lightbox"
+      class="lightbox"
+      closedby="any"
+      aria-label="Full-resolution editor screenshot"
+    >
+      <div class="lightbox-body">
+        <button
+          type="button"
+          id="lightbox-close"
+          class="lightbox-close"
+          commandfor="screenshot-lightbox"
+          command="close"
+          aria-label="Close full-resolution screenshot"
+          title="Close (Esc)"
+        >
+          <svg
+            class="nav-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+        <img
+          class="lightbox-image screenshot-light"
+          src="images/light.png"
+          alt="language-eml email syntax highlighting in Pulsar light theme (full resolution)"
+          width="3164"
+          height="1922"
+          loading="lazy"
+          decoding="async"
+        >
+        <img
+          class="lightbox-image screenshot-dark"
+          src="images/dark.png"
+          alt="language-eml email syntax highlighting in Pulsar dark theme (full resolution)"
+          width="3164"
+          height="1922"
+          loading="lazy"
+          decoding="async"
+        >
+      </div>
+    </dialog>
+  </body>
+</html>
