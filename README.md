@@ -65,7 +65,9 @@ Supports `.eml`, `.msg`, `.mbx`, and `.mbox` files.
 
 See [docs/screenshots.md](docs/screenshots.md) for full visual demonstrations and animated GIFs.
 
-![Pulsar Email Syntax Highlighting](https://raw.githubusercontent.com/mariozaizar/language-eml/master/demo/demo.png)
+![Pulsar Email Syntax Highlighting in dark mode](https://raw.githubusercontent.com/mariozaizar/language-eml/master/demo/dark.png)
+
+![Pulsar Email Syntax Highlighting in light mode](https://raw.githubusercontent.com/mariozaizar/language-eml/master/demo/light.png)
 
 ---
 
@@ -77,6 +79,7 @@ Contributions are greatly appreciated. Please follow our [Contributing Guide](CO
 
 ## Links
 
+* Website: [mariozaizar.github.io/language-eml](https://mariozaizar.github.io/language-eml/)
 * Pulsar Package Registry: [packages.pulsar-edit.dev/packages/language-eml](https://packages.pulsar-edit.dev/packages/language-eml)
 * Email on Sublime Text & bat: [email.sublime-syntax](https://github.com/mariozaizar/email.sublime-syntax)
 * Email on TextMate: [eml-tmLanguage](https://github.com/mariozaizar/eml-tmLanguage)

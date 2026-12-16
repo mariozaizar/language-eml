@@ -1,5 +1,14 @@
 # Change Log
 
+## [v1.5.2](https://github.com/mariozaizar/language-eml/tree/v1.5.2) (2026-12-15)
+[Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.5.1...v1.5.2)
+
+**Documentation & Promotional Site:**
+
+- Add a single-page GitHub Pages promotional website in `docs/` (`index.html`, `styles.css`, `theme.js`, `.nojekyll`, and `docs/images/`) featuring Pulsar cosmic violet accents, top navigation (`Get Started`, `News`, `Sponsor`, dark/light theme toggle, GitHub link), Pulsar Package Registry & `ppm install language-eml` install CTAs, theme-switching light/dark editor screenshots (`light.png`, `dark.png`) with a full-resolution lightbox modal, an 8-card feature highlight grid, and footer links [\#54](https://github.com/mariozaizar/language-eml/pull/54) ([mariozaizar](https://github.com/mariozaizar))
+- Replace `demo/demo.png` with separate high-resolution `demo/dark.png` and `demo/light.png` Pulsar screenshots (plus `demo/tool.png`) and update `README.md` accordingly [\#54](https://github.com/mariozaizar/language-eml/pull/54) ([mariozaizar](https://github.com/mariozaizar))
+- Update `package.json` (`homepage`), `README.md`, `AGENTS.md`, and `docs/resources.md` to reference `https://mariozaizar.github.io/language-eml/`, and align `.github/PULL_REQUEST_TEMPLATE.md` with a `### Screenshots` section [\#54](https://github.com/mariozaizar/language-eml/pull/54) ([mariozaizar](https://github.com/mariozaizar))
+
 ## [v1.5.1](https://github.com/mariozaizar/language-eml/tree/v1.5.1) (2026-12-09)
 [Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.5.0...v1.5.1)
 

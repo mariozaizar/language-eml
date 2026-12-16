@@ -7,6 +7,7 @@ Welcome to `language-eml`. This document provides essential context, architectur
 ## 1. Project Overview & Scope
 
 - **Repository**: [`mariozaizar/language-eml`](https://github.com/mariozaizar/language-eml)
+- **Website**: [`mariozaizar.github.io/language-eml`](https://mariozaizar.github.io/language-eml/)
 - **Purpose**: Email file support (EML, MSG, MBX, MBOX) for Pulsar and Atom text editors.
 - **Standards Conformance**:
   - [RFC 5322](https://tools.ietf.org/html/rfc5322): Internet Message Format
@@ -34,7 +35,7 @@ Welcome to `language-eml`. This document provides essential context, architectur
 ├── spec/
 │   ├── fixtures/              # Sample .eml fixtures (basic, multipart, windows-1251)
 │   └── *.test.js              # Unit tests (using Node.js native test runner)
-├── docs/                      # Documentation and resources
+├── docs/                      # Documentation, resources, and GitHub Pages promotional site (excluded via .npmignore)
 ├── .github/
 │   ├── workflows/             # GitHub Actions CI (CodeQL, OSSAR, automated release)
 │   ├── ISSUE_TEMPLATE/        # Standardized issue templates

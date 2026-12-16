@@ -14,6 +14,7 @@
 
 ### Editor & Platform Documentation
 
+- [Project Website (`mariozaizar.github.io/language-eml`)](https://mariozaizar.github.io/language-eml/)
 - [Pulsar Documentation](https://pulsar-edit.dev/docs/)
 - [Pulsar Package Registry (`language-eml`)](https://packages.pulsar-edit.dev/packages/language-eml)
 - [Pulsar GitHub Organization](https://github.com/pulsar-edit)
