@@ -166,7 +166,11 @@ a {
 
 .brand-icon {
   display: block;
-  border-radius: 7px;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  object-fit: cover;
 }
 
 .nav-actions {
@@ -263,12 +267,14 @@ a {
   display: block;
 }
 
-/* Theme-switched elements (screenshots + toggle icon/label) */
+/* Theme-switched elements (brand icon, screenshots, toggle icon/label) */
+.theme-img-dark,
 .screenshot-dark,
 .theme-option-to-light {
   display: none;
 }
 
+.theme-img-light,
 .screenshot-light {
   display: block;
 }
@@ -278,11 +284,13 @@ a {
 }
 
 @media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-img-light,
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .screenshot-light,
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-option-to-dark {
     display: none;
   }
 
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-img-dark,
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .screenshot-dark {
     display: block;
   }
@@ -292,11 +300,13 @@ a {
   }
 }
 
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-img-light,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .screenshot-light,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-option-to-dark {
   display: none;
 }
 
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-img-dark,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .screenshot-dark {
   display: block;
 }
