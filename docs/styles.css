@@ -158,6 +158,19 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 0.625rem;
+}
+
+.brand-avatar-link {
+  display: inline-flex;
+  border-radius: 50%;
+  transition: opacity 150ms ease;
+}
+
+.brand-avatar-link:hover {
+  opacity: 0.85;
+}
+
+.brand-name {
   text-decoration: none;
   font-weight: 600;
   font-size: 1.0625rem;
