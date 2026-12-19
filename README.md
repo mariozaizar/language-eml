@@ -19,11 +19,11 @@ Supports `.eml`, `.msg`, `.mbx`, and `.mbox` files.
 > :bulb: Sublime Text and `bat` users, check out [email.sublime-syntax](https://github.com/mariozaizar/email.sublime-syntax).
 
 * **Grammar**:
-  * [Syntax highlighting](docs/screenshots.md#syntax-highlighting) for `.eml`, `.msg`, `.mbx`, and `.mbox` files based on [RFC 5322](https://tools.ietf.org/html/rfc5322).
+  * Syntax highlighting for `.eml`, `.msg`, `.mbx`, and `.mbox` files based on [RFC 5322](https://tools.ietf.org/html/rfc5322).
 * **Snippets**:
-  * [Plain-Text email template](docs/screenshots.md#plain-text-email-template).
+  * Plain-Text email template.
   * HTML email template.
-  * [Multipart email template](docs/screenshots.md#multipart-email-template).
+  * Multipart email template.
   * Attachments email template.
 * **Hover Previews** *(configurable via `language-eml.hoverPreviewsEnabled`)*:
   * Inline image preview on hover for Base64-encoded `PNG`, `JPEG`, and `GIF` attachments (with dimensions and size).
@@ -31,9 +31,9 @@ Supports `.eml`, `.msg`, `.mbx`, and `.mbox` files.
   * RFC 2047 encoded-word Unicode preview with charset and encoding metadata.
   * Local time, UTC, and relative timestamp preview on hover for `Date:`, `Received:`, and MBOX `From ` headers.
 * **Commands**:
-  * [Preview email](docs/screenshots.md#email-preview) rendered live in a split pane.
-  * [Base64 decoding](docs/screenshots.md#base64-decoding) for MIME encoded content.
-  * [Quoted-Printable decoding](docs/screenshots.md#qp-quoted-printable-decoding) supporting UTF-8 and Windows-1251.
+  * Preview email rendered live in a split pane.
+  * Base64 decoding for MIME encoded content.
+  * Quoted-Printable decoding supporting UTF-8 and Windows-1251.
   * RFC 2047 Encoded-Words decoding (`language-eml:encoded-words-decode`).
   * Export Attachment to File (`language-eml:export-attachment`) for Base64, Quoted-Printable, and plain-text MIME attachments.
   * Generate Delivery Report (`language-eml:generate-delivery-report`) parsing `Received:` headers into a Markdown relay table, Mermaid `pie` chart, and horizontal Mermaid `flowchart LR`.
@@ -74,8 +74,6 @@ See [FEATURES.md](FEATURES.md) for the complete feature guide.
 ---
 
 ## Demos
-
-See [docs/screenshots.md](docs/screenshots.md) for full visual demonstrations and animated GIFs.
 
 ![Pulsar Email Syntax Highlighting in dark mode](https://raw.githubusercontent.com/mariozaizar/language-eml/main/demo/dark.png)
 
