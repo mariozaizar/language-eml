@@ -93,6 +93,9 @@ Contributions are greatly appreciated. Please follow our [Contributing Guide](CO
 
 * Website: [mariozaizar.github.io/language-eml](https://mariozaizar.github.io/language-eml/)
 * Full Feature Guide: [FEATURES.md](FEATURES.md)
+* Installation Guide: [INSTALL.md](INSTALL.md)
+* Architecture: [ARCHITECTURE.md](ARCHITECTURE.md)
+* Accessibility: [ACCESSIBILITY.md](ACCESSIBILITY.md)
 * Pulsar Package Registry: [packages.pulsar-edit.dev/packages/language-eml](https://packages.pulsar-edit.dev/packages/language-eml)
 * Email on Sublime Text & bat: [email.sublime-syntax](https://github.com/mariozaizar/email.sublime-syntax)
 * Email on TextMate: [eml-tmLanguage](https://github.com/mariozaizar/eml-tmLanguage)

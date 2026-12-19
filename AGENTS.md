@@ -22,29 +22,43 @@ Welcome to `language-eml`. This document provides essential context, architectur
 ```
 .
 ├── grammars/
-│   └── email.cson             # TextMate/Pulsar grammar definitions in CSON format
+│   └── language-eml.cson      # TextMate/Pulsar grammar definitions in CSON format
 ├── lib/
-│   ├── language-eml.coffee    # Main package entry point, command registrations, decoders
-│   └── language-eml-view.js   # Preview renderer view and HTML body extraction logic
+│   ├── language-eml.coffee    # Main package entry point, config, commands, hover lifecycle
+│   ├── language-eml-view.js   # Preview renderer view and HTML body extraction logic
+│   ├── email-parser.js        # Linear-time RFC 5322 / MIME / MBOX structural parser
+│   ├── decoders.js            # Charset-aware Base64, Quoted-Printable, and RFC 2047 decoders
+│   ├── attachments.js         # Attachment extraction, filename sanitization, non-clobbering save
+│   ├── delivery-report.js     # Received: header parser and Markdown/Mermaid delivery report builder
+│   ├── anonymizer.js          # 2-pass identity-based email and display-name anonymizer
+│   ├── hover-previews.js      # Base64 image/text, RFC 2047, and timestamp hover HTML builders
+│   └── hover-controller.js    # Native Pulsar/Atom marker overlay hover controller
 ├── keymaps/
-│   └── language-eml.json      # Default keyboard shortcuts (Ctrl+Alt+1, 2, 3)
+│   └── language-eml.cson      # Default keyboard shortcuts (Ctrl+Alt+1, 2, 3, 4)
 ├── menus/
-│   └── language-eml.json      # Context and application menu registrations
+│   └── language-eml.cson      # Context and application menu registrations
 ├── snippets/
-│   └── language-eml.cson      # Email authoring templates (basic, html, multipart)
+│   └── language-eml.cson      # Email authoring templates (basic, html, multipart, attachments)
+├── styles/
+│   └── language-eml.less      # Theme-aware preview and hover tooltip styles
 ├── scripts/
+│   ├── link_pulsar.sh         # Helper to link/unlink local dev checkout via ppm/apm
 │   └── sync_fixtures.sh       # Downloads & SHA-256-verifies fixture archives from mariozaizar/emails
 ├── spec/
 │   ├── fixtures/emails/       # Synced raw email corpus from mariozaizar/emails (preserved raw bytes via .gitattributes)
-│   └── *.test.js              # Unit tests (using Node.js native test runner)
+│   └── *.test.js              # Unit & ReDoS tests (using Node.js native test runner)
 ├── docs/                      # Documentation, resources, and GitHub Pages promotional site (excluded via .npmignore)
 ├── .github/
-│   ├── workflows/             # GitHub Actions CI (CodeQL, OSSAR, fixture sync, automated release)
-│   ├── ISSUE_TEMPLATE/        # Standardized issue templates
+│   ├── workflows/             # GitHub Actions CI (Tests, CodeQL, OSSAR, fixture sync, automated release)
+│   ├── ISSUE_TEMPLATE/        # Structured YAML GitHub Issue Forms (bug_report.yml, feature_request.yml, config.yml)
 │   ├── dependabot.yml         # Monthly dependency updates for npm and github-actions
 │   ├── copilot-instructions.md# GitHub Copilot instructions pointer
 │   └── PULL_REQUEST_TEMPLATE.md
+├── ACCESSIBILITY.md           # Accessibility guidelines and feedback channel
+├── ARCHITECTURE.md            # Internal module architecture and security/performance invariants
 ├── CHANGELOG.md               # Curated changelog following Keep a Changelog conventions
+├── FEATURES.md                # Full feature reference guide
+├── INSTALL.md                 # Installation and local development linking guide
 ├── package.json               # Package manifests, dependencies, scripts, engines
 └── SECURITY.md                # Responsible disclosure and security policy
 ```

@@ -1,0 +1,53 @@
+name: Bug report
+description: Report incorrect highlighting, hover preview glitches, decoder/command errors, or preview bugs
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue!
+        **Security vulnerabilities** should not be reported here — please use [GitHub Private Vulnerability Reporting](https://github.com/mariozaizar/language-eml/security/advisories/new) instead.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug and what you expected to happen instead.
+      placeholder: e.g. Hovering over a Base64 PNG block didn't show a preview, or a folded header wasn't highlighted as expected.
+    validations:
+      required: true
+
+  - type: textarea
+    id: sample
+    attributes:
+      label: Minimal email sample
+      description: Paste a minimal, sanitized `.eml` or `.mbox` snippet that reproduces the issue (remove any private data).
+      render: email
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Pulsar/Atom version, package version & OS
+      description: Include your OS, Pulsar (or Atom) version, and `language-eml` version.
+      placeholder: e.g. Pulsar 1.125.0, language-eml v1.7.0, macOS 15
+    validations:
+      required: true
+
+  - type: input
+    id: theme
+    attributes:
+      label: UI & Syntax Theme
+      description: Optional — helpful for highlighting or hover tooltip contrast issues.
+      placeholder: e.g. One Dark UI / One Dark Syntax, One Light
+    validations:
+      required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Screenshots, Developer Tools Console errors, or `Editor: Log Cursor Scope` output.
+    validations:
+      required: false

@@ -1,0 +1,37 @@
+name: Feature request
+description: Suggest an enhancement, new header grammar, hover preview improvement, or command
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What workflow or email pattern would this improve?
+      placeholder: e.g. When inspecting emails with X header or Y attachment format, it's hard to...
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed behavior
+      description: Describe what you'd like to see in Pulsar/Atom.
+    validations:
+      required: true
+
+  - type: textarea
+    id: sample
+    attributes:
+      label: Example email snippet
+      description: Optional — paste a sanitized `.eml` or `.mbox` example illustrating the format or feature.
+      render: email
+    validations:
+      required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Alternatives & additional context
+      description: Any RFC references, screenshots, or alternative approaches you've considered.
+    validations:
+      required: false
