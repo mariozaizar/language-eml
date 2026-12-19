@@ -5,8 +5,9 @@ This guide documents the implemented capabilities of `language-eml` for **Pulsar
 ## Supported File Formats
 
 - `.eml` — Raw RFC 5322 / MIME email messages
-- `.mbox`, `.mbx` — Multi-message Unix & Mozilla MBOX archives
+- `.mbox`, `.mbx`, `.mboxz` — Multi-message Unix & Mozilla MBOX archives
 - `.msg` — Raw RFC 5322 text messages
+- Extensionless RFC 5322 / Maildir files auto-detected via `firstLineMatch` (`From <sender> <day>`, `Return-Path:`, `Delivered-To:`, `Received:`, `MIME-Version:`, `Message-ID:`, `From:`, `To:`, `Subject:`, `Date:`)
 
 ## Syntax Highlighting (`grammars/language-eml.cson`)
 
@@ -36,6 +37,7 @@ Access email actions from the **Command Palette**, the right-click **`Email (EML
 - **RFC 2047 Encoded-Words Decode** (`language-eml:encoded-words-decode`, <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>4</kbd>): Decodes Base64 (`B`) and Quoted-Printable (`Q`) encoded-words in place across UTF-8, Windows-1251, ISO-8859, KOI8-R, Shift-JIS, and more, collapsing adjacent linear whitespace per RFC 2047 §6.2.
 - **Quoted-Printable Decode / Encode** (`language-eml:quoted-printable-decode`, <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>2</kbd>; `language-eml:quoted-printable-encode`): Charset-aware in-place decoding (auto-detecting preceding `Content-Type` charset with UTF-8 and Windows-1251 fallbacks) and encoding.
 - **Base64 Decode / Encode** (`language-eml:base64-decode`, <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>3</kbd>; `language-eml:base64-encode`): Charset-aware in-place decoding and encoding.
+- **Context-Aware Comment Toggling** (`language-eml:toggle-comment`, <kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>/</kbd>): Toggles RFC 5322 `( ... )` comments inside top-level and MIME part header blocks and `> ` reply quotes inside message bodies.
 
 ## Email Authoring Snippets
 

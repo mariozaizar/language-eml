@@ -3,3 +3,4 @@
     # NOTE: RFC2821 line MUST < 998 chars, and SHOULD < 78 characters, excluding CRLF (2)(\.
     preferredLineLength: 76
     showInvisibles: true
+    commentStart: '> '

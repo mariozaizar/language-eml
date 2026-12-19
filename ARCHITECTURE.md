@@ -7,7 +7,7 @@ This document outlines the internal architecture of `language-eml`, a Pulsar and
 - **RFC 5322**: Internet Message Format (headers, folding, addresses, timestamps, `Received:` delivery traces, Message-IDs)
 - **RFC 2045–2049**: Multipurpose Internet Mail Extensions (MIME boundaries, multipart bodies, Base64 & Quoted-Printable encodings)
 - **RFC 2047 / RFC 2231**: Internationalized header encoded-words (`=?charset?B|Q?...?=`) and extended parameter filenames (`filename*=`)
-- **Target Formats**: `.eml`, `.msg`, `.mbx`, `.mbox`
+- **Target Formats**: `.eml`, `.msg`, `.mbx`, `.mbox`, `.mboxz`, and extensionless RFC 5322 / Maildir files
 
 ## Module Overview
 

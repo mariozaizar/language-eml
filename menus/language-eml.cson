@@ -56,6 +56,10 @@
       {
         'label': 'Anonymize Emails and Names',
         'command': 'language-eml:anonymize'
+      },
+      {
+        'label': 'Toggle Reply Quote / Header Comment',
+        'command': 'language-eml:toggle-comment'
       }
     ]
   ]
@@ -114,6 +118,10 @@
         {
           'label': 'Anonymize Emails and Names',
           'command': 'language-eml:anonymize'
+        },
+        {
+          'label': 'Toggle Reply Quote / Header Comment',
+          'command': 'language-eml:toggle-comment'
         }
       ]
     ]

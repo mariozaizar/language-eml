@@ -1,5 +1,15 @@
 # Change Log
 
+## [v1.8.0](https://github.com/mariozaizar/language-eml/tree/v1.8.0) (2026-12-18)
+[Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.7.2...v1.8.0)
+
+**New Features & Editing:**
+
+- Add `.mboxz` file extension support in `grammars/language-eml.cson` (`fileTypes`) and `package.json` (`keywords`) ([mariozaizar](https://github.com/mariozaizar))
+- Add linear-time `firstLineMatch` auto-detection in `grammars/language-eml.cson` for extensionless RFC 5322 / Maildir files (`From <sender> <day>`, `Return-Path:`, `Delivered-To:`, `Received:`, `MIME-Version:`, `Message-ID:`, `From:`, `To:`, `Subject:`, `Date:`) ([mariozaizar](https://github.com/mariozaizar))
+- Add context-aware reply-quote (`> `) and RFC 5322 header comment (`( ... )`) toggling (`lib/comment-toggle.js`, `language-eml:toggle-comment`, `Cmd+/` / `Ctrl+/` keymap, and `commentStart: '> '` in `settings/language-eml.cson`) ([mariozaizar](https://github.com/mariozaizar))
+- Add unit and ReDoS test suites in `spec/grammar.test.js` and `spec/comment-toggle.test.js` and update `README.md`, `FEATURES.md`, `ARCHITECTURE.md`, `docs/index.html`, and `TODO.md` ([mariozaizar](https://github.com/mariozaizar))
+
 ## [v1.7.2](https://github.com/mariozaizar/language-eml/tree/v1.7.2) (2026-12-18)
 [Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.7.1...v1.7.2)
 
