@@ -85,8 +85,8 @@ npm test
 ## 5. Pull Requests & Release Conventions
 
 ### Pull Request Rules & Branch Protection
-- **Never Push Directly to Default Branch**: AI agents must never push commits directly to the default branch (`master`). Always create and push to a dedicated topic branch (e.g., `feat/*`, `fix/*`, `docs/*`).
-- **Never Merge Pull Requests**: AI agents must never merge pull requests into the default branch (`master`). Merging is strictly reserved for human maintainers after reviewing changes, CI status, and release staging.
+- **Never Push Directly to Default Branch**: AI agents must never push commits directly to the default branch (`main`). Always create and push to a dedicated topic branch (e.g., `feat/*`, `fix/*`, `docs/*`).
+- **Never Merge Pull Requests**: AI agents must never merge pull requests into the default branch (`main`). Merging is strictly reserved for human maintainers after reviewing changes, CI status, and release staging.
 - All PRs must follow the structure defined in [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) (`Description of the Change`, `Tasks`, `Benefits`, `Possible Drawbacks`, `References`).
 - Keep PRs focused on a single change, bug fix, or dependency update.
 
@@ -99,4 +99,4 @@ npm test
 - Bump `"version"` in `package.json` to the proposed version.
 - Stage the proposed version directly in `CHANGELOG.md` with today's date in `YYYY-MM-DD` (e.g., `## [v1.5.0](https://github.com/mariozaizar/language-eml/tree/v1.5.0) (YYYY-MM-DD)`), document all added/changed/fixed features under standard subheadings with PR links, and update the full changelog comparison link.
 - Keep these entries synchronized and accurate as the PR evolves across commits and reviews.
-- *Release Automation*: Agents propose the version bump in `package.json` and stage the release notes in `CHANGELOG.md`; the maintainer reviews and merges the PR. Merging into `master` automatically triggers [`.github/workflows/release.yml`](.github/workflows/release.yml), which extracts release notes from `CHANGELOG.md`, tags the commit (`vX.Y.Z`), and publishes the GitHub Release.
+- *Release Automation*: Agents propose the version bump in `package.json` and stage the release notes in `CHANGELOG.md`; the maintainer reviews and merges the PR. Merging into `main` automatically triggers [`.github/workflows/release.yml`](.github/workflows/release.yml), which extracts release notes from `CHANGELOG.md`, tags the commit (`vX.Y.Z`), and publishes the GitHub Release.
