@@ -60,7 +60,7 @@ In your editor, open the Command Palette (<kbd>Cmd</kbd>/<kbd>Ctrl</kbd> + <kbd>
 
 ## Submitting Pull Requests
 
-1. Create a feature branch from `master`.
+1. Create a feature branch from `main`.
 2. Keep PRs focused on a single change or fix.
 3. Add or update tests in `spec/` for any new functionality or bug fixes.
 4. Fill out the checklist in the [Pull Request Template](.github/PULL_REQUEST_TEMPLATE.md).
@@ -70,7 +70,7 @@ In your editor, open the Command Palette (<kbd>Cmd</kbd>/<kbd>Ctrl</kbd> + <kbd>
 
 - **External Contributors**: You can focus purely on code and tests — you do not need to manually update `CHANGELOG.md` or manage version tags in your PR. Maintainers will handle changelog curation and release versioning upon merge.
 - **AI Coding Agents**: Must perform end-to-end release preparation as outlined in [AGENTS.md](AGENTS.md), proposing appropriate SemVer version bumps in `package.json` and staging release notes directly in `CHANGELOG.md`.
-- **Clean Merge & Automated Release**: Maintainers review and merge PRs directly into `master`. Merging automatically triggers [`.github/workflows/release.yml`](.github/workflows/release.yml) to tag the release and publish it on GitHub.
+- **Clean Merge & Automated Release**: Maintainers review and merge PRs directly into `main`. Merging automatically triggers [`.github/workflows/release.yml`](.github/workflows/release.yml) to tag the release and publish it on GitHub.
 
 ---
 

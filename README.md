@@ -1,10 +1,10 @@
-![social](https://raw.githubusercontent.com/mariozaizar/language-eml/master/demo/social.png)
+![social](https://raw.githubusercontent.com/mariozaizar/language-eml/main/demo/social.png)
 
 [![Pulsar package](https://img.shields.io/badge/Pulsar-language--eml-5942f4?style=flat-square)](https://packages.pulsar-edit.dev/packages/language-eml)
 [![GitHub release](https://img.shields.io/github/v/release/mariozaizar/language-eml?include_prereleases&style=flat-square)](https://github.com/mariozaizar/language-eml/releases)
-[![CI Status](https://img.shields.io/github/actions/workflow/status/mariozaizar/language-eml/codeql-analysis.yml?branch=master&label=CodeQL&style=flat-square)](https://github.com/mariozaizar/language-eml/actions)
+[![CI Status](https://img.shields.io/github/actions/workflow/status/mariozaizar/language-eml/codeql-analysis.yml?branch=main&label=CodeQL&style=flat-square)](https://github.com/mariozaizar/language-eml/actions)
 [![GitHub issues](https://img.shields.io/github/issues/mariozaizar/language-eml.svg?style=flat-square)](https://github.com/mariozaizar/language-eml/issues)
-[![GitHub license](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](https://raw.githubusercontent.com/mariozaizar/language-eml/master/LICENSE.md)
+[![GitHub license](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](https://raw.githubusercontent.com/mariozaizar/language-eml/main/LICENSE.md)
 
 # Language-eml
 
@@ -65,9 +65,9 @@ Supports `.eml`, `.msg`, `.mbx`, and `.mbox` files.
 
 See [docs/screenshots.md](docs/screenshots.md) for full visual demonstrations and animated GIFs.
 
-![Pulsar Email Syntax Highlighting in dark mode](https://raw.githubusercontent.com/mariozaizar/language-eml/master/demo/dark.png)
+![Pulsar Email Syntax Highlighting in dark mode](https://raw.githubusercontent.com/mariozaizar/language-eml/main/demo/dark.png)
 
-![Pulsar Email Syntax Highlighting in light mode](https://raw.githubusercontent.com/mariozaizar/language-eml/master/demo/light.png)
+![Pulsar Email Syntax Highlighting in light mode](https://raw.githubusercontent.com/mariozaizar/language-eml/main/demo/light.png)
 
 ---
 
