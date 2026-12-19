@@ -39,7 +39,6 @@
 ## Autocomplete & Integrations
 
 - [ ] API for mxtoolbox.com (send this email to Email Headers analysis)
-- [ ] Explore faker snippet integration for email test generation (formerly `atom-faker`)
 
 ## Testing & Infrastructure
 
