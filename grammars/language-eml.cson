@@ -1,5 +1,5 @@
 scopeName: 'text.eml.basic'
-name: 'Email (EML)'
+name: 'Email'
 fileTypes: ['eml', 'msg', 'mbx', 'mbox', 'mboxz']
 firstLineMatch: '^(?:From \\S+[ \\t]+(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\\b|(?:Return-Path|Delivered-To|Received|(?:MIME|Mime)-Version|Message-(?:ID|Id)|From|To|Subject|Date):[ \\t])'
 patterns: [

@@ -1,5 +1,15 @@
 # Change Log
 
+## [v1.8.1](https://github.com/mariozaizar/language-eml/tree/v1.8.1) (2026-12-19)
+[Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.8.0...v1.8.1)
+
+**Menus, Commands & Grammar Naming:**
+
+- Rename user-facing menu labels (`menus/language-eml.cson`) and grammar display name (`grammars/language-eml.cson`) from `Email (EML)` to `Email` while preserving `scopeName: 'text.eml.basic'` and the `language-eml` package name per Pulsar conventions ([mariozaizar](https://github.com/mariozaizar))
+- Add explicit `Email: ...` Command Palette `displayName` descriptors in `lib/language-eml.js` while keeping all `language-eml:*` command IDs stable for backwards-compatible user keymaps ([mariozaizar](https://github.com/mariozaizar))
+- Fix preview menu entries in `menus/language-eml.cson` to invoke the registered `language-eml:email-preview` command instead of `language-eml:html-preview` ([mariozaizar](https://github.com/mariozaizar))
+- Add unit tests in `spec/grammar.test.js` verifying menu/grammar labels, `Email: ` Command Palette display names, and menu/keymap command registration parity, and update `FEATURES.md` and `TODO.md` ([mariozaizar](https://github.com/mariozaizar))
+
 ## [v1.8.0](https://github.com/mariozaizar/language-eml/tree/v1.8.0) (2026-12-18)
 [Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.7.2...v1.8.0)
 
