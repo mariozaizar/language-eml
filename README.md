@@ -25,6 +25,11 @@ Supports `.eml`, `.msg`, `.mbx`, and `.mbox` files.
   * HTML email template.
   * [Multipart email template](docs/screenshots.md#multipart-email-template).
   * Attachments email template.
+* **Hover Previews** *(configurable via `language-eml.hoverPreviewsEnabled`)*:
+  * Inline image preview on hover for Base64-encoded `PNG`, `JPEG`, and `GIF` attachments (with dimensions and size).
+  * Decoded text preview on hover for Base64 text blocks (first 50 lines, charset-aware).
+  * RFC 2047 encoded-word Unicode preview with charset and encoding metadata.
+  * Local time, UTC, and relative timestamp preview on hover for `Date:`, `Received:`, and MBOX `From ` headers.
 * **Commands**:
   * [Preview email](docs/screenshots.md#email-preview) rendered live in a split pane.
   * [Base64 decoding](docs/screenshots.md#base64-decoding) for MIME encoded content.

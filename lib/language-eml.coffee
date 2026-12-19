@@ -5,6 +5,7 @@ decoders = require './decoders'
 attachments = require './attachments'
 deliveryReport = require './delivery-report'
 anonymizer = require './anonymizer'
+{HoverController} = require './hover-controller'
 
 # Node & External
 fs = require 'fs'
@@ -23,8 +24,17 @@ catch
 AtomPanelView = null
 
 module.exports =
+  config:
+    hoverPreviewsEnabled:
+      type: 'boolean'
+      default: true
+      title: 'Enable Hover Previews'
+      description: 'Show hover tooltips for Base64 images/text, RFC 2047 encoded-words, and email timestamps.'
+
   deactivate: ->
     log "Deactivated"
+    @hoverController?.dispose()
+    @hoverController = null
     @subscriptions?.dispose()
 
   desactivate: ->
@@ -32,6 +42,8 @@ module.exports =
 
   activate: ->
     @subscriptions = new CompositeDisposable()
+    @hoverController = new HoverController()
+    @hoverController.start()
 
     @subscriptions.add atom.commands.add 'atom-workspace',
       'language-eml:base64-decode': =>

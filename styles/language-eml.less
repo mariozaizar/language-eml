@@ -12,3 +12,72 @@
 .language-eml-preview {
   background-color: #FFF;
 }
+
+.language-eml-hover-overlay {
+  z-index: 100;
+  pointer-events: auto;
+  user-select: text;
+  margin-top: 4px;
+}
+
+.language-eml-hover-card {
+  background-color: @tool-panel-background-color;
+  color: @text-color;
+  border: 1px solid @base-border-color;
+  border-radius: @component-border-radius;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  padding: 8px 12px;
+  font-family: @font-family;
+  font-size: 12px;
+  line-height: 1.45;
+  max-width: 560px;
+}
+
+.language-eml-hover-title {
+  font-weight: 600;
+  color: @text-color-info;
+  margin-bottom: 4px;
+}
+
+.language-eml-hover-row {
+  white-space: nowrap;
+}
+
+.language-eml-hover-label {
+  font-weight: 600;
+  color: @text-color-info;
+}
+
+.language-eml-hover-text {
+  word-break: break-word;
+  margin-bottom: 4px;
+}
+
+.language-eml-hover-meta {
+  color: @text-color-subtle;
+  font-size: 11px;
+}
+
+.language-eml-hover-img {
+  display: block;
+  margin-top: 6px;
+  max-width: 360px;
+  max-height: 260px;
+  object-fit: contain;
+  border-radius: 2px;
+  background-color: @syntax-background-color;
+}
+
+.language-eml-hover-pre {
+  margin: 4px 0;
+  padding: 6px 8px;
+  max-height: 320px;
+  overflow: auto;
+  background-color: @syntax-background-color;
+  border: 1px solid @base-border-color;
+  border-radius: @component-border-radius;
+  font-size: 11px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  word-break: break-word;
+}

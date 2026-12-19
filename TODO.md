@@ -29,10 +29,10 @@
 
 ## Hover Previews
 
-- [ ] Inline image preview on hover for Base64-encoded image attachments (`PNG`, `JPEG`, `GIF`)
-- [ ] Decoded text preview on hover for Base64 text blocks (first 50 lines)
-- [ ] RFC 2047 encoded-word Unicode preview on hover
-- [ ] Local time, UTC, and relative timestamp preview on hover for `Date:` and `Received:` headers
+- [x] Inline image preview on hover for Base64-encoded image attachments (`PNG`, `JPEG`, `GIF`)
+- [x] Decoded text preview on hover for Base64 text blocks (first 50 lines)
+- [x] RFC 2047 encoded-word Unicode preview on hover
+- [x] Local time, UTC, and relative timestamp preview on hover for `Date:` and `Received:` headers
 
 ## Commands
 
