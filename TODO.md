@@ -29,8 +29,6 @@
 
 ## Email Preview
 
-- [ ] Add "Save as HTML" to save the previewed HTML
-- [ ] Add "Copy as HTML" to copy the previewed HTML
 - [ ] Be able to split >65 char long lines with `=`
 
 ## Send Email
