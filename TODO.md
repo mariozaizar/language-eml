@@ -33,7 +33,3 @@
 ## Autocomplete & Integrations
 
 - [ ] API for mxtoolbox.com (send this email to Email Headers analysis)
-
-## Testing & Infrastructure
-
-- [ ] Lint all code

@@ -24,7 +24,7 @@ Welcome to `language-eml`. This document provides essential context, architectur
 ├── grammars/
 │   └── language-eml.cson      # TextMate/Pulsar grammar definitions in CSON format
 ├── lib/
-│   ├── language-eml.coffee    # Main package entry point, config, commands, hover lifecycle
+│   ├── language-eml.js        # Main package entry point, config, commands, hover lifecycle
 │   ├── language-eml-view.js   # Preview renderer view and HTML body extraction logic
 │   ├── email-parser.js        # Linear-time RFC 5322 / MIME / MBOX structural parser
 │   ├── decoders.js            # Charset-aware Base64, Quoted-Printable, and RFC 2047 decoders

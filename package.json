@@ -4,6 +4,7 @@
   },
   "main": "./lib/language-eml",
   "scripts": {
+    "lint": "eslint . && bash -n scripts/*.sh",
     "test": "node --test spec/*.test.js"
   },
   "dependencies": {
@@ -14,7 +15,10 @@
   },
   "description": "Email support for Pulsar and Atom (EML, MSG, MBX, MBOX)",
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "atom-space-pen-views": "^2.0.5",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
     "quoted-printable": "^1.0.1",
     "utf8": "^3.0.0",
     "windows-1251": "^1.1.0"
