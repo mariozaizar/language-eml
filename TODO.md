@@ -1,11 +1,6 @@
 # TODO & Ideas
 
-## File Formats & Detection
-
-- [ ] Support `.mboxz` file extension in `grammars/email.cson`
-- [ ] Add `firstLineMatch` detection for extensionless RFC 5322 / Maildir files
-
-## Syntax Highlighting (`grammars/email.cson`)
+## Syntax Highlighting (`grammars/language-eml.cson`)
 
 - [ ] Highlight authentication and security headers (`DKIM-Signature`, `ARC-Seal`, `ARC-Message-Signature`, `ARC-Authentication-Results`, `Authentication-Results`, `Received-SPF`, `DMARC`, `BIMI`)
 - [ ] Highlight custom `X-*` headers
@@ -25,7 +20,6 @@
 - [ ] Add Message Outline / Symbols support (headers, MIME parts, attachments, MBOX envelopes)
 - [ ] Support cross-file `Message-ID` lookup (`In-Reply-To`, `References`)
 - [ ] Improve code folding rules for header blocks, MIME parts, and Base64 blocks
-- [ ] Add `> ` reply quote and header `( ... )` comment toggling rules
 
 ## Email Preview
 
@@ -39,7 +33,3 @@
 ## Autocomplete & Integrations
 
 - [ ] API for mxtoolbox.com (send this email to Email Headers analysis)
-
-## Testing & Infrastructure
-
-- [ ] Lint all code

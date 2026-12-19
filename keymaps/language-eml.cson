@@ -3,3 +3,9 @@
   'ctrl-alt-2': 'language-eml:quoted-printable-decode'
   'ctrl-alt-3': 'language-eml:base64-decode'
   'ctrl-alt-4': 'language-eml:encoded-words-decode'
+
+'.platform-darwin atom-text-editor[data-grammar~=eml]':
+  'cmd-/': 'language-eml:toggle-comment'
+
+'.platform-win32 atom-text-editor[data-grammar~=eml], .platform-linux atom-text-editor[data-grammar~=eml]':
+  'ctrl-/': 'language-eml:toggle-comment'

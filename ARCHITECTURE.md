@@ -7,7 +7,7 @@ This document outlines the internal architecture of `language-eml`, a Pulsar and
 - **RFC 5322**: Internet Message Format (headers, folding, addresses, timestamps, `Received:` delivery traces, Message-IDs)
 - **RFC 2045–2049**: Multipurpose Internet Mail Extensions (MIME boundaries, multipart bodies, Base64 & Quoted-Printable encodings)
 - **RFC 2047 / RFC 2231**: Internationalized header encoded-words (`=?charset?B|Q?...?=`) and extended parameter filenames (`filename*=`)
-- **Target Formats**: `.eml`, `.msg`, `.mbx`, `.mbox`
+- **Target Formats**: `.eml`, `.msg`, `.mbx`, `.mbox`, `.mboxz`, and extensionless RFC 5322 / Maildir files
 
 ## Module Overview
 
@@ -15,7 +15,7 @@ Core parsing, decoding, redaction, and preview formatting are isolated in pure C
 
 ```mermaid
 flowchart TD
-    Entry["lib/language-eml.coffee<br/>(Package Lifecycle, Config & Commands)"]
+    Entry["lib/language-eml.js<br/>(Package Lifecycle, Config & Commands)"]
 
     subgraph Core["Pure Node.js Core Modules (Zero Editor Runtime Deps)"]
         Parser["lib/email-parser.js<br/>(Linear-Time RFC 5322 / MIME / MBOX Parser)"]
@@ -51,7 +51,7 @@ flowchart TD
 ## Key Components
 
 - **`grammars/language-eml.cson`**: TextMate/Pulsar grammar (`scopeName: text.eml.basic`) highlighting RFC 5322 headers, MIME boundaries, Quoted-Printable, Base64, IPv4/IPv6 addresses, and embedded HTML.
-- **`lib/language-eml.coffee`**: Package entry point registering commands, workspace opener (`eml-preview://`), `HoverController`, and the `language-eml.hoverPreviewsEnabled` setting.
+- **`lib/language-eml.js`**: Package entry point registering commands, workspace opener (`eml-preview://`), `HoverController`, and the `language-eml.hoverPreviewsEnabled` setting.
 - **`lib/email-parser.js`**: Linear-time $O(N)$ structural parser for MBOX envelopes, folded headers, nested MIME parts (capped at depth 8), and Base64 blocks (header scan capped at 5,000 lines).
 - **`lib/decoders.js`**: Charset-aware Base64, Quoted-Printable, and RFC 2047 encoded-word decoders with `TextDecoder` and `windows-1251` fallbacks.
 - **`lib/attachments.js`**: Extracts Base64, Quoted-Printable, or plain-text attachments, decodes RFC 2047/2231 filenames, strips path traversal/control characters, and resolves non-clobbering save paths.
