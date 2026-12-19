@@ -10,6 +10,7 @@
 - Add `Anonymize Emails and Names` (`language-eml:anonymize`) command (`lib/anonymizer.js`) with 2-pass identity-based redaction for quoted, unquoted, and RFC 2047 encoded-word display names plus body mentions, while preserving CRLF/LF line endings, ID/MIME headers, MIME boundaries, Base64 payloads, and system role addresses [\#60](https://github.com/mariozaizar/language-eml/pull/60) ([mariozaizar](https://github.com/mariozaizar))
 - Expose all three new commands in Pulsar/Atom context and `Packages > Email (EML)` menus (`menus/language-eml.cson`) and register command disposables cleanly in `lib/language-eml.coffee` [\#60](https://github.com/mariozaizar/language-eml/pull/60) ([mariozaizar](https://github.com/mariozaizar))
 - Add comprehensive unit and linear-time ReDoS test coverage in `spec/commands.test.js` [\#60](https://github.com/mariozaizar/language-eml/pull/60) ([mariozaizar](https://github.com/mariozaizar))
+- Add `scripts/link_pulsar.sh` helper script to link, unlink, and inspect local development installations in Pulsar/Atom via `ppm` (`--dev`, `--unlink`, `--status`) [\#60](https://github.com/mariozaizar/language-eml/pull/60) ([mariozaizar](https://github.com/mariozaizar))
 
 ## [v1.5.3](https://github.com/mariozaizar/language-eml/tree/v1.5.3) (2026-12-18)
 [Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.5.2...v1.5.3)
