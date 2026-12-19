@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/mariozaizar/language-eml/security/advisories/new
+    about: Please report security issues privately through GitHub Security Advisories instead of public issues.
+  - name: Feature Guide & Documentation
+    url: https://github.com/mariozaizar/language-eml/blob/main/FEATURES.md
+    about: Browse supported highlighting, hover previews, commands, keymaps, and snippets.
