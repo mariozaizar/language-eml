@@ -1,5 +1,18 @@
 # Change Log
 
+## [v1.7.0](https://github.com/mariozaizar/language-eml/tree/v1.7.0) (2026-12-18)
+[Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.6.0...v1.7.0)
+
+**New Features & Hover Previews:**
+
+- Add hover preview engine (`lib/hover-previews.js`) matching `zed-email` and `email.sublime-syntax` [\#61](https://github.com/mariozaizar/language-eml/pull/61) ([mariozaizar](https://github.com/mariozaizar)):
+  - Inline image previews for Base64-encoded `PNG`, `JPEG`, and `GIF` attachments with magic-byte dimension detection and a 1 MB inline cap
+  - Charset-aware decoded text previews for Base64 text blocks (first 50 lines with truncation notice, binary safeguard, and strict HTML escaping)
+  - RFC 2047 encoded-word Unicode hover previews with charset and encoding metadata
+  - Local time, UTC, and relative timestamp hover previews for `Date:`, `Received:`, and MBOX `From ` headers
+- Add native Pulsar/Atom marker overlay hover controller (`lib/hover-controller.js`) scoped to `text.eml*` grammars with `language-eml.hoverPreviewsEnabled` setting (`lib/language-eml.coffee`) and theme-aware light/dark tooltip styles (`styles/language-eml.less`) [\#61](https://github.com/mariozaizar/language-eml/pull/61) ([mariozaizar](https://github.com/mariozaizar))
+- Add unit and linear-time ReDoS test coverage in `spec/hover-previews.test.js` [\#61](https://github.com/mariozaizar/language-eml/pull/61) ([mariozaizar](https://github.com/mariozaizar))
+
 ## [v1.6.0](https://github.com/mariozaizar/language-eml/tree/v1.6.0) (2026-12-18)
 [Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.5.3...v1.6.0)
 
