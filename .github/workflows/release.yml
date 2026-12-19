@@ -112,3 +112,43 @@ jobs:
               --title "${TAG}" \
               --generate-notes
           fi
+
+      - name: Publish to Pulsar Package Registry
+        if: steps.check_version.outputs.should_release == 'true'
+        env:
+          PULSAR_API_TOKEN: ${{ secrets.PULSAR_API_TOKEN }}
+          TAG: ${{ steps.check_version.outputs.tag }}
+        run: |
+          if [ -z "${PULSAR_API_TOKEN}" ]; then
+            echo "::notice::PULSAR_API_TOKEN secret is not configured; skipping Pulsar Package Registry publish. Run 'ppm publish --tag ${TAG}' locally or configure PULSAR_API_TOKEN."
+            exit 0
+          fi
+
+          PACKAGE_NAME=$(jq -r '.name // empty' package.json)
+          if [ -z "${PACKAGE_NAME}" ]; then
+            echo "::error::Could not find package name in package.json"
+            exit 1
+          fi
+
+          # Allow GitHub's tags API a moment to reflect the newly pushed tag
+          sleep 3
+
+          echo "Publishing ${PACKAGE_NAME}@${TAG} to Pulsar Package Registry..."
+          HTTP_STATUS=$(curl -sS -o pulsar_publish_response.json -w "%{http_code}" \
+            -X POST \
+            -H "Authorization: ${PULSAR_API_TOKEN}" \
+            -H "Accept: application/json" \
+            "https://api.pulsar-edit.dev/api/packages/${PACKAGE_NAME}/versions?tag=${TAG}")
+
+          echo "Pulsar API HTTP status: ${HTTP_STATUS}"
+          cat pulsar_publish_response.json || true
+          echo ""
+
+          if [ "${HTTP_STATUS}" = "201" ]; then
+            echo "Published ${PACKAGE_NAME}@${TAG} to https://packages.pulsar-edit.dev/packages/${PACKAGE_NAME}"
+          elif [ "${HTTP_STATUS}" = "409" ]; then
+            echo "::notice::${PACKAGE_NAME}@${TAG} is already published on the Pulsar Package Registry."
+          else
+            echo "::error::Failed to publish ${PACKAGE_NAME}@${TAG} to Pulsar Package Registry (HTTP ${HTTP_STATUS})."
+            exit 1
+          fi

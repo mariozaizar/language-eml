@@ -51,6 +51,7 @@ The repository's release workflow (`.github/workflows/release.yml`) automaticall
    - Extracts the version's release notes from `CHANGELOG.md` (or falls back to `[Unreleased]`).
    - Creates and pushes the annotated Git tag (`v1.2.6`).
    - Publishes the **GitHub Release** combining the changelog notes and GitHub auto-generated release notes.
+   - Publishes the new tag to the **Pulsar Package Registry** (`packages.pulsar-edit.dev`) when the `PULSAR_API_TOKEN` repository secret is configured.
 2. If the tag already exists (or the version was not modified), the workflow cleanly skips without error.
 
 ---
@@ -69,9 +70,9 @@ If you need to trigger a release manually:
 
 ---
 
-### Method 3: Manual Git Tag & Release
+### Method 3: Manual Git Tag, Release & Pulsar Publish
 
-If preferred, you can tag locally and create the release via `gh`:
+If preferred, you can tag locally, create the GitHub Release via `gh`, and publish to the Pulsar Package Registry via `ppm`:
 
 ```bash
 git checkout main
@@ -79,4 +80,22 @@ git pull origin main
 git tag -a v1.2.6 -m "Release v1.2.6"
 git push origin v1.2.6
 gh release create v1.2.6 --generate-notes
+ppm publish --tag v1.2.6
+```
+
+---
+
+## Pulsar Package Registry Publishing
+
+To enable automatic publishing to [`packages.pulsar-edit.dev`](https://packages.pulsar-edit.dev/packages/language-eml) from `.github/workflows/release.yml`:
+
+1. Sign in with GitHub at [`web.pulsar-edit.dev`](https://web.pulsar-edit.dev) and copy your Pulsar API token from your account page.
+2. Add it as a GitHub Actions repository secret named `PULSAR_API_TOKEN` under **Settings → Secrets and variables → Actions**.
+
+To publish an already-tagged release manually from your machine:
+
+```bash
+ppm login
+ppm publish --tag v1.7.0
+ppm view language-eml
 ```
