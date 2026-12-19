@@ -1,0 +1,52 @@
+From: alice@example.com
+To: bob@example.com
+Date: Sat, 05 Dec 2026 20:00:00 -0800
+Subject: Structured Data Attachments Fixture
+Message-ID: <structured-data-attachments-fixture-001@example.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="structured-data-boundary"
+
+This fixture tests MIME payload routing for:
+1. Plain XML attachment (application/xml)
+2. Plain JSON attachment (application/json)
+3. Base64-encoded SVG attachment (image/svg+xml with base64 transfer encoding)
+
+--structured-data-boundary
+Content-Type: text/plain; charset="UTF-8"
+
+Attached are the XML build report, JSON telemetry payload, and Base64-encoded SVG status badge.
+
+--structured-data-boundary
+Content-Type: application/xml; charset="UTF-8"; name="report.xml"
+Content-Disposition: attachment; filename="report.xml"
+
+<?xml version="1.0" encoding="UTF-8"?>
+<report status="passed">
+  <suite name="email-parser" tests="12" failures="0">
+    <case name="structured-data-routing" duration="0.004" />
+  </suite>
+</report>
+
+--structured-data-boundary
+Content-Type: application/json; charset="UTF-8"; name="payload.json"
+Content-Disposition: attachment; filename="payload.json"
+
+{
+  "service": "mailer-check",
+  "version": "1.2.0",
+  "ok": true,
+  "metrics": {
+    "parsed": 32,
+    "errors": 0
+  }
+}
+
+--structured-data-boundary
+Content-Type: image/svg+xml; name="badge.svg"
+Content-Disposition: attachment; filename="badge.svg"
+Content-Transfer-Encoding: base64
+
+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0
+PSIxNiI+PGNpcmNsZSBjeD0iOCIgY3k9IjgiIHI9IjYiIGZpbGw9IiMyNTYzZWIiLz48L3N2Zz4K
+
+--structured-data-boundary--

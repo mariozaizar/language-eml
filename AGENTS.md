@@ -32,12 +32,14 @@ Welcome to `language-eml`. This document provides essential context, architectur
 │   └── language-eml.json      # Context and application menu registrations
 ├── snippets/
 │   └── language-eml.cson      # Email authoring templates (basic, html, multipart)
+├── scripts/
+│   └── sync_fixtures.sh       # Downloads & SHA-256-verifies fixture archives from mariozaizar/emails
 ├── spec/
-│   ├── fixtures/              # Sample .eml fixtures (basic, multipart, windows-1251)
+│   ├── fixtures/emails/       # Synced raw email corpus from mariozaizar/emails (preserved raw bytes via .gitattributes)
 │   └── *.test.js              # Unit tests (using Node.js native test runner)
 ├── docs/                      # Documentation, resources, and GitHub Pages promotional site (excluded via .npmignore)
 ├── .github/
-│   ├── workflows/             # GitHub Actions CI (CodeQL, OSSAR, automated release)
+│   ├── workflows/             # GitHub Actions CI (CodeQL, OSSAR, fixture sync, automated release)
 │   ├── ISSUE_TEMPLATE/        # Standardized issue templates
 │   ├── dependabot.yml         # Monthly dependency updates for npm and github-actions
 │   ├── copilot-instructions.md# GitHub Copilot instructions pointer
@@ -77,7 +79,7 @@ npm test
 ```
 
 ### Adding New Tests & Fixtures
-- Place sample email files under `spec/fixtures/`.
+- Raw email fixtures in `spec/fixtures/emails/` are synced from [`mariozaizar/emails`](https://github.com/mariozaizar/emails) via `./scripts/sync_fixtures.sh` (and weekly via `.github/workflows/sync-fixtures.yml`). Never edit synced fixtures directly; contribute fixture changes upstream to `mariozaizar/emails`.
 - Add test cases under `spec/` asserting both positive match behavior and resistance to malformed/unclosed input.
 
 ---

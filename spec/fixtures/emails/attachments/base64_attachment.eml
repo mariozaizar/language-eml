@@ -1,0 +1,33 @@
+From: sender@example.com
+To: recipient@example.com
+Date: Sun, 29 Nov 2026 21:55:00 -0800
+Subject: Base64 Attachment Export Verification
+Message-ID: <base64-attachment-fixture-001@example.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="====boundary-attachment-fixture===="
+
+This fixture verifies the "Email: Export Attachment to File" command
+with realistic, multi-line Base64 binary attachments larger than 1x1 pixels.
+
+Instructions:
+1. Place the cursor anywhere inside the MIME part headers below (e.g. on the
+   Content-Disposition or Content-Type lines) OR directly on any line of the
+   Base64 payload.
+2. Open the Command Palette -> "Email: Export Attachment to File"
+   (or Right-Click -> "Email: Export Attachment to File").
+3. Sublime Text will prompt you with an input panel pre-filled with:
+   "<directory>/sample_icon_64x64.png"
+4. Press Enter to export. The 64x64 valid PNG image (238 bytes) will be
+   saved directly to disk.
+
+--====boundary-attachment-fixture====
+Content-Type: image/png; name="sample_icon_64x64.png"
+Content-Disposition: attachment; filename="sample_icon_64x64.png"
+Content-Transfer-Encoding: base64
+
+iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAMFBMVEUAAAARIzUiRmozaZ9EjNRV
+rwlm0j539XOIGKiZO92qXhK7gUfMpHzdx7Hu6ub/DRsmUWO5AAAAeUlEQVR42uWPyRHCQADDNuQG
+kvTfLXIN/gn9LY3HgAleMMMCK2ywwwEnvOEDX7jghgeGQPDv/0MzTtwgaMaJGwTNOHGDoBknbhA0
+48QNgmacuEHQjBM3CJpx4gZBM07cIGjGiRsEzThxg6AZJ24QNOPEDYJmnLhA8ANJYXgBUpDnOQAA
+AABJRU5ErkJggg==
+--====boundary-attachment-fixture====--

@@ -1,15 +1,36 @@
 Message-ID: <CO1PR02MB254D56B6A11BA5FA73E2476BFDD0@CO1PR02MB254.namprd02.prod.example.com>
-From: Mario Zaizar <mariozaizar@example.com>
-To: Mario Zaizar <mariozaizar@example.com>
+From: Jane Doe <jane.doe@example.com>
+To: John Doe <john.doe@example.com>
 Subject: Testing MIME 1.0
 MIME-Version: 1.0
 Content-Type: multipart/mixed; boundary=frontier
+X-Mailer: MyMailer
 
 This is a message with multiple parts in MIME format.
 --frontier
 Content-Type: text/plain
 
 This is the body of the message.
+
+--frontier
+Content-Type: text/html
+
+<html>
+<head>
+  <title>Airmail 1.5 for iOS</title>
+  <style type="text/css">
+  * {
+    font-family: Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  </style>
+</head>
+  <body>
+    <div class="centered">
+      <h1>This is the body of the message.</h1>
+    </div>
+  </body>
+</html>
+
 --frontier
 Content-Type: application/octet-stream
 Content-Transfer-Encoding: base64

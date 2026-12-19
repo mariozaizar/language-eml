@@ -1,6 +1,8 @@
 .DS_Store
+.gitattributes
 docs
 Gemfile*
 node_modules
 npm-debug.log
+scripts
 spec

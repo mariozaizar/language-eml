@@ -1,0 +1,41 @@
+Message-ID: <non-multipart-qp-html-001@mail.example.com>
+From: "Product Updates" <updates@example.com>
+To: Jane Doe <jane.doe@example.com>
+Subject: Account Security Summary
+Date: Mon, 26 Nov 2026 10:25:33 +0000
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+Return-Path: <updates@example.com>
+
+<!DOCTYPE html>
+<html lang=3D"en">
+<head>
+  <meta charset=3D"utf-8">
+  <title>Account Security Summary</title>
+  <style type=3D"text/css">
+    body {
+      font-family: "Trebuchet MS", Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      color: #222222;
+    }
+    .card {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+      border: 1px solid #dddddd;
+    }
+  </style>
+</head>
+<body>
+  <div class=3D"card">
+    <h1>Monthly Security Summary</h1>
+    <p>Hello Jane,</p>
+    <p>This single-part HTML email uses <strong>quoted-printable</strong> =
+transfer encoding with soft line breaks and encoded characters such as =
+=3D and caf=C3=A9.</p>
+    <p>Visit <a href=3D"https://example.com/security">your security dashb=
+oard</a> to review recent activity.</p>
+  </div>
+</body>
+</html>

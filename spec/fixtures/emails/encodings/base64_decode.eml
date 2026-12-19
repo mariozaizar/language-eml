@@ -1,0 +1,37 @@
+From: sender@example.com
+To: recipient@example.com
+Date: Sun, 29 Nov 2026 21:40:00 -0800
+Subject: Base64 In-Place Decoding Test
+Message-ID: <base64-decode-fixture-001@example.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="part-boundary"
+
+--part-boundary
+Content-Type: text/plain; charset=utf-8
+
+This fixture tests the in-place "Email: Decode Base64" command.
+
+Instructions:
+1. Place cursor inside or select the single-line Base64 block below:
+VGhpcyBpcyBhIHRlc3Qgb2YgaW4tcGxhY2UgQmFzZTY0IGRlY29kaW5nIGluIFN1YmxpbWUgVGV4dC4=
+
+2. Run Command Palette -> "Email: Decode Base64" (or Right-Click -> "Email: Decode Base64").
+It will decode in-place to:
+"This is a test of in-place Base64 decoding in Sublime Text."
+
+--part-boundary
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: base64
+
+PGh0bWw+CiAgPGhlYWQ+CiAgICA8dGl0bGU+QmFzZTY0IERlY29kZWQgSFRNTDwvdGl0bGU+CiAg
+PC9oZWFkPgogIDxib2R5PgogICAgPGgxPkhlbGxvIGZyb20gZGVjb2RlZCBCYXNlNjQhPC9oMT4K
+ICAgIDxwPlRoaXMgbXVsdGktbGluZSBCYXNlNjQgcGF5bG9hZCBkZWNvZGVzIGRpcmVjdGx5IGlu
+LXBsYWNlLjwvcD4KICA8L2JvZHk+CjwvaHRtbD4=
+
+--part-boundary
+Content-Type: image/png; name="sample_logo.png"
+Content-Disposition: attachment; filename="sample_logo.png"
+Content-Transfer-Encoding: base64
+
+iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=
+--part-boundary--

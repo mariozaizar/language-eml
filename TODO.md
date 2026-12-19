@@ -60,4 +60,4 @@
 
 - [x] Fix specs. Write real specs (implemented native Node.js unit tests in `spec/`).
 - [ ] Lint all code
-- [ ] Automate test fixture synchronization from `mariozaizar/emails` (`scripts/sync_fixtures.sh` and `.github/workflows/sync-fixtures.yml`)
+- [x] Automate test fixture synchronization from `mariozaizar/emails` (`scripts/sync_fixtures.sh` and `.github/workflows/sync-fixtures.yml`)

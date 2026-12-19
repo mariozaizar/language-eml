@@ -1,0 +1,21 @@
+From: security-alerts@example.com
+To: admin@example.com
+Subject: IP Address Highlighting Test
+Date: Wed, 21 Oct 2026 07:28:00 -0400
+Message-ID: <test-ip-address@example.com>
+X-Originating-IP: [192.168.1.100]
+X-Forwarded-For: 203.0.113.195
+X-Sender-IPv6: [2001:db8:85a3::8a2e:370:7334]
+X-Client-IPv6: 2607:f8b0:4005:805::200e
+Received: from mail.example.com [198.51.100.25] by mx.google.com with ESMTPS; Wed, 21 Oct 2026 07:28:03 -0400 (EDT)
+Received-SPF: pass (google.com: domain of sender designates 198.51.100.25 as permitted sender) client-ip=198.51.100.25;
+Received: from mail.example.com (mail.example.com [10.0.0.1]) by mx.example.com; Wed, 21 Oct 2026 07:28:01 -0400 (EDT)
+Content-Type: text/plain
+
+Here are test IP addresses in the body:
+
+1. Bare IPv4: 192.168.1.1 and 10.0.0.1
+2. Bracketed IPv4: [172.16.0.50]
+3. Bare IPv6: 2001:db8:85a3::8a2e:370:7334
+4. Bracketed IPv6: [fe80::7:8%eth0]
+5. IPv4-mapped IPv6: ::ffff:192.0.2.1 and [::ffff:192.0.2.1]

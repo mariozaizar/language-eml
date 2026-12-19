@@ -1,0 +1,80 @@
+Return-Path: <>
+Delivered-To: ops-alerts@example.com
+Received: from relay-03.example.com (relay-03.example.com [192.0.2.33])
+	by mailbox-02.example.com (Postfix) with ESMTPS id 6D3A9008B1
+	for <ops-alerts@example.com>
+	(version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+	Thu, 10 Dec 2026 13:00:17 -0800 (PST)
+Received: by relay-03.example.com (Postfix)
+	id 4Y8kLm2nQz1xP9; Thu, 10 Dec 2026 13:00:15 -0800 (PST)
+Date: Thu, 10 Dec 2026 13:00:14 -0800 (PST)
+From: Mail Delivery System <MAILER-DAEMON@relay-03.example.com>
+To: ops-alerts@example.com
+Subject: Delayed Mail (still being retried)
+Message-ID: <20261210210014.4Y8kLm2nQz1xP9@relay-03.example.com>
+Auto-Submitted: auto-replied
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=delivery-status;
+	boundary="----=_Part_DSN_Delayed_20261210_02"
+
+This is a MIME-encapsulated message.
+
+------=_Part_DSN_Delayed_20261210_02
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+This is the mail system at host relay-03.example.com.
+
+####################################################################
+# THIS IS A WARNING ONLY.  YOU DO NOT NEED TO RESEND YOUR MESSAGE. #
+####################################################################
+
+Your message could not be delivered for more than 4 hours.
+It will be retried until it is 4 days old.
+
+For further assistance, please send mail to postmaster.
+
+If you do so, please include this problem report. You can
+delete your own text from the attached returned message.
+
+                   The mail system
+
+<oncall@partner.example.org>: host mx1.partner.example.org[203.0.113.19]
+    said: 451 4.4.1 Temporary local problem - please try again later
+    (in reply to end of DATA command)
+
+------=_Part_DSN_Delayed_20261210_02
+Content-Type: message/delivery-status
+Content-Description: Delivery report
+
+Reporting-MTA: dns; relay-03.example.com
+X-Postfix-Queue-ID: 3F9E1004C2
+X-Postfix-Sender: rfc822; ops-alerts@example.com
+Arrival-Date: Thu, 10 Dec 2026 09:00:04 -0800 (PST)
+
+Original-Recipient: rfc822; oncall@partner.example.org
+Final-Recipient: rfc822; oncall@partner.example.org
+Action: delayed
+Status: 4.4.1
+Remote-MTA: dns; mx1.partner.example.org (203.0.113.19)
+Diagnostic-Code: smtp; 451 4.4.1 Temporary local problem - please try again later
+Last-Attempt-Date: Thu, 10 Dec 2026 13:00:12 -0800 (PST)
+Will-Retry-Until: Mon, 14 Dec 2026 09:00:04 -0800 (PST)
+
+------=_Part_DSN_Delayed_20261210_02
+Content-Type: text/rfc822-headers
+Content-Description: Undelivered Message Headers
+
+Return-Path: <ops-alerts@example.com>
+Received: from monitor-01.example.com (monitor-01.example.com [192.0.2.50])
+	by relay-03.example.com (Postfix) with ESMTPSA id 3F9E1004C2
+	for <oncall@partner.example.org>; Thu, 10 Dec 2026 09:00:04 -0800 (PST)
+From: Operations Alerts <ops-alerts@example.com>
+To: Partner On-Call <oncall@partner.example.org>
+Subject: [ALERT] Elevated latency on us-west-2 edge nodes
+Date: Thu, 10 Dec 2026 09:00:02 -0800 (PST)
+Message-ID: <20261210170002.alert.9021@example.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+
+------=_Part_DSN_Delayed_20261210_02--

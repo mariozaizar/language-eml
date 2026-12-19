@@ -1,0 +1,57 @@
+From: alice@example.com
+To: bob@example.com
+Date: Sun, 29 Nov 2026 23:00:00 -0800
+Subject: Attachments Routing Fixture
+Message-ID: <text-attachments-fixture-001@example.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="attachment-routing-boundary"
+
+This fixture tests MIME payload routing for:
+1. Forwarded email (message/rfc822)
+2. Calendar invite (text/calendar)
+3. Code diff / patch (text/x-diff)
+
+--attachment-routing-boundary
+Content-Type: message/rfc822; name="forwarded_email.eml"
+Content-Disposition: attachment; filename="forwarded_email.eml"
+
+From: original-sender@example.com
+To: original-recipient@example.com
+Subject: Original Forwarded Message
+Date: Sat, 28 Nov 2026 12:00:00 -0800
+
+This is the body of the forwarded email message.
+
+--attachment-routing-boundary
+Content-Type: text/calendar; method=REQUEST; charset=UTF-8
+Content-Disposition: inline; filename="invite.ics"
+
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Example Corp//Calendar Event//EN
+METHOD:REQUEST
+BEGIN:VEVENT
+UID:20261129T230000Z-12345@example.com
+DTSTAMP:20261129T230000Z
+DTSTART:20261130T180000Z
+DTEND:20261130T190000Z
+SUMMARY:Project Planning & Architecture Sync
+DESCRIPTION:Review syntax grammar roadmap and RFC compliance.
+ORGANIZER;CN=Alice:mailto:alice@example.com
+ATTENDEE;ROLE=REQ-PARTICIPANT:mailto:bob@example.com
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
+
+--attachment-routing-boundary
+Content-Type: text/x-diff; name="fix.patch"
+Content-Disposition: attachment; filename="fix.patch"
+
+diff --git a/email.sublime-syntax b/email.sublime-syntax
+index 1111111..2222222 100644
+--- a/email.sublime-syntax
++++ b/email.sublime-syntax
+@@ -10,3 +10,3 @@
+-old_line
++new_line
+--attachment-routing-boundary--

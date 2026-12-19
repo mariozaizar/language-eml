@@ -1,0 +1,37 @@
+From: sender@example.com
+To: recipient@example.com
+Date: Sun, 29 Nov 2026 21:20:00 -0800
+Subject: =?UTF-8?Q?Global_Charset_Test:_Hello?=
+Message-ID: <encoded-words-charsets-fixture-001@example.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+X-Chinese-GB2312: =?GB2312?B?suLK1LGouOY=?=
+X-Japanese-ShiftJIS: =?Shift_JIS?B?k/qWe4zq?=
+X-Cyrillic-KOI8R: =?KOI8-R?B?9OXz9A==?=
+X-Western-Win1252: =?windows-1252?Q?caf=E9?=
+X-Ascii-US: =?US-ASCII?Q?Keith_Moore?=
+X-Language-Tag: =?utf-8*en?q?International_Mail?=
+
+This fixture demonstrates RFC 2047 encoded-words across diverse international character sets:
+
+1. Uppercase UTF-8 (Quoted-Printable):
+   Subject: =?UTF-8?Q?Global_Charset_Test:_Hello?=
+
+2. Simplified Chinese (GB2312 Base64 -> 测试报告):
+   X-Chinese-GB2312: =?GB2312?B?suLK1LGouOY=?=
+
+3. Japanese (Shift_JIS Base64 -> 日本語):
+   X-Japanese-ShiftJIS: =?Shift_JIS?B?k/qWe4zq?=
+
+4. Cyrillic (KOI8-R Base64 -> ТЕСТ):
+   X-Cyrillic-KOI8R: =?KOI8-R?B?9OXz9A==?=
+
+5. Western European (Windows-1252 Quoted-Printable -> café):
+   X-Western-Win1252: =?windows-1252?Q?caf=E9?=
+
+6. ASCII (US-ASCII Quoted-Printable -> Keith Moore):
+   X-Ascii-US: =?US-ASCII?Q?Keith_Moore?=
+
+7. RFC 2231 Language-tagged charset (utf-8*en):
+   X-Language-Tag: =?utf-8*en?q?International_Mail?=

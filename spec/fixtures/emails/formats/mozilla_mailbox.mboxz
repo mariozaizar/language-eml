@@ -1,0 +1,60 @@
+From newsletter@example.com Wed Dec  2 11:30:00 2026
+X-Mozilla-Status: 0001
+X-Mozilla-Status2: 00000000
+X-Mozilla-Keys:
+Return-Path: <newsletter@example.com>
+Received: from mailer.example.com (mailer.example.com [192.0.2.77])
+	by mx.example.org with ESMTPS id 4D12A99C
+	for <jane.doe@example.org>; Wed, 02 Dec 2026 11:30:00 +0000 (UTC)
+From: Digest Team <newsletter@example.com>
+To: Jane Doe <jane.doe@example.org>
+Subject: =?UTF-8?Q?Weekly_Digest_=E2=80=94_December_2026?=
+Date: Wed, 02 Dec 2026 11:29:55 +0000
+Message-ID: <mboxz-digest-001@example.com>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="mboxz-part-001"
+
+--mboxz-part-001
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Weekly Digest =E2=80=94 December 2026
+
+Top stories this week:
+1. RFC 5322 header folding best practices
+2. MIME multipart boundary handling across editors
+
+Read online: https://example.com/digest/2026-12
+
+--mboxz-part-001
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html>
+<html>
+<body>
+  <h1>Weekly Digest &mdash; December 2026</h1>
+  <ol>
+    <li>RFC 5322 header folding best practices</li>
+    <li>MIME multipart boundary handling across editors</li>
+  </ol>
+  <p><a href=3D"https://example.com/digest/2026-12">Read online</a></p>
+</body>
+</html>
+
+--mboxz-part-001--
+
+From jane.doe@example.org Wed Dec  2 12:05:14 2026
+X-Mozilla-Status: 0001
+X-Mozilla-Status2: 00000000
+X-Mozilla-Keys: $label1
+Return-Path: <jane.doe@example.org>
+From: Jane Doe <jane.doe@example.org>
+To: Team Archive <archive@example.org>
+Subject: Fwd: Weekly Digest - December 2026
+Date: Wed, 02 Dec 2026 12:05:10 +0000
+Message-ID: <mboxz-digest-002@example.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Archiving this week's digest for reference.

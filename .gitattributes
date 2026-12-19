@@ -1,0 +1,28 @@
+# Auto-detect text files and normalize line endings to LF on checkout
+* text=auto eol=lf
+
+# Explicitly ensure code, grammars, and config use LF line endings
+*.cson text eol=lf
+*.coffee text eol=lf
+*.js text eol=lf
+*.less text eol=lf
+*.sh text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.txt text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.editorconfig text eol=lf
+*.gitattributes text eol=lf
+
+# Preserve exact raw bytes (including RFC 5322 CRLF) in synced email fixtures
+spec/fixtures/emails/** -text
+
+# Binary image assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary

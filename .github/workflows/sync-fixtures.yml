@@ -1,0 +1,112 @@
+name: Sync Email Fixtures
+
+on:
+  schedule:
+    # Check weekly on Mondays at 09:00 UTC (similar to Dependabot)
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release tag from mariozaizar/emails to sync (leave blank for latest)'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-fixtures
+  cancel-in-progress: false
+
+jobs:
+  sync-fixtures:
+    name: Check & Sync Fixtures from mariozaizar/emails
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Resolve target mariozaizar/emails release
+        id: release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_VERSION: ${{ github.event.inputs.version }}
+        run: |
+          if [ -n "$INPUT_VERSION" ]; then
+            TARGET_VERSION="v${INPUT_VERSION#v}"
+          else
+            TARGET_VERSION="$(gh api repos/mariozaizar/emails/releases/latest --jq '.tag_name')"
+          fi
+
+          echo "Target release: ${TARGET_VERSION}"
+          echo "target=${TARGET_VERSION}" >> "$GITHUB_OUTPUT"
+
+      - name: Fetch and verify fixtures from release archive
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TARGET_VERSION: ${{ steps.release.outputs.target }}
+        run: |
+          chmod +x scripts/sync_fixtures.sh
+          ./scripts/sync_fixtures.sh "$TARGET_VERSION"
+
+      - name: Check for fixture changes
+        id: diff
+        run: |
+          if [ -n "$(git status --porcelain spec/fixtures/emails)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Fixtures are already up to date."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up Node.js
+        if: steps.diff.outputs.changed == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies and validate synced fixtures
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          npm ci
+          npm test
+
+      - name: Open or update Pull Request
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TARGET_VERSION: ${{ steps.release.outputs.target }}
+        run: |
+          BRANCH="chore/sync-fixtures"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git checkout -B "$BRANCH"
+          git add -A spec/fixtures/emails
+          git commit -m "chore(fixtures): sync fixtures from mariozaizar/emails@${TARGET_VERSION}"
+          git push --force-with-lease origin "$BRANCH"
+
+          TITLE="chore(fixtures): sync fixtures from mariozaizar/emails@${TARGET_VERSION}"
+          RELEASE_URL="https://github.com/mariozaizar/emails/releases/tag/${TARGET_VERSION}"
+          BODY="$(cat <<EOF
+          Syncs the raw email fixtures in \`spec/fixtures/emails/\` from the \`emails/\` directory of [\`mariozaizar/emails@${TARGET_VERSION}\`](${RELEASE_URL}) (verified via \`SHA256SUMS.txt\`).
+
+          - **Release**: ${RELEASE_URL}
+
+          > [!NOTE]
+          > This PR was opened automatically by the \`Sync Email Fixtures\` workflow. Review the fixture diff and merge when ready.
+          EOF
+          )"
+
+          EXISTING_PR="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
+          if [ -n "$EXISTING_PR" ]; then
+            gh pr edit "$EXISTING_PR" --title "$TITLE" --body "$BODY"
+          else
+            gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "$TITLE" \
+              --body "$BODY"
+          fi

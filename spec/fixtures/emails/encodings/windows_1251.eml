@@ -1,18 +1,18 @@
-Delivered-To: mariozaizar@example.com
+Delivered-To: recipient@example.com
 Envelope-From: andy@example.com
 From: <andy@example.com>
 Return-Path: <andy@example.com>
 Subject: =?windows-1251?B?yMHP?=
 Thread-Index: AdGVce46h1MP1kxXSUCvoTW6JHOqgA==
 Thread-Topic: =?windows-1251?B?yMHP?=
-To: <mariozaizar@example.com>
+To: <recipient@example.com>
 x-ms-exchange-transport-fromentityheader: Hosted
 Accept-Language: en-US
 Content-Language: ru-RU
 X-MS-Has-Attach:
 X-MS-TNEF-Correlator:
-X-Original-To: mariozaizar@example.com
-x-originating-ip: [1.2.3.4]
+X-Original-To: recipient@example.com
+x-originating-ip: [192.0.2.10]
 Content-Type: multipart/alternative;
 	boundary="_000_991b4223462f43de8d26145fa3f82b25mclust2depolocal_"
 MIME-Version: 1.0
