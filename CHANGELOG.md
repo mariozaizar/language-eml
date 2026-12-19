@@ -1,5 +1,12 @@
 # Change Log
 
+## [v1.7.2](https://github.com/mariozaizar/language-eml/tree/v1.7.2) (2026-12-18)
+[Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.7.1...v1.7.2)
+
+**CI & Release Automation:**
+
+- Add automatic Pulsar Package Registry (`packages.pulsar-edit.dev`) publishing step to `.github/workflows/release.yml` using the `PULSAR_API_TOKEN` repository secret (skipping cleanly if unset) and document setup and manual `ppm publish --tag` instructions in `RELEASE.md` ([mariozaizar](https://github.com/mariozaizar))
+
 ## [v1.7.1](https://github.com/mariozaizar/language-eml/tree/v1.7.1) (2026-12-18)
 [Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.7.0...v1.7.1)
 
