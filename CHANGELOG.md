@@ -5,9 +5,9 @@
 
 **Documentation & Promotional Site:**
 
-- Add comprehensive [FEATURES.md](FEATURES.md) guide documenting syntax highlighting, hover previews, live email preview, commands, keymaps, snippets, and security/performance guarantees ([mariozaizar](https://github.com/mariozaizar))
-- Update `docs/index.html` promotional site hero copy, 8-card feature grid (highlighting hover previews, attachment export, delivery reports, and PII anonymization), and link to `FEATURES.md` ([mariozaizar](https://github.com/mariozaizar))
-- Update `README.md` with `Ctrl+Alt+4` shortcut and `FEATURES.md` links, and remove completed items from `TODO.md` ([mariozaizar](https://github.com/mariozaizar))
+- Add comprehensive [FEATURES.md](FEATURES.md) guide documenting syntax highlighting, hover previews, live email preview, commands, keymaps, snippets, and security/performance guarantees [\#62](https://github.com/mariozaizar/language-eml/pull/62) ([mariozaizar](https://github.com/mariozaizar))
+- Update `docs/index.html` promotional site hero copy, 8-card feature grid (highlighting hover previews, attachment export, delivery reports, and PII anonymization), and link to `FEATURES.md` [\#62](https://github.com/mariozaizar/language-eml/pull/62) ([mariozaizar](https://github.com/mariozaizar))
+- Update `README.md` with `Ctrl+Alt+4` shortcut and `FEATURES.md` links, and remove completed items from `TODO.md` [\#62](https://github.com/mariozaizar/language-eml/pull/62) ([mariozaizar](https://github.com/mariozaizar))
 
 ## [v1.7.0](https://github.com/mariozaizar/language-eml/tree/v1.7.0) (2026-12-18)
 [Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.6.0...v1.7.0)
