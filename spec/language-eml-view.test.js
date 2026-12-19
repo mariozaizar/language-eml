@@ -79,3 +79,125 @@ test('EMLView HTML regex security and correctness', async (t) => {
     );
   });
 });
+
+test('EMLView native DOM implementation (no space-pen deprecation)', async (t) => {
+  await t.test('does not require legacy atom-space-pen-views or space-pen', () => {
+    assert.doesNotMatch(viewSource, /atom-space-pen-views|space-pen/);
+  });
+
+  await t.test('creates a sandboxed webview inside a native DOM container', () => {
+    const prevDocument = global.document;
+    const makeEl = (tag) => ({
+      tagName: tag.toUpperCase(),
+      className: '',
+      attributes: {},
+      children: [],
+      removed: false,
+      setAttribute(name, value) {
+        this.attributes[name] = value;
+      },
+      appendChild(child) {
+        this.children.push(child);
+        return child;
+      },
+      remove() {
+        this.removed = true;
+      },
+    });
+
+    global.document = { createElement: makeEl };
+    try {
+      const EMLView = require('../lib/language-eml-view');
+      const view = new EMLView('/tmp/sample.eml');
+      const el = view.getElement();
+
+      assert.strictEqual(el.tagName, 'DIV');
+      assert.strictEqual(el.className, 'language-eml-preview native-key-bindings');
+      assert.strictEqual(el.attributes.tabindex, '-1');
+      assert.strictEqual(el.children.length, 1);
+      assert.strictEqual(el.children[0].tagName, 'WEBVIEW');
+      assert.strictEqual(el.children[0].attributes.sandbox, 'allow-same-origin');
+      assert.strictEqual(view.getTitle(), 'Email Preview');
+      assert.strictEqual(view.getURI(), 'eml-preview://file');
+
+      view.destroy();
+      assert.strictEqual(el.removed, true);
+    } finally {
+      if (prevDocument === undefined) {
+        delete global.document;
+      } else {
+        global.document = prevDocument;
+      }
+    }
+  });
+
+  await t.test('emlOpener ignores filesystem paths and non-eml-preview URIs without warning', () => {
+    const Module = require('node:module');
+    const origLoad = Module._load;
+    const prevAtom = global.atom;
+    const prevDocument = global.document;
+    const warnings = [];
+
+    global.atom = {
+      notifications: {
+        addWarning(msg) {
+          warnings.push(msg);
+        },
+      },
+    };
+    global.document = {
+      createElement(tag) {
+        return {
+          tagName: tag.toUpperCase(),
+          className: '',
+          attributes: {},
+          children: [],
+          setAttribute(name, value) {
+            this.attributes[name] = value;
+          },
+          appendChild(child) {
+            this.children.push(child);
+            return child;
+          },
+          remove() {},
+        };
+      },
+    };
+
+    Module._load = function patchedLoad(request, parent, isMain) {
+      if (request === 'atom') {
+        return { CompositeDisposable: class CompositeDisposable {} };
+      }
+      return origLoad.call(this, request, parent, isMain);
+    };
+
+    try {
+      const mainPath = require.resolve('../lib/language-eml');
+      delete require.cache[mainPath];
+      const pkg = require(mainPath);
+
+      assert.strictEqual(pkg.emlOpener('/Users/test/basic_mime.eml'), undefined);
+      assert.strictEqual(pkg.emlOpener('C:\\mail\\sample.eml'), undefined);
+      assert.strictEqual(pkg.emlOpener('atom://config'), undefined);
+      assert.strictEqual(pkg.emlOpener(null), undefined);
+      assert.deepStrictEqual(warnings, [], 'Should not emit any warning for non-preview URIs');
+
+      const preview = pkg.emlOpener('eml-preview://file');
+      assert.ok(preview, 'Should return an EMLView for eml-preview:// URIs');
+      assert.strictEqual(preview.getURI(), 'eml-preview://file');
+      assert.deepStrictEqual(warnings, []);
+    } finally {
+      Module._load = origLoad;
+      if (prevAtom === undefined) {
+        delete global.atom;
+      } else {
+        global.atom = prevAtom;
+      }
+      if (prevDocument === undefined) {
+        delete global.document;
+      } else {
+        global.document = prevDocument;
+      }
+    }
+  });
+});

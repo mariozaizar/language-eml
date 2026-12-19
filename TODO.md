@@ -27,7 +27,7 @@
 
 ## Send Email
 
-- [ ] Be able to send the email using local MTA: `Email (EML)` > `Send email`
+- [ ] Be able to send the email using local MTA: `Email` > `Send email`
 - [ ] Settings to configure MTA command (`sendmail`, `mailx`, `cp`, etc.)
 
 ## Autocomplete & Integrations

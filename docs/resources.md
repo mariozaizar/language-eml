@@ -24,7 +24,6 @@
 
 - [quoted-printable](https://github.com/mathiasbynens/quoted-printable)
 - [windows-1251](https://github.com/mathiasbynens/windows-1251)
-- [atom-space-pen-views](https://github.com/atom/atom-space-pen-views)
 
 ### Sister Projects
 

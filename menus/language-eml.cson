@@ -2,15 +2,15 @@
   '.tree-view .file .name[data-name$=\\.eml]': [
     {
       'label': "Preview Email",
-      'command': 'language-eml:html-preview'
+      'command': 'language-eml:email-preview'
     },
   ],
   'atom-text-editor': [
-    'label': 'Email (EML)'
+    'label': 'Email'
     'submenu': [
       {
         'label': "Preview HTML",
-        'command': 'language-eml:html-preview'
+        'command': 'language-eml:email-preview'
       },
       {
         'label': "Encoded-Words Decode",
@@ -68,11 +68,11 @@
   {
     'label': 'Packages'
     'submenu': [
-      'label': 'Email (EML)'
+      'label': 'Email'
       'submenu': [
         {
           'label': 'Preview HTML',
-          'command': 'language-eml:html-preview'
+          'command': 'language-eml:email-preview'
         },
         {
           'label': "Encoded-Words Decode",

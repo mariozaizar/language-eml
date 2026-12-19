@@ -29,7 +29,7 @@ Hover tooltips work out of the box using native Pulsar/Atom marker overlays (no 
 
 ## Commands & Keymaps
 
-Access email actions from the **Command Palette**, the right-click **`Email (EML)`** menu, **`Packages > Email (EML)`**, or keyboard shortcuts:
+Access email actions from the **Command Palette** (`Email: ...`), the right-click **`Email`** menu, **`Packages > Email`**, or keyboard shortcuts:
 
 - **Export Attachment to File** (`language-eml:export-attachment`): Extracts Base64, Quoted-Printable, or plain-text attachments from the active selection, contiguous Base64 block, or enclosing MIME part; decodes RFC 2047 and RFC 2231 `filename*` names, sanitizes path traversal and reserved characters, and writes to a non-clobbering destination via the save dialog.
 - **Generate Delivery Report** (`language-eml:generate-delivery-report`): Parses chronological `Received:` headers and envelope metadata (`Subject`, `From`, `To`, `Cc`, `Delivered-To`, `Date`) into a split-pane Markdown report containing a fenced `eml` header summary, a Sender → Relay → Recipient delay table (with negative clock-skew warnings), a Mermaid `pie` chart, and a horizontal Mermaid `flowchart LR`.
