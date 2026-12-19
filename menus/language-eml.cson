@@ -42,6 +42,21 @@
           }
         ]
       },
+      {
+        'type': 'separator'
+      },
+      {
+        'label': 'Export Attachment to File',
+        'command': 'language-eml:export-attachment'
+      },
+      {
+        'label': 'Generate Delivery Report',
+        'command': 'language-eml:generate-delivery-report'
+      },
+      {
+        'label': 'Anonymize Emails and Names',
+        'command': 'language-eml:anonymize'
+      }
     ]
   ]
 
@@ -85,6 +100,21 @@
             }
           ]
         },
+        {
+          'type': 'separator'
+        },
+        {
+          'label': 'Export Attachment to File',
+          'command': 'language-eml:export-attachment'
+        },
+        {
+          'label': 'Generate Delivery Report',
+          'command': 'language-eml:generate-delivery-report'
+        },
+        {
+          'label': 'Anonymize Emails and Names',
+          'command': 'language-eml:anonymize'
+        }
       ]
     ]
   }

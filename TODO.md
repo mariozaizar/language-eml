@@ -36,9 +36,9 @@
 
 ## Commands
 
-- [ ] `Email: Export Attachment to File` command (decode Base64 attachment blocks and save to disk)
-- [ ] `Email: Generate Delivery Report` command (parse `Received:` headers into a Markdown relay table and Mermaid delay/flow report)
-- [ ] `Email: Anonymize Emails and Names` command (redact personal email addresses and display names for safe sharing)
+- [x] `Email: Export Attachment to File` command (decode Base64 attachment blocks and save to disk)
+- [x] `Email: Generate Delivery Report` command (parse `Received:` headers into a Markdown relay table and Mermaid delay/flow report)
+- [x] `Email: Anonymize Emails and Names` command (redact personal email addresses and display names for safe sharing)
 
 ## Email Preview
 
