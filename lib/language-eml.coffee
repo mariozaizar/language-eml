@@ -2,8 +2,14 @@
 {CompositeDisposable} = require 'atom'
 EMLView = require './language-eml-view'
 decoders = require './decoders'
+attachments = require './attachments'
+deliveryReport = require './delivery-report'
+anonymizer = require './anonymizer'
 
-# External
+# Node & External
+fs = require 'fs'
+os = require 'os'
+path = require 'path'
 url = require 'url'
 utf8 = require 'utf8'
 quotedPrintable = require 'quoted-printable'
@@ -17,12 +23,17 @@ catch
 AtomPanelView = null
 
 module.exports =
-  desactivate: ->
+  deactivate: ->
     log "Deactivated"
-    @subscriptions.dispose()
+    @subscriptions?.dispose()
+
+  desactivate: ->
+    @deactivate()
 
   activate: ->
-    atom.commands.add 'atom-workspace',
+    @subscriptions = new CompositeDisposable()
+
+    @subscriptions.add atom.commands.add 'atom-workspace',
       'language-eml:base64-decode': =>
         @convert @base64Decode
 
@@ -39,6 +50,15 @@ module.exports =
       'language-eml:encoded-words-decode': =>
         @convert @decodeEncodedWords
 
+      'language-eml:export-attachment': =>
+        @exportAttachment()
+
+      'language-eml:generate-delivery-report': =>
+        @generateDeliveryReport()
+
+      'language-eml:anonymize': =>
+        @anonymizeEmail()
+
       # WIP
       # 'language-eml:saveAsHtml': =>
       #   @saveAsHtml()
@@ -48,8 +68,7 @@ module.exports =
 
     log "Commands activated"
 
-    atom.workspace.addOpener(@emlOpener)
-    @subscriptions = new CompositeDisposable()
+    @subscriptions.add atom.workspace.addOpener(@emlOpener)
     @subscriptions.add atom.commands.add 'atom-workspace',
       'language-eml:email-preview': =>
         @openPane()
@@ -127,6 +146,97 @@ module.exports =
 
   decodeEncodedWords: (text) ->
     decoders.decodeEncodedWords(text)
+
+  exportAttachment: ->
+    editor = atom.workspace.getActiveTextEditor()
+    return unless editor
+
+    documentText = editor.getText()
+    cursorRow = editor.getCursorBufferPosition().row
+    selectedText = editor.getSelectedText()
+    extracted = attachments.extractAttachmentFromDocument(documentText, cursorRow, selectedText)
+
+    unless extracted
+      atom.notifications.addWarning('No valid attachment payload found at cursor or selection.')
+      return
+
+    editorPath = editor.getPath()
+    if editorPath
+      defaultDir = path.dirname(editorPath)
+    else
+      downloadsDir = path.join(os.homedir(), 'Downloads')
+      defaultDir = if fs.existsSync(downloadsDir) then downloadsDir else os.tmpdir()
+
+    defaultPath = attachments.resolveUniqueFilePath(defaultDir, extracted.filename)
+
+    saveToPath = (destPath) ->
+      return unless destPath
+      try
+        savedPath = attachments.saveAttachmentToFile(destPath, extracted.bytes)
+        atom.notifications.addSuccess(
+          "Saved #{path.basename(savedPath)} (#{extracted.bytes.length} bytes)",
+          detail: savedPath
+        )
+      catch error
+        atom.notifications.addError('Failed to save attachment', detail: error.message)
+
+    if typeof atom.applicationDelegate?.showSaveDialog is 'function'
+      handled = false
+      onSelected = (dest) ->
+        return if handled
+        handled = true
+        chosen = if typeof dest is 'string' then dest else dest?.filePath
+        saveToPath(chosen) if chosen
+
+      result = atom.applicationDelegate.showSaveDialog({ defaultPath }, onSelected)
+      if typeof result is 'string'
+        onSelected(result)
+      else if result? and typeof result.then is 'function'
+        result.then(onSelected).catch (error) ->
+          atom.notifications.addError('Failed to open save dialog', detail: error.message)
+    else
+      saveToPath(defaultPath)
+
+  generateDeliveryReport: ->
+    editor = atom.workspace.getActiveTextEditor()
+    return unless editor
+
+    markdown = deliveryReport.generateDeliveryReportMarkdown(editor.getText())
+    unless markdown
+      atom.notifications.addWarning('No Received headers found in this email.')
+      return
+
+    atom.workspace.open('', { split: 'right' }).then (reportEditor) ->
+      return unless reportEditor
+      reportEditor.setText(markdown)
+      if atom.grammars?
+        mdGrammar =
+          atom.grammars.grammarForScopeName('source.gfm') or
+          atom.grammars.grammarForScopeName('text.md')
+        reportEditor.setGrammar(mdGrammar) if mdGrammar
+
+  anonymizeEmail: ->
+    editor = atom.workspace.getActiveTextEditor()
+    return unless editor
+
+    selectedText = editor.getSelectedText()
+    if selectedText.length > 0
+      result = anonymizer.anonymizeEmailDocument(selectedText)
+      if result.stats.addresses == 0 and result.stats.names == 0
+        atom.notifications.addInfo('No email addresses or display names found to anonymize.')
+        return
+      editor.insertText(result.text, { select: true })
+    else
+      result = anonymizer.anonymizeEmailDocument(editor.getText())
+      if result.stats.addresses == 0 and result.stats.names == 0
+        atom.notifications.addInfo('No email addresses or display names found to anonymize.')
+        return
+      editor.transact ->
+        editor.setText(result.text)
+
+    atom.notifications.addSuccess(
+      "Anonymized #{result.stats.addresses} address(es) and #{result.stats.names} display name(s)."
+    )
 
 #################################################################
 # Helper functions

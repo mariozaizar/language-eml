@@ -29,6 +29,10 @@ Supports `.eml`, `.msg`, `.mbx`, and `.mbox` files.
   * [Preview email](docs/screenshots.md#email-preview) rendered live in a split pane.
   * [Base64 decoding](docs/screenshots.md#base64-decoding) for MIME encoded content.
   * [Quoted-Printable decoding](docs/screenshots.md#qp-quoted-printable-decoding) supporting UTF-8 and Windows-1251.
+  * RFC 2047 Encoded-Words decoding (`language-eml:encoded-words-decode`).
+  * Export Attachment to File (`language-eml:export-attachment`) for Base64, Quoted-Printable, and plain-text MIME attachments.
+  * Generate Delivery Report (`language-eml:generate-delivery-report`) parsing `Received:` headers into a Markdown relay table, Mermaid `pie` chart, and horizontal Mermaid `flowchart LR`.
+  * Anonymize Emails and Names (`language-eml:anonymize`) to consistently redact personal email addresses and display names for safe sharing.
 * **Keymaps (Shortcuts)**:
   * <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>1</kbd>: Email preview.
   * <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>2</kbd>: Quoted-printable decode.

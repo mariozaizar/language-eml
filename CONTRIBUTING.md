@@ -19,12 +19,15 @@ Thank you for considering contributing to `language-eml`!
    ```
 
 To test changes live in an editor (Pulsar or legacy Atom):
-- Link the package into your packages directory:
+- Use the helper script to link/unlink via `ppm` (with automatic `apm` fallback):
   ```bash
-  # Using Pulsar Package Manager (ppm) or apm for legacy Atom
-  ppm link # or apm link
+  ./scripts/link_pulsar.sh              # Link for normal Pulsar sessions
+  ./scripts/link_pulsar.sh --dev        # Link for 'pulsar --dev' sessions
+  ./scripts/link_pulsar.sh --unlink     # Unlink normal package link
+  ./scripts/link_pulsar.sh --dev --unlink
+  ./scripts/link_pulsar.sh --status     # Show active links
   ```
-- Or symlink directly to `~/.pulsar/packages/language-eml` (or `~/.atom/packages/language-eml` for legacy Atom).
+- Or run `ppm link` / `ppm link --dev` directly (or symlink to `~/.pulsar/packages/language-eml`).
 
 ---
 

@@ -1,5 +1,17 @@
 # Change Log
 
+## [v1.6.0](https://github.com/mariozaizar/language-eml/tree/v1.6.0) (2026-12-18)
+[Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.5.3...v1.6.0)
+
+**New Features & Commands:**
+
+- Add `Export Attachment to File` (`language-eml:export-attachment`) command with linear-time MIME structural parsing (`lib/email-parser.js`) and attachment extraction (`lib/attachments.js`) supporting Base64, Quoted-Printable, and plain-text attachments, RFC 2047 / RFC 2231 filename decoding, path-traversal sanitization, and non-clobbering save paths [\#60](https://github.com/mariozaizar/language-eml/pull/60) ([mariozaizar](https://github.com/mariozaizar))
+- Add `Generate Delivery Report` (`language-eml:generate-delivery-report`) command (`lib/delivery-report.js`) matching `zed-email` and `email.sublime-syntax`, parsing chronological `Received:` headers into a split-pane Markdown report with a fenced `eml` header summary, Sender/Relay/Recipient delay table (with clock-skew indicators), Mermaid `pie` chart, and horizontal Mermaid `flowchart LR` [\#60](https://github.com/mariozaizar/language-eml/pull/60) ([mariozaizar](https://github.com/mariozaizar))
+- Add `Anonymize Emails and Names` (`language-eml:anonymize`) command (`lib/anonymizer.js`) with 2-pass identity-based redaction for quoted, unquoted, and RFC 2047 encoded-word display names plus body mentions, while preserving CRLF/LF line endings, ID/MIME headers, MIME boundaries, Base64 payloads, and system role addresses [\#60](https://github.com/mariozaizar/language-eml/pull/60) ([mariozaizar](https://github.com/mariozaizar))
+- Expose all three new commands in Pulsar/Atom context and `Packages > Email (EML)` menus (`menus/language-eml.cson`) and register command disposables cleanly in `lib/language-eml.coffee` [\#60](https://github.com/mariozaizar/language-eml/pull/60) ([mariozaizar](https://github.com/mariozaizar))
+- Add comprehensive unit and linear-time ReDoS test coverage in `spec/commands.test.js` [\#60](https://github.com/mariozaizar/language-eml/pull/60) ([mariozaizar](https://github.com/mariozaizar))
+- Add `scripts/link_pulsar.sh` helper script to link, unlink, and inspect local development installations in Pulsar/Atom via `ppm` (`--dev`, `--unlink`, `--status`) [\#60](https://github.com/mariozaizar/language-eml/pull/60) ([mariozaizar](https://github.com/mariozaizar))
+
 ## [v1.5.3](https://github.com/mariozaizar/language-eml/tree/v1.5.3) (2026-12-18)
 [Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.5.2...v1.5.3)
 
