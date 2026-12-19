@@ -79,3 +79,55 @@ test('EMLView HTML regex security and correctness', async (t) => {
     );
   });
 });
+
+test('EMLView native DOM implementation (no space-pen deprecation)', async (t) => {
+  await t.test('does not require legacy atom-space-pen-views or space-pen', () => {
+    assert.doesNotMatch(viewSource, /atom-space-pen-views|space-pen/);
+  });
+
+  await t.test('creates a sandboxed webview inside a native DOM container', () => {
+    const prevDocument = global.document;
+    const makeEl = (tag) => ({
+      tagName: tag.toUpperCase(),
+      className: '',
+      attributes: {},
+      children: [],
+      removed: false,
+      setAttribute(name, value) {
+        this.attributes[name] = value;
+      },
+      appendChild(child) {
+        this.children.push(child);
+        return child;
+      },
+      remove() {
+        this.removed = true;
+      },
+    });
+
+    global.document = { createElement: makeEl };
+    try {
+      const EMLView = require('../lib/language-eml-view');
+      const view = new EMLView('/tmp/sample.eml');
+      const el = view.getElement();
+
+      assert.strictEqual(el.tagName, 'DIV');
+      assert.strictEqual(el.className, 'language-eml-preview native-key-bindings');
+      assert.strictEqual(el.attributes.tabindex, '-1');
+      assert.strictEqual(el.children.length, 1);
+      assert.strictEqual(el.children[0].tagName, 'WEBVIEW');
+      assert.strictEqual(el.children[0].attributes.sandbox, 'allow-same-origin');
+      assert.strictEqual(view.getTitle(), 'Email Preview');
+      assert.strictEqual(view.getURI(), 'eml-preview://file');
+
+      view.destroy();
+      assert.strictEqual(el.removed, true);
+    } finally {
+      if (prevDocument === undefined) {
+        delete global.document;
+      } else {
+        global.document = prevDocument;
+      }
+    }
+  });
+});

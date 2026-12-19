@@ -78,7 +78,7 @@ Welcome to `language-eml`. This document provides essential context, architectur
 - Do not make breaking renames to existing grammar scope selectors without maintainer coordination, as user editor themes depend on these identifiers.
 
 ### C. Dependency Hygiene
-- Direct production dependencies should remain minimal (`atom-space-pen-views`, `quoted-printable`, `windows-1251`).
+- Direct production dependencies should remain minimal (`quoted-printable`, `utf8`, `windows-1251`).
 - Legacy Ruby toolchains (`Gemfile`, `bundler`) are deliberately removed. Do not reintroduce them; release notes and testing are handled via modern Node.js and GitHub Actions.
 
 ---
