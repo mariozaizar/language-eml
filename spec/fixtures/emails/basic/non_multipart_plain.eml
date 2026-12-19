@@ -1,0 +1,24 @@
+From: "Alice Dev" <alice@example.com>
+To: "John Doe" <john.doe@example.com>
+Date: Sun, 29 Nov 2026 15:30:00 -0800
+Subject: Code snippet in Plaintext (Non-Multipart Text)
+Message-ID: <non-multipart-plain-fixture-001@example.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Hey John,
+
+Here is the HTML snippet we were debugging earlier. Since this email has
+Content-Type: text/plain, none of the HTML tags below should be highlighted
+as HTML syntax:
+
+<html>
+  <head><title>Test</title></head>
+  <body>
+    <h1>This is raw plain text code</h1>
+  </body>
+</html>
+
+Also testing Quoted-Printable escapes and soft continuation lines:
+Price is 100=20USD=3Dyes=
+please.

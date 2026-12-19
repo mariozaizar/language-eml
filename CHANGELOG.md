@@ -1,5 +1,14 @@
 # Change Log
 
+## [v1.5.3](https://github.com/mariozaizar/language-eml/tree/v1.5.3) (2026-12-18)
+[Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.5.2...v1.5.3)
+
+**Testing & Infrastructure:**
+
+- Add `scripts/sync_fixtures.sh` and `.github/workflows/sync-fixtures.yml` to automatically download, SHA-256-verify, and sync the centralized raw email fixture corpus from [`mariozaizar/emails`](https://github.com/mariozaizar/emails) (`v2.1.0`, 36 fixtures) into `spec/fixtures/emails/`
+- Replace legacy unsanitized `.eml` fixtures in `spec/fixtures/` with the sanitized `mariozaizar/emails` corpus and update unit tests (`spec/language-eml-view.test.js`, `spec/decoders.test.js`, `spec/language-eml-spec.coffee`) and documentation (`AGENTS.md`, `CONTRIBUTING.md`, `TODO.md`)
+- Add `.gitattributes` to preserve exact raw bytes (including RFC 5322 `CRLF` line endings) in `spec/fixtures/emails/**` and exclude `scripts` and `.gitattributes` in `.npmignore`
+
 ## [v1.5.2](https://github.com/mariozaizar/language-eml/tree/v1.5.2) (2026-12-15)
 [Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.5.1...v1.5.2)
 

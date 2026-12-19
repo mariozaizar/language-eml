@@ -1,0 +1,13 @@
+From: Jane Doe <jane.doe@example.com>
+To: recipient@example.com
+Date: Sun, 29 Nov 2026 20:20:00 -0800
+Subject: =?utf-8?b?UmVwb3J0Xw==?=
+ =?utf-8?q?Summary_2026?= (urgent)
+Message-ID: <encoded-words-subject-folded-fixture-001@example.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Demonstration of a multi-line folded Subject header with RFC 2047 encoded words.
+Line 1 uses Base64 encoding: =?utf-8?b?UmVwb3J0Xw==?=
+Line 2 uses Quoted-Printable with a trailing comment: =?utf-8?q?Summary_2026?= (urgent)

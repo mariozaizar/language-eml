@@ -1,0 +1,61 @@
+From: Release Notifications <notifications@example.com>
+To: John Doe <john.doe@example.com>
+Subject: Quoted-Printable HTML Comparison (Sublime Text vs bat)
+Date: Tue, 01 Dec 2026 20:00:00 -0800
+Message-ID: <20261201200000.qp-html@mail.example.com>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="qp-demo-boundary"
+
+--qp-demo-boundary
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+Quoted-Printable plain text (highlights in both Sublime Text 4 and bat):
+
+Caf=C3=A9 summary: status =3D OK.
+This line demonstrates a Quoted-Printable soft line break =
+that continues seamlessly onto the next line.
+
+--qp-demo-boundary
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Standard HTML Part</title>
+    <style type="text/css">
+      .banner { color: #1a73e8; }
+    </style>
+  </head>
+  <body>
+    <h1 id="heading" class="banner">Standard HTML (highlights in both ST4 and bat)</h1>
+    <p>Visit <a href="https://example.com/status?ok=1" style="font-weight: bold;">Status Page</a>.</p>
+  </body>
+</html>
+
+--qp-demo-boundary
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Quoted-Printable HTML Part</title>
+    <style type=3D"text/css">
+      .banner { color: #1a73e8; }
+    </style>
+  </head>
+  <body>
+    <h1 id=3D"qp-heading" class=3D"banner">Quoted-Printable HTML (highlights in ST4, plain text in bat)</h1>
+    <p>Caf=C3=A9 summary: visit <a href=3D"https://example.com/status?ok=3D1" =
+style=3D"font-weight: bold;" onclick=3D"return true;">Status Page</a>.</p>
+    <div data-note=3D"bat syntect does not support ST4 syntax extends yet">
+      Notice how =3D3D attributes and trailing =3D soft wraps highlight in Sublime Text 4,
+      while bat falls back to uncolored text because scope:text.html.basic.quoted-printable
+      is not loaded by syntect.
+    </div>
+  </body>
+</html>
+
+--qp-demo-boundary--

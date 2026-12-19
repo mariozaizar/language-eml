@@ -1,0 +1,83 @@
+Delivered-To: recipient@example.com
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com [209.85.220.41])
+        by mx.example.com (Postfix) with ESMTPS
+        (version=TLS1_3,
+        cipher=TLS_AES_256_GCM_SHA384,
+        bits=256/256)
+        id 4R8x9Z3m2Nz1234
+        for <recipient@example.com>;
+        Tue, 01 Dec 2026 12:34:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=example.com; s=selector1;
+        h=from:to:subject:date:message-id:mime-version;
+        bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+        b=abc123def456ghi789jkl012mno345pqr678stu901vwx234yz==
+Authentication-Results: mx.example.com; spf=pass; dkim=pass; dmarc=pass
+From: Jane Doe <jane.doe@example.com>
+To: Engineering Team <team@example.com>
+Date: Tue, 01 Dec 2026 12:34:50 -0800
+Subject: Code Folding Verification Fixture
+Message-ID: <code-folding-fixture-001@example.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="====fold-fixture-boundary===="
+
+This fixture validates Sublime Text 4 code folding for email.sublime-syntax.
+--====fold-fixture-boundary====
+Content-Type: text/plain; charset="utf-8"
+
+Code Folding Checklist (open in Sublime Text 4 with "fold_style": "auto"):
+
+1. Multi-Line Folded Headers & Comments:
+   - Click the gutter fold arrows on the folded "Received:" or "DKIM-Signature:"
+     headers (collapsed via indentation folding).
+   - You can also fold the multi-line "(version=TLS1_3, ...)" TLS comment inside
+     "Received:".
+
+2. Individual MIME Parts:
+   - Click the gutter fold arrow on any "--====fold-fixture-boundary====" line.
+   - That MIME part should collapse cleanly while keeping the next boundary
+     delimiter on its own line.
+
+3. Multi-Line Base64 Payloads:
+   - Click the gutter fold arrow on the first Base64 line of "report.txt" or
+     "sample_icon_64x64.png" below.
+   - The Base64 block should collapse to its first line, keeping the closing
+     boundary visible underneath.
+   - Hovering over the folded Base64 line should still display the decoded
+     text or inline PNG preview popup.
+--====fold-fixture-boundary====
+Content-Type: text/html; charset="utf-8"
+
+<html>
+  <head>
+    <title>Code Folding Fixture</title>
+  </head>
+  <body>
+    <div class="summary">
+      <h1>Code Folding Verification</h1>
+      <p>Both this MIME part and its indented HTML tags can be folded.</p>
+    </div>
+  </body>
+</html>
+--====fold-fixture-boundary====
+Content-Type: text/plain; charset="utf-8"; name="report.txt"
+Content-Disposition: attachment; filename="report.txt"
+Content-Transfer-Encoding: base64
+
+Q29kZSBGb2xkaW5nIFZlcmlmaWNhdGlvbiBSZXBvcnQKPT09PT09PT09PT09PT09PT09PT09PT09
+PT09PT09PT0KCjEuIFByaW1hcnkgZW1haWwgaGVhZGVyIGJsb2NrIGZvbGRzIGZyb20gbGluZSAx
+IGRvd24gdG8gdGhlIGJsYW5rIHNlcGFyYXRvci4KMi4gRWFjaCBNSU1FIHBhcnQgZm9sZHMgZnJv
+bSAtLWJvdW5kYXJ5IGRvd24gdG8gdGhlIG5leHQgLS1ib3VuZGFyeS4KMy4gTXVsdGktbGluZSBC
+YXNlNjQgYmxvY2tzIGZvbGQgZnJvbSB0aGUgZmlyc3QgcGF5bG9hZCBsaW5lLgo0LiBIb3ZlciB0
+b29sdGlwcyBzdGlsbCBkZWNvZGUgZm9sZGVkIEJhc2U2NCBwYXlsb2FkcyBjbGVhbmx5Lgo=
+--====fold-fixture-boundary====
+Content-Type: image/png; name="sample_icon_64x64.png"
+Content-Disposition: attachment; filename="sample_icon_64x64.png"
+Content-Transfer-Encoding: base64
+
+iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAMFBMVEUAAAARIzUiRmozaZ9EjNRV
+rwlm0j539XOIGKiZO92qXhK7gUfMpHzdx7Hu6ub/DRsmUWO5AAAAeUlEQVR42uWPyRHCQADDNuQG
+kvTfLXIN/gn9LY3HgAleMMMCK2ywwwEnvOEDX7jghgeGQPDv/0MzTtwgaMaJGwTNOHGDoBknbhA0
+48QNgmacuEHQjBM3CJpx4gZBM07cIGjGiRsEzThxg6AZJ24QNOPEDYJmnLhA8ANJYXgBUpDnOQAA
+AABJRU5ErkJggg==
+--====fold-fixture-boundary====--

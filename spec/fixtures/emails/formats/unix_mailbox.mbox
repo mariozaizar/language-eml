@@ -1,0 +1,51 @@
+From ops@example.com Wed Dec  2 08:00:12 2026
+Return-Path: <ops@example.com>
+Received: from monitor.example.com (monitor.example.com [198.51.100.88])
+	by inbox.example.org with ESMTPS id 91A4F02C
+	for <oncall@example.org>; Wed, 02 Dec 2026 08:00:12 +0000 (UTC)
+From: Operations Monitor <ops@example.com>
+To: On-Call Engineering <oncall@example.org>
+Subject: [Resolved] API Latency Spike in eu-central-1
+Date: Wed, 02 Dec 2026 08:00:10 +0000
+Message-ID: <mbox-incident-101@example.com>
+X-Priority: 3
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Incident #4092 has been resolved.
+
+- Duration: 4m 18s
+- Peak p99 latency: 620ms
+- Current p99 latency: 48ms
+
+Post-incident notes are linked at https://example.com/incidents/4092.
+
+From oncall@example.org Wed Dec  2 08:14:33 2026
+Return-Path: <oncall@example.org>
+Received: from mail.example.org (mail.example.org [203.0.113.19])
+	by inbox.example.com with ESMTPS id 55B8E11D
+	for <ops@example.com>; Wed, 02 Dec 2026 08:14:33 +0000 (UTC)
+From: Jane Doe <oncall@example.org>
+To: Operations Monitor <ops@example.com>
+Subject: Re: [Resolved] API Latency Spike in eu-central-1
+Date: Wed, 02 Dec 2026 08:14:30 +0000
+Message-ID: <mbox-incident-102@example.org>
+In-Reply-To: <mbox-incident-101@example.com>
+References: <mbox-incident-101@example.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="mbox-attach-boundary-102"
+
+--mbox-attach-boundary-102
+Content-Type: text/plain; charset="utf-8"
+
+Attached is the sanitized latency summary CSV for the postmortem.
+
+--mbox-attach-boundary-102
+Content-Type: text/csv; name="latency_summary.csv"
+Content-Disposition: attachment; filename="latency_summary.csv"
+Content-Transfer-Encoding: base64
+
+dGltZXN0YW1wLHJlZ2lvbixwOTlfbXMKMjAyNi0xMi0wMlQwNzo1NjowMFosZXUtY2VudHJhbC0x
+LDYyMAoyMDI2LTEyLTAyVDA4OjAwOjAwWixldS1jZW50cmFsLTEsNDgK
+
+--mbox-attach-boundary-102--

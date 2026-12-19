@@ -1,0 +1,112 @@
+Return-Path: <>
+Delivered-To: sender@example.com
+Received: from mta-in-01.example.com (mta-in-01.example.com [192.0.2.10])
+	by mailbox-01.example.com (Postfix) with ESMTPS id 7C2B1004E2
+	for <sender@example.com>; Thu, 10 Dec 2026 14:15:20 +0000 (UTC)
+Received: from mta-out-01.example.com (mta-out-01.example.com [192.0.2.15])
+	by mta-in-01.example.com (Postfix) with ESMTPS id 4A9D8001C4
+	for <sender@example.com>
+	(version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+	Thu, 10 Dec 2026 14:15:18 +0000 (UTC)
+Received: by mta-out-01.example.com (Postfix)
+	id 1E8F3002A9; Thu, 10 Dec 2026 14:15:16 +0000 (UTC)
+Date: Thu, 10 Dec 2026 14:15:15 +0000 (UTC)
+From: Mail Delivery System <MAILER-DAEMON@mta-out-01.example.com>
+To: sender@example.com
+Subject: Undelivered Mail Returned to Sender
+Message-ID: <20261210141515.1E8F3002A9@mta-out-01.example.com>
+Auto-Submitted: auto-replied
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=delivery-status;
+	boundary="----=_Part_DSN_Multi_20261210_01"
+
+This is a MIME-encapsulated message.
+
+------=_Part_DSN_Multi_20261210_01
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+This is the mail system at host mta-out-01.example.com.
+
+I'm sorry to have to inform you that your message could not
+be delivered to one or more recipients. A summary of the
+delivery status for each recipient is attached below.
+
+For further assistance, please send mail to postmaster.
+
+If you do so, please include this problem report. You can
+delete your own text from the attached returned message.
+
+                   The mail system
+
+<alice.unknown@partner.example.org>: host mx1.partner.example.org[203.0.113.10]
+    said: 550 5.1.1 <alice.unknown@partner.example.org>: Recipient address
+    rejected: User unknown in virtual mailbox table (in reply to RCPT TO
+    command)
+
+<bob.retry@vendor.example.net>: delivery temporarily suspended: connect to
+    mail.vendor.example.net[198.51.100.42]:25: Connection timed out
+    (will keep trying until Mon, 14 Dec 2026 14:15:10 +0000)
+
+<team-archive@legacy.example.com>: successfully relayed to non-DSN-aware
+    host archive-mx.legacy.example.com[192.0.2.88]
+
+------=_Part_DSN_Multi_20261210_01
+Content-Type: message/delivery-status
+Content-Description: Delivery report
+
+Original-Envelope-Id: ENV-20261210-88412
+Reporting-MTA: dns; mta-out-01.example.com
+Received-From-MTA: dns; submit-02.example.com (192.0.2.24)
+X-Postfix-Queue-ID: 8B4C9001F2
+X-Postfix-Sender: rfc822; sender@example.com
+Arrival-Date: Thu, 10 Dec 2026 14:15:10 +0000 (UTC)
+
+Original-Recipient: rfc822; alice.unknown@partner.example.org
+Final-Recipient: rfc822; alice.unknown@partner.example.org
+Action: failed
+Status: 5.1.1
+Remote-MTA: dns; mx1.partner.example.org (203.0.113.10)
+Diagnostic-Code: smtp; 550 5.1.1 <alice.unknown@partner.example.org>:
+    Recipient address rejected: User unknown in virtual mailbox table
+Last-Attempt-Date: Thu, 10 Dec 2026 14:15:13 +0000 (UTC)
+Final-Log-ID: 8B4C9001F2-01
+
+Original-Recipient: rfc822; bob.retry@vendor.example.net
+Final-Recipient: rfc822; bob.retry@vendor.example.net
+Action: delayed
+Status: 4.4.1
+Remote-MTA: dns; mail.vendor.example.net (198.51.100.42)
+Diagnostic-Code: X-Postfix; connect to
+    mail.vendor.example.net[198.51.100.42]:25: Connection timed out
+Last-Attempt-Date: Thu, 10 Dec 2026 14:15:14 +0000 (UTC)
+Will-Retry-Until: Mon, 14 Dec 2026 14:15:10 +0000 (UTC)
+Final-Log-ID: 8B4C9001F2-02
+
+Original-Recipient: rfc822; team-archive@legacy.example.com
+Final-Recipient: rfc822; team-archive@legacy.example.com
+Action: relayed
+Status: 2.0.0
+Remote-MTA: dns; archive-mx.legacy.example.com (192.0.2.88)
+Diagnostic-Code: smtp; 250 2.0.0 Ok: queued as 9F4C21A008
+Last-Attempt-Date: Thu, 10 Dec 2026 14:15:12 +0000 (UTC)
+Final-Log-ID: 8B4C9001F2-03
+
+------=_Part_DSN_Multi_20261210_01
+Content-Type: text/rfc822-headers
+Content-Description: Undelivered Message Headers
+
+Return-Path: <sender@example.com>
+Received: from submit-02.example.com (submit-02.example.com [192.0.2.24])
+	by mta-out-01.example.com (Postfix) with ESMTPSA id 8B4C9001F2;
+	Thu, 10 Dec 2026 14:15:10 +0000 (UTC)
+From: Release Engineering <sender@example.com>
+To: alice.unknown@partner.example.org, bob.retry@vendor.example.net
+Cc: team-archive@legacy.example.com
+Subject: Q4 Deployment Window & Maintenance Schedule
+Date: Thu, 10 Dec 2026 14:15:08 +0000 (UTC)
+Message-ID: <20261210141508.releng.4412@example.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+
+------=_Part_DSN_Multi_20261210_01--

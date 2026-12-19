@@ -1,0 +1,134 @@
+Return-Path: <>
+Delivered-To: billing@example.com
+Received: from mx-in-02.example.com (mx-in-02.example.com [2001:db8:10::25])
+	by mailstore-01.example.com with ESMTPS id 9A2E4007D1
+	for <billing@example.com>
+	(version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+	Thu, 10 Dec 2026 16:42:19 +0000 (UTC)
+Received-SPF: pass (mx-in-02.example.com: domain of postmaster@mx-out-04.example.com designates 2001:db8:10::40 as permitted sender) client-ip=2001:db8:10::40;
+Authentication-Results: mx-in-02.example.com;
+	dkim=pass header.i=@example.com header.s=dsn2026 header.b=kT9mP2xQ;
+	spf=pass smtp.helo=mx-out-04.example.com;
+	dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=example.com
+Received: from mx-out-04.example.com (mx-out-04.example.com [2001:db8:10::40])
+	by mx-in-02.example.com with ESMTPS id 5C1B8003A4
+	for <billing@example.com>
+	(version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+	Thu, 10 Dec 2026 16:42:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=example.com; s=dsn2026; t=1796920936;
+	h=from:to:subject:date:message-id:auto-submitted:mime-version:content-type;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=kT9mP2xQ7vL3nR8wY1cF5jH0bN4dS6gK9mP2xQ7vL3nR8wY1cF5jH0bN4dS6gK9m
+	 P2xQ7vL3nR8wY1cF5jH0bN4dS6gK9mP2xQ7vL3nR8wY1cF5jH0bN4dS6gK9mP2xQ
+	 7vL3nR8wY1cF5jH0bN4dS6gK9mP2xQ7vL3nR8wY1cF5jH0bN4dS6g==
+Received: by mx-out-04.example.com with SMTP id 2F7D9001E8
+	for <billing@example.com>; Thu, 10 Dec 2026 16:42:15 +0000 (UTC)
+Date: Thu, 10 Dec 2026 16:42:14 +0000 (UTC)
+From: Mail Delivery Subsystem <mailer-daemon@example.com>
+To: billing@example.com
+Subject: Delivery Status Notification (Policy & Quota Failure)
+Message-ID: <20261210164214.2F7D9001E8@mx-out-04.example.com>
+In-Reply-To: <20261210164208.invoice.7710@example.com>
+References: <20261210164208.invoice.7710@example.com>
+Auto-Submitted: auto-replied
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=delivery-status;
+	boundary="----=_Part_DSN_Policy_20261210_03"
+
+------=_Part_DSN_Policy_20261210_03
+Content-Type: multipart/alternative;
+	boundary="----=_Part_DSN_Policy_Alt_20261210_03"
+
+------=_Part_DSN_Policy_Alt_20261210_03
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+Delivery has failed to these recipients or groups:
+
+accounts-payable@strict.example.org
+Your message was rejected by the recipient's domain due to an email
+authentication policy failure (DMARC / SPF / DKIM).
+Remote server response: 550 5.7.26 Unauthenticated email from example.com
+is not accepted due to domain's DMARC policy.
+
+invoices@quota.example.net
+The recipient's mailbox is full and cannot accept messages now.
+Remote server response: 552 5.2.2 Mailbox full (quota exceeded).
+
+------=_Part_DSN_Policy_Alt_20261210_03
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Delivery Status Notification (Policy &amp; Quota Failure)</title>
+</head>
+<body style="font-family:sans-serif;color:#222;">
+<h2>Delivery has failed to these recipients or groups:</h2>
+<p><strong>accounts-payable@strict.example.org</strong><br>
+Your message was rejected due to an email authentication policy failure (DMARC / SPF / DKIM).<br>
+<code>550 5.7.26 Unauthenticated email from example.com is not accepted due to domain's DMARC policy.</code></p>
+<p><strong>invoices@quota.example.net</strong><br>
+The recipient's mailbox is full and cannot accept messages now.<br>
+<code>552 5.2.2 Mailbox full (quota exceeded).</code></p>
+</body>
+</html>
+
+------=_Part_DSN_Policy_Alt_20261210_03--
+
+------=_Part_DSN_Policy_20261210_03
+Content-Type: message/delivery-status
+Content-Description: Delivery report
+
+Reporting-MTA: dns; mx-out-04.example.com
+Received-From-MTA: dns; app-billing-01.example.com (2001:db8:10::55)
+Arrival-Date: Thu, 10 Dec 2026 16:42:10 +0000 (UTC)
+X-Original-Message-ID: <20261210164208.invoice.7710@example.com>
+
+Original-Recipient: rfc822; accounts-payable@strict.example.org
+Final-Recipient: rfc822; accounts-payable@strict.example.org
+Action: failed
+Status: 5.7.26
+Remote-MTA: dns; mx-in.strict.example.org (2001:db8:cafe::25)
+Diagnostic-Code: smtp; 550-5.7.26 Unauthenticated email from example.com is not
+    accepted due to domain's DMARC policy. Please contact the administrator of
+    550 5.7.26 example.com domain if this was a legitimate mail.
+Last-Attempt-Date: Thu, 10 Dec 2026 16:42:12 +0000 (UTC)
+
+Original-Recipient: rfc822; invoices@quota.example.net
+Final-Recipient: rfc822; invoices@quota.example.net
+Action: failed
+Status: 5.2.2
+Remote-MTA: dns; mail.quota.example.net (198.51.100.77)
+Diagnostic-Code: smtp; 552 5.2.2 <invoices@quota.example.net>: Mailbox full
+    (quota exceeded)
+Last-Attempt-Date: Thu, 10 Dec 2026 16:42:13 +0000 (UTC)
+
+------=_Part_DSN_Policy_20261210_03
+Content-Type: message/rfc822
+Content-Description: Undelivered Message
+
+Return-Path: <billing@example.com>
+Received: from app-billing-01.example.com (app-billing-01.example.com [2001:db8:10::55])
+	by mx-out-04.example.com with ESMTPSA id 1C4A2009F0;
+	Thu, 10 Dec 2026 16:42:10 +0000 (UTC)
+From: Billing Department <billing@example.com>
+To: accounts-payable@strict.example.org, invoices@quota.example.net
+Subject: Invoice #INV-2026-1210
+Date: Thu, 10 Dec 2026 16:42:08 +0000 (UTC)
+Message-ID: <20261210164208.invoice.7710@example.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+
+Hello,
+
+Please find attached the summary for Invoice #INV-2026-1210 due 2026-12-31.
+
+Best regards,
+Billing Department
+Example Corp
+
+------=_Part_DSN_Policy_20261210_03--

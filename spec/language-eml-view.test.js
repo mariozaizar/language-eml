@@ -46,8 +46,8 @@ test('EMLView HTML regex security and correctness', async (t) => {
     assert.ok(match[0].includes('<title>Test</title>'));
   });
 
-  await t.test('extracts full HTML from EML fixture file (spec/fixtures/html_example.eml)', () => {
-    const fixturePath = path.join(__dirname, 'fixtures/html_example.eml');
+  await t.test('extracts full HTML from EML fixture file (spec/fixtures/emails/multipart/multipart_8bit_html.eml)', () => {
+    const fixturePath = path.join(__dirname, 'fixtures/emails/multipart/multipart_8bit_html.eml');
     const emlContent = fs.readFileSync(fixturePath, 'utf8');
     const match = emlContent.match(htmlRegex);
 

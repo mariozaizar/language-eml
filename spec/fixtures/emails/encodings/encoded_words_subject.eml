@@ -1,0 +1,27 @@
+From: Jane Doe <jane.doe@example.com>
+To: recipient@example.com
+Date: Sun, 29 Nov 2026 20:20:00 -0800
+Subject: Important: =?utf-8?q?Actualizaci=C3=B3n_del_sistema?= (urgent)
+Message-ID: <encoded-words-subject-fixture-001@example.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Hello,
+
+This fixture demonstrates internationalized RFC 2047 encoded-words in the
+Subject header:
+
+1. Quoted-Printable encoded subject:
+   Subject: Important: =?utf-8?q?Actualizaci=C3=B3n_del_sistema?= (urgent)
+
+2. Base64 encoded Japanese subject:
+   Subject: Order confirmation =?utf-8?b?44GK55+l44KJ44Gb?=
+
+3. Folded multi-line subject with encoded-words:
+   Subject: =?utf-8?b?UmVwb3J0Xw==?=
+    =?utf-8?q?Summary_2026?=
+
+Prior to this fix, the encoded words in the Subject line were masked by
+entity.name.class.eml and lacked syntax highlighting. Now the delimiter,
+charset, encoding flag, escapes, and base64 payloads highlight correctly.

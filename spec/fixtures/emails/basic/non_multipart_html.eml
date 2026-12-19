@@ -1,0 +1,20 @@
+From: "Design Team" <design@example.com>
+To: "John Doe" <john.doe@example.com>
+Date: Sun, 29 Nov 2026 15:30:00 -0800
+Subject: Modern Newsletter (Non-Multipart HTML)
+Message-ID: <non-multipart-html-fixture-001@example.com>
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+<!-- Notice: This body starts with a div, not <html> or <!DOCTYPE html> -->
+<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; background: #1e1e2e; color: #cdd6f4; border-radius: 12px; border: 1px solid #313244;">
+  <h1 style="color: #89b4fa; font-size: 24px; margin-top: 0;">Welcome to Modern Email Highlighting</h1>
+  <p style="font-size: 15px; line-height: 1.6; color: #a6adc8;">
+    Previously, non-multipart HTML emails that started with comments, <code style="background: #313244; padding: 2px 6px; border-radius: 4px; color: #f38ba8;">&lt;div&gt;</code> tags, or templates were rendered as unstyled plain text because the parser only checked for <code style="background: #313244; padding: 2px 6px; border-radius: 4px; color: #f38ba8;">&lt;html&gt;</code>.
+  </p>
+  <div style="margin-top: 20px; padding: 16px; background: #181825; border-left: 4px solid #a6e3a1; border-radius: 6px;">
+    <strong style="color: #a6e3a1;">State Machine Active:</strong>
+    <p style="margin: 6px 0 0; color: #bac2de; font-size: 14px;">The top-level header now determines the body parser cleanly.</p>
+  </div>
+  <p style="margin-top: 24px; font-size: 13px; color: #6c7086;">Sent with email.sublime-syntax v0.4.0</p>
+</div>

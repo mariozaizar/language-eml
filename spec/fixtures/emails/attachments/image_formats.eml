@@ -1,0 +1,47 @@
+From: sender@example.com
+To: recipient@example.com
+Date: Sun, 29 Nov 2026 22:30:00 -0800
+Subject: Multi-Format Image Attachments Verification
+Message-ID: <image-formats-fixture-001@example.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="====boundary-images-fixture===="
+
+This fixture verifies dynamic image MIME detection and inline hover previews
+across multiple image formats (PNG, JPEG, GIF, WebP, and BMP).
+
+Instructions:
+1. Hover the cursor over the Base64 block in each section below.
+2. Sublime Text will display an inline tooltip rendering the image with its
+   detected MIME type (`data:image/<type>;base64, ...`).
+
+--====boundary-images-fixture====
+Content-Type: image/png; name="sample.png"
+Content-Disposition: attachment; filename="sample.png"
+Content-Transfer-Encoding: base64
+
+iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAF0lEQVR4nGP4z8BAEiJN9aiGUQ1DSgMAkPn/Afnh+ngAAAAASUVORK5CYII=
+--====boundary-images-fixture====
+Content-Type: image/jpeg; name="sample.jpg"
+Content-Disposition: attachment; filename="sample.jpg"
+Content-Transfer-Encoding: base64
+
+/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/wAALCAABAAEBAREA/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/9oACAEBAAA/AH8A/9k=
+--====boundary-images-fixture====
+Content-Type: image/gif; name="sample.gif"
+Content-Disposition: attachment; filename="sample.gif"
+Content-Transfer-Encoding: base64
+
+R0lGODlhEAAQAIAAAP8AAAAAACH5BAAAAAAALAAAAAAQABAAAAIFhI+pywEAOw==
+--====boundary-images-fixture====
+Content-Type: image/webp; name="sample.webp"
+Content-Disposition: attachment; filename="sample.webp"
+Content-Transfer-Encoding: base64
+
+UklGRiAAAABXRUJQVlA4TBQAAAAvIAAQAAAAAAAAAAAAAAAA
+--====boundary-images-fixture====
+Content-Type: image/bmp; name="sample.bmp"
+Content-Disposition: attachment; filename="sample.bmp"
+Content-Transfer-Encoding: base64
+
+Qk1GAAAAAAAAADYAAAAoAAAAAgAAAAIAAAABABgAAAAAABAAAAATCwAAEwsAAAAAAAAAAAAAAAD/AP8AAAD/AAD///8AAA==
+--====boundary-images-fixture====--

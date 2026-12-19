@@ -1,0 +1,107 @@
+Delivered-To: bob.smith@example.com
+Received: by 2001:db8:4000:10::a1b2 with SMTP id k14csp2891043qta;
+        Wed, 9 Dec 2026 09:14:26 -0800 (PST)
+X-Received: by 2001:db8:85a3::12:34 with SMTP id d27-20020a056000011b00b003456789abcdmr8129451wrm.18.1796836463912;
+        Wed, 09 Dec 2026 09:14:24 -0800 (PST)
+Return-Path: <alice.chen@example.com>
+Received: from mail-outbound.example.com (mail-outbound.example.com. [198.51.100.42])
+        by mx.example.org with ESMTPS id f12-20020a056000080c00b003456789abcfsi491022wri.94.2026.12.09.09.14.23
+        for <bob.smith@example.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 09:14:23 -0800 (PST)
+Received-SPF: pass (mx.example.org: domain of alice.chen@example.com designates 198.51.100.42 as permitted sender) client-ip=198.51.100.42;
+Authentication-Results: mx.example.org;
+       dkim=pass header.i=@example.com header.s=202612 header.b=Q7mN9pLr;
+       spf=pass (mx.example.org: domain of alice.chen@example.com designates 198.51.100.42 as permitted sender) smtp.mailfrom=alice.chen@example.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=example.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=example.com; s=202612; t=1796836463; x=1797441263;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:from:to:cc:subject:date:message-id:reply-to;
+        bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+        b=Q7mN9pLr2sT4uV6wX8yZ0aB1cD3eF5gH7iJ9kL1mN3oP5qR7sT9uV1wX3yZ5aB7cD9
+         eF1gH3iJ5kL7mN9oP1qR3sT5uV7wX9yZ1aB3cD5eF7gH9iJ1kL3mN5oP7qR9sT1uV3
+         wX5yZ7aB9cD1eF3gH5iJ7kL9mN1oP3qR5sT7uV9wX1yZ3aB5cD7eF9gH1iJ3kL5mN7
+         oP9qR1sT3uV5wX7yZ9aB1cD3eF5gH7iJ9kL1mN3oP5qR7sT9uV1wX3yZ5aB7cD9eF1
+         gH3iJ5kL7mN9oP1qR3sT5uV7wX9yZ1aB3cD5eF7gH9iJ1kL3mN5oP7qR9sT1uV3wX5
+         yZ7a==
+MIME-Version: 1.0
+References: <20261208164210.ops-maint-9f4a@mail.example.org>
+In-Reply-To: <20261208164210.ops-maint-9f4a@mail.example.org>
+From: Alice Chen <alice.chen@example.com>
+Date: Wed, 9 Dec 2026 09:14:22 -0800
+Message-ID: <CABcDeFgHiJkLmNoPqRsTuVwXyZ0123456789@mail.example.com>
+Subject: Fwd: Q4 Infrastructure Maintenance Window & Migration Checklist
+To: Bob Smith <bob.smith@example.com>
+Cc: Priya Patel <priya.patel@example.com>
+Content-Type: multipart/alternative; boundary="000000000000a1b2c30628d4e5f6"
+
+--000000000000a1b2c30628d4e5f6
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi Bob and Priya,
+
+Forwarding the maintenance notice from Operations below. Can we verify our
+read-replica failover plan before Friday=E2=80=99s cutover? In particular, =
+please
+double-check step 2 regarding the TLS certificate rotation =E2=80=94 I want=
+ to be
+sure our staging cluster picks up the renewed chain automatically.
+
+Thanks,
+Alice
+
+---------- Forwarded message ---------
+From: Operations Team <ops@example.org>
+Date: Tue, Dec 8, 2026 at 4:42=E2=80=AFPM
+Subject: Q4 Infrastructure Maintenance Window & Migration Checklist
+To: Engineering Leads <eng-leads@example.com>
+
+
+Hello everyone,
+
+We have scheduled our Q4 database and load-balancer maintenance window for
+Saturday, December 12, 2026 from 02:00 UTC to 04:00 UTC.
+
+Action items before the window:
+1. Confirm read-replica failover health checks in staging.
+2. Rotate TLS certificates for api.example.org (expires 2026-12-15).
+3. Freeze non-essential schema migrations starting Friday at 18:00 UTC.
+
+Status updates will be posted at https://status.example.org/incidents/2026-=
+q4?region=3Dus-west.
+
+Best regards,
+Operations Team
+Example Organization
+
+--000000000000a1b2c30628d4e5f6
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div>Hi Bob and Priya,</div><div><br></div><div>Forwarding=
+ the maintenance notice from Operations below. Can we verify our read-repli=
+ca failover plan before Friday=E2=80=99s cutover? In particular, please dou=
+ble-check step 2 regarding the TLS certificate rotation =E2=80=94 I want to=
+ be sure our staging cluster picks up the renewed chain automatically.</div=
+><div><br></div><div>Thanks,</div><div>Alice</div><br><div class=3D"gmail_q=
+uote gmail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">--------=
+-- Forwarded message ---------<br>From: <strong class=3D"gmail_sendername" =
+dir=3D"auto">Operations Team</strong> <span dir=3D"auto">&lt;<a href=3D"ma=
+ilto:ops@example.org">ops@example.org</a>&gt;</span><br>Date: Tue, Dec 8, =
+2026 at 4:42=E2=80=AFPM<br>Subject: Q4 Infrastructure Maintenance Window &a=
+mp; Migration Checklist<br>To: Engineering Leads &lt;<a href=3D"mailto:eng-=
+leads@example.com">eng-leads@example.com</a>&gt;<br></div><br><br><div dir=
+=3D"ltr"><p>Hello everyone,</p><p>We have scheduled our Q4 database and lo=
+ad-balancer maintenance window for <strong>Saturday, December 12, 2026 from=
+ 02:00 UTC to 04:00 UTC</strong>.</p><p>Action items before the window:</p>=
+<ol><li>Confirm read-replica failover health checks in staging.</li><li>Rot=
+ate TLS certificates for <code>api.example.org</code> (expires 2026-12-15).=
+</li><li>Freeze non-essential schema migrations starting Friday at 18:00 UT=
+C.</li></ol><p>Status updates will be posted at <a href=3D"https://status.e=
+xample.org/incidents/2026-q4?region=3Dus-west" target=3D"_blank">https://s=
+tatus.example.org/incidents/2026-q4?region=3Dus-west</a>.</p><p>Best regard=
+s,<br>Operations Team<br>Example Organization</p></div></div></div>
+
+--000000000000a1b2c30628d4e5f6--

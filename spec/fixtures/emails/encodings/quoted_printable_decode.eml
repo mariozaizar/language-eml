@@ -1,0 +1,76 @@
+From: Jane Doe <jane.doe@example.com>
+To: Dev Team <dev@example.com>
+Subject: =?UTF-8?Q?Quarterly_Release_Notes_=E2=80=94_Caf=C3=A9_&_R=C3=A9sum=C3=A9?=
+Date: Tue, 01 Dec 2026 18:30:00 -0800
+Message-ID: <quoted-printable-decode-fixture@example.com>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="----=_Part_QP_76_Boundary"
+
+------=_Part_QP_76_Boundary
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi team,
+
+Here is the summary from our caf=C3=A9 review session =E2=80=94 every line =
+in this Quoted-Printable section is strictly wrapped at 76 characters per R=
+FC 2045 =C2=A76.7 using soft line breaks so that legacy mail relays, archiv=
+ers, and MIME gateways never silently truncate or corrupt long paragraphs i=
+n transit across different operating systems and mail transport agents.
+
+During this release cycle we audited our entire parsing pipeline, verified =
+multi-level nested MIME containers, hardened delivery trace highlighting fo=
+r complex multi-hop Received headers, and added instant hover previews for =
+embedded images and timestamps. Because Quoted-Printable encodes non-ASCII =
+UTF-8 bytes as =3DXX hexadecimal triplets and escapes literal equals signs =
+as =3D3D, long lines frequently wrap right at column 76 with a trailing equ=
+als sign that disappears cleanly once decoded back into readable prose.
+
+Highlights:
+- International text: na=C3=AFve, r=C3=A9sum=C3=A9, =C3=BCber, Espa=C3=B1a,=
+ M=C3=BCnchen, S=C3=A3o Paulo, Z=C3=BCrich, and =E6=97=A5=E6=9C=AC=E8=AA=9E.
+- Pricing & symbols: =E2=82=AC49.99 / =C2=A342.00 / =C2=A57,500 (a =3D b + =
+c, 99.9% =E2=89=A5 SLA target).
+- Review link: https://example.com/releases?version=3D1.0.0&format=3Dfull&l=
+ang=3Den&section=3Dquoted-printable#highlights
+- Trailing spaces preserved: ready for review.=20
+
+When you run "Email: Decode Quoted-Printable" in Sublime Text 4 with your c=
+ursor placed anywhere inside this body, every soft line break above will un=
+wrap seamlessly into full paragraphs while preserving intentional blank lin=
+es, bullet indentation, and decoded UTF-8 characters without altering the s=
+urrounding MIME boundaries or message headers.
+
+Best regards,
+Jane
+
+------=_Part_QP_76_Boundary
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html>
+<html lang=3D"en">
+  <body>
+    <h2>Quarterly Release Notes =E2=80=94 v1.0.0</h2>
+    <p>
+      Notes from our caf=C3=A9 sync: all lines stay within the 76-character=
+ limit while preserving UTF-8 characters like <strong>r=C3=A9sum=C3=A9</str=
+ong>, <strong>M=C3=BCnchen</strong>, and <strong>=E6=97=A5=E6=9C=AC=E8=AA=
+=9E</strong> across every mail client, webmail renderer, and archival tool =
+that inspects raw RFC 5322 messages.
+    </p>
+    <p>
+      Quoted-Printable HTML frequently wraps right in the middle of attribu=
+tes, inline styles, and query parameters =E2=80=94 making raw source hard t=
+o read until soft line breaks and escaped equals signs (<code>=3D3D</code>)=
+ are decoded back into clean, unbroken markup.
+    </p>
+    <p>
+      <a href=3D"https://example.com/releases?version=3D1.0.0&amp;format=3D=
+full&amp;theme=3Ddark&amp;lang=3Den" style=3D"color: #38bdf8; text-decorati=
+on: underline;">View full release notes (=E2=82=AC0 / =C2=A30)</a>
+    </p>
+  </body>
+</html>
+
+------=_Part_QP_76_Boundary--

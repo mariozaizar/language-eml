@@ -1,0 +1,54 @@
+From: Jane Doe <jane.doe@example.com>
+To: Engineering Team <team@example.com>
+Date: Tue, 01 Dec 2026 12:00:00 -0800
+Subject: Release Checklist (Nested Multipart Fixture)
+Message-ID: <nested-multipart-fixture-001@example.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed;
+ boundary="----=_NextPart_000_0001_01D6A7B2.3C4D5E60"
+
+This is a multi-part message in MIME format.
+------=_NextPart_000_0001_01D6A7B2.3C4D5E60
+Content-Type: multipart/related;
+ boundary="----=_Part_123456_7890123.1678901234567"
+
+------=_Part_123456_7890123.1678901234567
+Content-Type: multipart/alternative; boundary="alt+boundary/2026"
+
+--alt+boundary/2026
+Content-Type: text/plain; charset="utf-8"
+
+Hi team,
+
+Please review the release checklist and attached summary.
+
+-- 
+Jane
+--alt+boundary/2026
+Content-Type: text/html; charset="utf-8"
+
+<html>
+  <body>
+    <p>Hi team,</p>
+    <p>Please review the release checklist and attached summary.</p>
+    <img src="cid:logo@example.com" alt="Logo" />
+  </body>
+</html>
+--alt+boundary/2026--
+------=_Part_123456_7890123.1678901234567
+Content-Type: image/png; name="logo.png"
+Content-Transfer-Encoding: base64
+Content-ID: <logo@example.com>
+Content-Disposition: inline; filename="logo.png"
+
+iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==
+------=_Part_123456_7890123.1678901234567--
+------=_NextPart_000_0001_01D6A7B2.3C4D5E60
+Content-Type: text/plain; charset="utf-8"; name="summary.txt"
+Content-Disposition: attachment; filename="summary.txt"
+Content-Transfer-Encoding: base64
+
+UmVsZWFzZSBjaGVja2xpc3QgY29tcGxldGUuCg==
+------=_NextPart_000_0001_01D6A7B2.3C4D5E60--
+This trailing epilogue should be ignored by MIME parsers.
+--epilogue-marker-not-a-boundary

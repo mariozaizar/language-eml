@@ -37,7 +37,7 @@ npm test
 ```
 
 ### 2. Manual & Visual Verification
-- Open any sample email fixture from `spec/fixtures/` (e.g. `spec/fixtures/html_example.eml`, `spec/fixtures/basic_multipart.eml`).
+- Open any sample email fixture from `spec/fixtures/emails/` (e.g. `spec/fixtures/emails/multipart/multipart_8bit_html.eml`, `spec/fixtures/emails/multipart/basic_multipart.eml`).
 - Verify syntax highlighting across headers, MIME boundaries, Base64 payloads, and Quoted-Printable text.
 - Test preview commands and shortcuts:
   - <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>1</kbd>: Email Preview

@@ -1,6 +1,6 @@
 Message-ID: <CO1PR02MB254D56B6A11BA5FA73E2476BFDD0@CO1PR02MB254.namprd02.prod.example.com>
-From: Mario Zaizar <mariozaizar@example.com>
-To: Mario Zaizar <mariozaizar@example.com>
+From: Jane Doe <jane.doe@example.com>
+To: Jane Doe <jane.doe@example.com>
 Subject: Testing
 Thread-Topic: Testing
 Content-Type: multipart/alternative;
@@ -16,7 +16,7 @@ c29mdC5jb20vZndsaW5rLz9MaW5rSWQ9NTUwOTg2PiBmb3IgV2luZG93cyAxMA0KDQo=
 
 --_000_CO1PR02MB254D56B6A11BA5FA73E2476BFDD0CO1PR02MB254namprd_
 Content-Type: text/html; charset="utf-8"
-Content-ID: <6FE1433557C19B4DA19053BF9F1E26B2@sct-15-1-587-9-msonline-outlook-3d80e.templateTenant>
+Content-ID: <6FE1433557C19B4DA19053BF9F1E26B2@mail.example.com>
 Content-Transfer-Encoding: base64
 
 PGh0bWwgeG1sbnM6bz0idXJuOnNjaGVtYXMtbWljcm9zb2Z0LWNvbTpvZmZpY2U6b2ZmaWNlIiB4

@@ -57,8 +57,8 @@ test('Decoder module compatibility and encoding fallbacks', async (t) => {
     assert.strictEqual(decoded, 'Café', 'Should decode UTF-8 quoted-printable text');
   });
 
-  await t.test('spec/fixtures/windows-1251.eml fixture exists and is readable', () => {
-    const fixturePath = path.join(__dirname, 'fixtures/windows-1251.eml');
+  await t.test('spec/fixtures/emails/encodings/windows_1251.eml fixture exists and is readable', () => {
+    const fixturePath = path.join(__dirname, 'fixtures/emails/encodings/windows_1251.eml');
     assert.ok(fs.existsSync(fixturePath), 'Fixture must exist');
     const content = fs.readFileSync(fixturePath, 'utf8');
     assert.ok(content.includes('charset="windows-1251"'), 'Fixture must reference windows-1251');
@@ -76,7 +76,7 @@ test('RFC 2047 Encoded-Words decoding', async (t) => {
     assert.strictEqual(decoders.decodeEncodedWords(input), '¡Hola señor!');
   });
 
-  await t.test('decodes Windows-1251 Base64 encoded-words (e.g. from windows-1251.eml)', () => {
+  await t.test('decodes Windows-1251 Base64 encoded-words (e.g. from windows_1251.eml)', () => {
     const input = 'Subject: =?windows-1251?B?yMHP?=';
     assert.strictEqual(decoders.decodeEncodedWords(input), 'Subject: ИБП');
   });

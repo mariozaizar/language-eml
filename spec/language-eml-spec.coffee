@@ -16,4 +16,4 @@ describe 'HTML grammar', ->
     expect(grammar).toBeTruthy()
     expect(grammar.scopeName).toBe 'constant.language.eml'
 
-  grammarTest path.join(__dirname, 'fixtures/example.eml')
+  grammarTest path.join(__dirname, 'fixtures/emails/basic/basic_mime.eml')
