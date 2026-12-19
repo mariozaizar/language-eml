@@ -10,7 +10,7 @@
 
 Email support for **Pulsar** and **Atom** (legacy) text editors, created by [@mariozaizar](https://about.me/mariozaizar).
 
-Supports `.eml`, `.msg`, `.mbx`, and `.mbox` files.
+Supports `.eml`, `.msg`, `.mbx`, `.mbox`, `.mboxz`, and extensionless RFC 5322 / Maildir files.
 
 ---
 
@@ -19,7 +19,7 @@ Supports `.eml`, `.msg`, `.mbx`, and `.mbox` files.
 > :bulb: Sublime Text and `bat` users, check out [email.sublime-syntax](https://github.com/mariozaizar/email.sublime-syntax).
 
 * **Grammar**:
-  * Syntax highlighting for `.eml`, `.msg`, `.mbx`, and `.mbox` files based on [RFC 5322](https://tools.ietf.org/html/rfc5322).
+  * Syntax highlighting for `.eml`, `.msg`, `.mbx`, `.mbox`, `.mboxz`, and extensionless RFC 5322 / Maildir files based on [RFC 5322](https://tools.ietf.org/html/rfc5322).
 * **Snippets**:
   * Plain-Text email template.
   * HTML email template.
@@ -43,6 +43,7 @@ Supports `.eml`, `.msg`, `.mbx`, and `.mbox` files.
   * <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>2</kbd>: Quoted-printable decode.
   * <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>3</kbd>: Base64 decode.
   * <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>4</kbd>: Encoded-words decode.
+  * <kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>/</kbd>: Context-aware reply quote (`> `) and RFC 5322 header comment (`( ... )`) toggle.
 
 See [FEATURES.md](FEATURES.md) for the complete feature guide.
 

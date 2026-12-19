@@ -5,6 +5,7 @@ decoders = require './decoders'
 attachments = require './attachments'
 deliveryReport = require './delivery-report'
 anonymizer = require './anonymizer'
+commentToggle = require './comment-toggle'
 {HoverController} = require './hover-controller'
 
 # Node & External
@@ -70,6 +71,9 @@ module.exports =
 
       'language-eml:anonymize': =>
         @anonymizeEmail()
+
+      'language-eml:toggle-comment': =>
+        @toggleComment()
 
       # WIP
       # 'language-eml:saveAsHtml': =>
@@ -249,6 +253,27 @@ module.exports =
     atom.notifications.addSuccess(
       "Anonymized #{result.stats.addresses} address(es) and #{result.stats.names} display name(s)."
     )
+
+  toggleComment: ->
+    editor = atom.workspace.getActiveTextEditor()
+    return unless editor
+
+    documentText = editor.getText()
+    selection = editor.getLastSelection()
+    range = selection.getBufferRange()
+    selectedText = selection.getText()
+
+    endRow = range.end.row
+    if not range.isEmpty() and range.end.column == 0 and endRow > range.start.row
+      endRow -= 1
+
+    result = commentToggle.toggleEmailComment(documentText, range.start.row, endRow, selectedText)
+    editor.transact ->
+      if result.mode == 'header-selection'
+        selection.insertText(result.text, { select: true })
+      else
+        lineEndCol = editor.lineTextForBufferRow(endRow).length
+        editor.setTextInBufferRange([[range.start.row, 0], [endRow, lineEndCol]], result.text)
 
 #################################################################
 # Helper functions
