@@ -27,19 +27,6 @@
 - [ ] Improve code folding rules for header blocks, MIME parts, and Base64 blocks
 - [ ] Add `> ` reply quote and header `( ... )` comment toggling rules
 
-## Hover Previews
-
-- [x] Inline image preview on hover for Base64-encoded image attachments (`PNG`, `JPEG`, `GIF`)
-- [x] Decoded text preview on hover for Base64 text blocks (first 50 lines)
-- [x] RFC 2047 encoded-word Unicode preview on hover
-- [x] Local time, UTC, and relative timestamp preview on hover for `Date:` and `Received:` headers
-
-## Commands
-
-- [x] `Email: Export Attachment to File` command (decode Base64 attachment blocks and save to disk)
-- [x] `Email: Generate Delivery Report` command (parse `Received:` headers into a Markdown relay table and Mermaid delay/flow report)
-- [x] `Email: Anonymize Emails and Names` command (redact personal email addresses and display names for safe sharing)
-
 ## Email Preview
 
 - [ ] Add "Save as HTML" to save the previewed HTML
@@ -58,6 +45,4 @@
 
 ## Testing & Infrastructure
 
-- [x] Fix specs. Write real specs (implemented native Node.js unit tests in `spec/`).
 - [ ] Lint all code
-- [x] Automate test fixture synchronization from `mariozaizar/emails` (`scripts/sync_fixtures.sh` and `.github/workflows/sync-fixtures.yml`)

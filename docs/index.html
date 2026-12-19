@@ -15,14 +15,14 @@
     <title>language-eml — Email support for Pulsar &amp; Atom</title>
     <meta
       name="description"
-      content="Email syntax highlighting, live HTML preview, snippets, and RFC 2047/MIME decoders for Pulsar and legacy Atom editors."
+      content="Email syntax highlighting, hover previews, attachment export, delivery reports, anonymization, live HTML preview, and RFC 2047/MIME decoders for Pulsar and legacy Atom."
     >
     <link rel="icon" type="image/png" href="images/icon.png">
     <meta property="og:type" content="website">
     <meta property="og:title" content="language-eml — Pulsar &amp; Atom">
     <meta
       property="og:description"
-      content="Email syntax highlighting, live HTML preview, snippets, and RFC 2047/MIME decoders for Pulsar and legacy Atom editors."
+      content="Email syntax highlighting, hover previews, attachment export, delivery reports, anonymization, live HTML preview, and RFC 2047/MIME decoders for Pulsar and legacy Atom."
     >
     <meta property="og:url" content="https://mariozaizar.github.io/language-eml/">
     <meta property="og:image" content="https://mariozaizar.github.io/language-eml/images/social.png">
@@ -30,7 +30,7 @@
     <meta name="twitter:title" content="language-eml — Pulsar &amp; Atom">
     <meta
       name="twitter:description"
-      content="Email syntax highlighting, live HTML preview, snippets, and RFC 2047/MIME decoders for Pulsar and legacy Atom editors."
+      content="Email syntax highlighting, hover previews, attachment export, delivery reports, anonymization, live HTML preview, and RFC 2047/MIME decoders for Pulsar and legacy Atom."
     >
     <meta name="twitter:image" content="https://mariozaizar.github.io/language-eml/images/social.png">
     <link rel="stylesheet" href="styles.css">
@@ -168,8 +168,9 @@
               Feature-rich email support for <span class="accent-text">Pulsar</span>
             </h1>
             <p class="hero-lead">
-              Email syntax highlighting, live HTML preview, authoring snippets, and
-              RFC 2047/MIME decoders for Pulsar and legacy Atom editors.
+              Email syntax highlighting, rich hover previews, attachment export,
+              delivery reports, PII anonymization, live HTML preview, and RFC 2047/MIME
+              decoders for Pulsar and legacy Atom editors.
             </p>
 
             <div class="hero-actions">
@@ -263,42 +264,27 @@
             <article class="feature-card">
               <div class="feature-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+              </div>
+              <h3 class="feature-title">Rich hover previews</h3>
+              <p class="feature-desc">
+                Hover for inline Base64 PNG/JPEG/GIF images, 50-line decoded text, RFC 2047 Unicode, and Local/UTC/relative timestamps.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
                   <circle cx="12" cy="12" r="3"></circle>
                 </svg>
               </div>
               <h3 class="feature-title">Live email preview</h3>
               <p class="feature-desc">
-                Render raw email messages live in a side-by-side split pane with Ctrl+Alt+1 directly inside Pulsar.
-              </p>
-            </article>
-
-            <article class="feature-card">
-              <div class="feature-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-                  <path d="M3 3v5h5"></path>
-                  <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
-                  <path d="M16 16h5v5"></path>
-                </svg>
-              </div>
-              <h3 class="feature-title">Base64 decoding</h3>
-              <p class="feature-desc">
-                Decode MIME Base64 blocks in place with Ctrl+Alt+3 and automatic Content-Type charset detection.
-              </p>
-            </article>
-
-            <article class="feature-card">
-              <div class="feature-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <line x1="2" y1="12" x2="22" y2="12"></line>
-                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-                </svg>
-              </div>
-              <h3 class="feature-title">Quoted-Printable decoding</h3>
-              <p class="feature-desc">
-                Decode Quoted-Printable content with Ctrl+Alt+2 across UTF-8, Windows-1251, ISO-8859, and other charsets.
+                Render raw email HTML live in a sandboxed side-by-side split pane with Ctrl+Alt+1 directly inside Pulsar.
               </p>
             </article>
 
@@ -313,9 +299,50 @@
                   <path d="M14 18h6"></path>
                 </svg>
               </div>
-              <h3 class="feature-title">RFC 2047 Encoded-Words</h3>
+              <h3 class="feature-title">In-place MIME decoders</h3>
               <p class="feature-desc">
-                Convert internationalized Base64 and Q-encoded header sequences into readable Unicode with RFC 2047 whitespace collapsing.
+                Decode Base64 (Ctrl+Alt+3), Quoted-Printable (Ctrl+Alt+2), and RFC 2047 encoded-words (Ctrl+Alt+4) with automatic charset detection.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+              </div>
+              <h3 class="feature-title">Export attachments</h3>
+              <p class="feature-desc">
+                Extract Base64, Quoted-Printable, or text MIME attachments to disk with decoded, sanitized, non-clobbering filenames.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="6" y1="3" x2="6" y2="15"></line>
+                  <circle cx="18" cy="6" r="3"></circle>
+                  <circle cx="6" cy="18" r="3"></circle>
+                  <path d="M18 9a9 9 0 0 1-9 9"></path>
+                </svg>
+              </div>
+              <h3 class="feature-title">Delivery reports</h3>
+              <p class="feature-desc">
+                Parse chronological Received headers into a Markdown relay delay table, Mermaid pie chart, and horizontal flowchart.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </div>
+              <h3 class="feature-title">Anonymize emails</h3>
+              <p class="feature-desc">
+                Consistently redact personal addresses and display names across headers and body while preserving MIME structure and system roles.
               </p>
             </article>
 
@@ -328,41 +355,9 @@
                   <line x1="9" y1="15" x2="15" y2="15"></line>
                 </svg>
               </div>
-              <h3 class="feature-title">Email authoring snippets</h3>
+              <h3 class="feature-title">Snippets &amp; Pulsar/Atom</h3>
               <p class="feature-desc">
-                Scaffold Plain-Text, HTML, Multipart, and attachment email templates in seconds with built-in snippets.
-              </p>
-            </article>
-
-            <article class="feature-card">
-              <div class="feature-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-                  <path d="M6 8h.001"></path>
-                  <path d="M10 8h.001"></path>
-                  <path d="M14 8h.001"></path>
-                  <path d="M18 8h.001"></path>
-                  <path d="M8 12h.001"></path>
-                  <path d="M12 12h.001"></path>
-                  <path d="M16 12h.001"></path>
-                  <path d="M7 16h10"></path>
-                </svg>
-              </div>
-              <h3 class="feature-title">Shortcuts &amp; menus</h3>
-              <p class="feature-desc">
-                Trigger previews and decoders instantly with Ctrl+Alt+1/2/3 keymaps, context menus, or the Command Palette.
-              </p>
-            </article>
-
-            <article class="feature-card">
-              <div class="feature-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                </svg>
-              </div>
-              <h3 class="feature-title">Pulsar &amp; legacy Atom</h3>
-              <p class="feature-desc">
-                Actively maintained for Pulsar (&gt;=1.0.0) with linear-time ReDoS-safe decoders while remaining backwards-compatible with Atom.
+                Scaffold email templates with built-in snippets on Pulsar (&gt;=1.0.0) and legacy Atom using ReDoS-safe linear-time parsers.
               </p>
             </article>
           </div>
@@ -370,9 +365,9 @@
           <div class="features-more">
             <a
               class="features-more-link"
-              href="https://github.com/mariozaizar/language-eml/blob/main/docs/screenshots.md"
+              href="https://github.com/mariozaizar/language-eml/blob/main/FEATURES.md"
             >
-              <span>Explore full demos and screenshots</span>
+              <span>Explore the full feature list</span>
               <span aria-hidden="true">&rarr;</span>
             </a>
           </div>
