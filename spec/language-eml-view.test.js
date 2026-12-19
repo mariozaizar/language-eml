@@ -130,4 +130,74 @@ test('EMLView native DOM implementation (no space-pen deprecation)', async (t) =
       }
     }
   });
+
+  await t.test('emlOpener ignores filesystem paths and non-eml-preview URIs without warning', () => {
+    const Module = require('node:module');
+    const origLoad = Module._load;
+    const prevAtom = global.atom;
+    const prevDocument = global.document;
+    const warnings = [];
+
+    global.atom = {
+      notifications: {
+        addWarning(msg) {
+          warnings.push(msg);
+        },
+      },
+    };
+    global.document = {
+      createElement(tag) {
+        return {
+          tagName: tag.toUpperCase(),
+          className: '',
+          attributes: {},
+          children: [],
+          setAttribute(name, value) {
+            this.attributes[name] = value;
+          },
+          appendChild(child) {
+            this.children.push(child);
+            return child;
+          },
+          remove() {},
+        };
+      },
+    };
+
+    Module._load = function patchedLoad(request, parent, isMain) {
+      if (request === 'atom') {
+        return { CompositeDisposable: class CompositeDisposable {} };
+      }
+      return origLoad.call(this, request, parent, isMain);
+    };
+
+    try {
+      const mainPath = require.resolve('../lib/language-eml');
+      delete require.cache[mainPath];
+      const pkg = require(mainPath);
+
+      assert.strictEqual(pkg.emlOpener('/Users/test/basic_mime.eml'), undefined);
+      assert.strictEqual(pkg.emlOpener('C:\\mail\\sample.eml'), undefined);
+      assert.strictEqual(pkg.emlOpener('atom://config'), undefined);
+      assert.strictEqual(pkg.emlOpener(null), undefined);
+      assert.deepStrictEqual(warnings, [], 'Should not emit any warning for non-preview URIs');
+
+      const preview = pkg.emlOpener('eml-preview://file');
+      assert.ok(preview, 'Should return an EMLView for eml-preview:// URIs');
+      assert.strictEqual(preview.getURI(), 'eml-preview://file');
+      assert.deepStrictEqual(warnings, []);
+    } finally {
+      Module._load = origLoad;
+      if (prevAtom === undefined) {
+        delete global.atom;
+      } else {
+        global.atom = prevAtom;
+      }
+      if (prevDocument === undefined) {
+        delete global.document;
+      } else {
+        global.document = prevDocument;
+      }
+    }
+  });
 });
