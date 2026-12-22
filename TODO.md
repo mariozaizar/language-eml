@@ -1,20 +1,5 @@
 # TODO & Ideas
 
-## Syntax Highlighting (`grammars/language-eml.cson`)
-
-- [ ] Highlight authentication and security headers (`DKIM-Signature`, `ARC-Seal`, `ARC-Message-Signature`, `ARC-Authentication-Results`, `Authentication-Results`, `Received-SPF`, `DMARC`, `BIMI`)
-- [ ] Highlight custom `X-*` headers
-- [ ] Highlight structured `Received:` delivery trace clauses (`from`, `by`, `with`, `id`, `for`, timestamps, IPv4/IPv6 addresses)
-- [ ] Highlight RFC 2047 encoded-words (`=?charset?B|Q?...?=`) and RFC 2231 parameter continuations / language tags (`filename*0*=utf-8'en'...`)
-- [ ] Embed syntax highlighting for additional MIME body types:
-  - [ ] XML (`text/xml`, `application/xml`)
-  - [ ] JSON (`application/json`)
-  - [ ] Calendar invites (`text/calendar`, `.ics`)
-  - [ ] Diff / Patch (`text/x-diff`, `text/x-patch`)
-  - [ ] Nested emails (`message/rfc822`)
-  - [ ] Delivery status notifications (`message/delivery-status`)
-- [ ] Support multi-message MBOX `From ` envelope line context resets
-
 ## Navigation & Editing
 
 - [ ] Add Message Outline / Symbols support (headers, MIME parts, attachments, MBOX envelopes)

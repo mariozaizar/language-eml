@@ -97,6 +97,261 @@ test('Grammar file format detection (grammars/language-eml.cson)', async (t) => 
   });
 });
 
+function extractSingleQuotedPattern(source, label, patternPrefix) {
+  const escaped = patternPrefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp(`${escaped}\\s*'((?:[^'\\\\]|\\\\.)+)'`);
+  const match = source.match(re);
+  if (!match) {
+    throw new Error(`Could not find pattern for ${label}`);
+  }
+  const raw = match[1].replace(/\\'/g, "'").replace(/\\\\/g, '\\');
+  // Convert Oniguruma inline (?i) prefix/groups to JS RegExp flags
+  let flags = '';
+  let jsPattern = raw;
+  if (jsPattern.startsWith('^(?i)')) {
+    flags = 'i';
+    jsPattern = '^' + jsPattern.slice(5);
+  } else if (jsPattern.includes('(?i:')) {
+    flags = 'i';
+    jsPattern = jsPattern.replace(/\(\?i:/g, '(?:');
+  }
+  return new RegExp(jsPattern, flags);
+}
+
+test('Grammar syntax highlighting rules (grammars/language-eml.cson)', async (t) => {
+  await t.test('preserves backward-compatible core scopes', () => {
+    for (const scope of [
+      'text.eml.basic',
+      'text.eml.encoded',
+      'variable.header.name.eml',
+      'punctuation.separator.dictionary.key-value.colon.eml',
+      'keyword.control.boundary.eml',
+      'markup.quote.line.eml',
+      'constant.other.uuid.eml',
+      'variable.other.ipv4.eml',
+    ]) {
+      assert.ok(
+        grammarSource.includes(scope),
+        `Expected backward-compatible scope "${scope}" in grammar`
+      );
+    }
+  });
+
+  await t.test('highlights authentication and security headers', () => {
+    const authRegex = extractSingleQuotedPattern(
+      grammarSource,
+      'authHeaders',
+      'authHeaders:\n    match:'
+    );
+
+    const positive = [
+      'DKIM-Signature: v=1; a=rsa-sha256;',
+      'ARC-Seal: i=1; a=rsa-sha256;',
+      'ARC-Message-Signature: i=1; a=rsa-sha256;',
+      'ARC-Authentication-Results: i=1; mx.example.com; dkim=pass',
+      'Authentication-Results: mx.google.com; spf=pass',
+      'Received-SPF: pass (example.com)',
+      'DMARC: pass',
+      'BIMI-Location: v=BIMI1; l=https://example.com/logo.svg',
+      'X-Google-DKIM-Signature: v=1; a=rsa-sha256;',
+    ];
+    for (const line of positive) {
+      assert.ok(authRegex.test(line), `Expected authHeaders to match: ${line}`);
+    }
+
+    for (const line of ['From: alice@example.com', 'Subject: Hello', 'X-Mailer: Test']) {
+      assert.strictEqual(authRegex.test(line), false, `Did not expect authHeaders to match: ${line}`);
+    }
+  });
+
+  await t.test('highlights custom X-* headers', () => {
+    const xHeaderRegex = extractSingleQuotedPattern(
+      grammarSource,
+      'xHeaders',
+      'xHeaders:\n    match:'
+    );
+
+    for (const line of ['X-Priority: 3', 'X-Received: by 10.0.0.1', 'x-custom-trace-id: abc']) {
+      assert.ok(xHeaderRegex.test(line), `Expected xHeaders to match: ${line}`);
+    }
+    for (const line of ['From: alice@example.com', 'Content-Type: text/plain']) {
+      assert.strictEqual(xHeaderRegex.test(line), false, `Did not expect xHeaders to match: ${line}`);
+    }
+  });
+
+  await t.test('highlights structured Received: clauses, timestamps, and IPv6 literals', () => {
+    const receivedFixture = fs.readFileSync(
+      path.join(__dirname, 'fixtures/emails/headers/received_headers.eml'),
+      'utf8'
+    );
+    const idClause = extractSingleQuotedPattern(grammarSource, 'id clause', '# id <queue-id>\n        match:');
+    const fromByClause = extractSingleQuotedPattern(
+      grammarSource,
+      'from/by clause',
+      '# from / by <hostname>\n        match:'
+    );
+    const withClause = extractSingleQuotedPattern(
+      grammarSource,
+      'with clause',
+      '# with <protocol>\n        match:'
+    );
+    const timestampRegex = extractSingleQuotedPattern(
+      grammarSource,
+      'timestamps',
+      "name: 'constant.numeric.date-time.eml'\n    match:"
+    );
+    const ipv6LiteralRegex = extractSingleQuotedPattern(
+      grammarSource,
+      'ipv6 literal',
+      "name: 'variable.other.eml constant.numeric.ip-address.v6.eml'\n        match:"
+    );
+
+    assert.ok(fromByClause.test(receivedFixture), 'Expected from/by clause match in received_headers.eml');
+    assert.ok(withClause.test(receivedFixture), 'Expected with clause match in received_headers.eml');
+    assert.ok(idClause.test(receivedFixture), 'Expected id clause match in received_headers.eml');
+    assert.ok(timestampRegex.test(receivedFixture), 'Expected RFC 5322 timestamp match');
+    assert.ok(
+      ipv6LiteralRegex.test('[IPv6:2001:db8:85a3::8a2e:370:7334]'),
+      'Expected RFC 5321 [IPv6:...] literal match'
+    );
+  });
+
+  await t.test('highlights RFC 2047 encoded-words (B and Q, any charset) and RFC 2231 parameters', () => {
+    const qEncodedRegex = extractSingleQuotedPattern(
+      grammarSource,
+      'encodedWord Q',
+      "name: 'meta.encoded-word.eml keyword.control.encoded-word.eml'\n        match:"
+    );
+    const bEncodedRegex = extractSingleQuotedPattern(
+      grammarSource,
+      'encodedWord B',
+      "# B-encoding (Base64)\n        name: 'meta.encoded-word.eml keyword.control.encoded-word.eml'\n        match:"
+    );
+    const rfc2231ExtRegex = extractSingleQuotedPattern(
+      grammarSource,
+      'rfc2231 extended',
+      "name: 'meta.parameter.rfc2231.eml'\n        match:"
+    );
+    const rfc2231ContRegex = extractSingleQuotedPattern(
+      grammarSource,
+      'rfc2231 continuation',
+      '# Numbered parameter continuation (e.g. filename*0="part1"; filename*1="part2")\n        name: \'meta.parameter.rfc2231.eml\'\n        match:'
+    );
+
+    assert.ok(qEncodedRegex.test('=?ISO-8859-1?Q?Keld_J=F8rn_Simonsen?='));
+    assert.ok(qEncodedRegex.test('=?UTF-8*en?q?Hello_World?='));
+    assert.ok(bEncodedRegex.test('=?windows-1251?B?0J/RgNC40LLQtdGCLg==?='));
+    assert.ok(bEncodedRegex.test('=?UTF-8?B?5pel5pys6Kqe?='));
+    assert.ok(rfc2231ExtRegex.test("filename*0*=utf-8'en'quarterly%20report.pdf;"));
+    assert.ok(rfc2231ExtRegex.test("filename*=UTF-8''%E2%9C%93_notes.txt"));
+    assert.ok(rfc2231ContRegex.test('filename*1="part2.pdf"'));
+  });
+
+  await t.test('embeds syntax highlighting for XML, JSON, Calendar, Diff, RFC822, and DSN', () => {
+    for (const includeTarget of [
+      "include: 'text.xml'",
+      "include: 'source.json'",
+      "include: '#calendarBody'",
+      "include: 'source.diff'",
+      "include: '$self'",
+      "include: '#deliveryStatusBody'",
+    ]) {
+      assert.ok(
+        grammarSource.includes(includeTarget),
+        `Expected grammar to include ${includeTarget}`
+      );
+    }
+
+    const calBeginRegex = extractSingleQuotedPattern(
+      grammarSource,
+      'calendar BEGIN',
+      'calendarBody:\n    patterns: [\n      {\n        match:'
+    );
+    const dsnActionRegex = extractSingleQuotedPattern(
+      grammarSource,
+      'DSN Action',
+      'deliveryStatusBody:\n    patterns: [\n      {\n        match:'
+    );
+    const dsnStatusRegex = extractSingleQuotedPattern(
+      grammarSource,
+      'DSN Status',
+      "3: name: 'constant.language.dsn-action.eml'\n      }\n      {\n        match:"
+    );
+
+    assert.ok(calBeginRegex.test('BEGIN:VCALENDAR'));
+    assert.ok(calBeginRegex.test('BEGIN:VEVENT'));
+    assert.ok(dsnActionRegex.test('Action: failed'));
+    assert.ok(dsnStatusRegex.test('Status: 5.1.1'));
+  });
+
+  await t.test('supports multi-message MBOX From envelope lines and context resets', () => {
+    const mboxFixture = fs.readFileSync(
+      path.join(__dirname, 'fixtures/emails/formats/unix_mailbox.mbox'),
+      'utf8'
+    );
+    const mboxRegex = extractSingleQuotedPattern(
+      grammarSource,
+      'mboxEnvelope',
+      "name: 'meta.envelope.mbox.eml'\n    match:"
+    );
+
+    const envelopeLines = mboxFixture.split(/\r?\n/).filter((line) => mboxRegex.test(line));
+    assert.strictEqual(envelopeLines.length, 2, 'Expected 2 MBOX envelope lines in unix_mailbox.mbox');
+
+    // Verify multiline boundary/embedded end rules contain the MBOX From context-reset lookahead
+    const mboxResetMatches =
+      grammarSource.match(/From\[ \\\\t\]\+\\\\S\+\[ \\\\t\]\+\(\?:Mon\|Tue\|Wed\|Thu\|Fri\|Sat\|Sun\)/g) || [];
+    assert.ok(
+      mboxResetMatches.length >= 10,
+      `Expected MBOX From context resets across multiline rules, found ${mboxResetMatches.length}`
+    );
+  });
+
+  await t.test('new grammar regexes execute in linear time on pathological inputs (< 5ms)', () => {
+    const regexes = [
+      extractSingleQuotedPattern(grammarSource, 'authHeaders', 'authHeaders:\n    match:'),
+      extractSingleQuotedPattern(grammarSource, 'xHeaders', 'xHeaders:\n    match:'),
+      extractSingleQuotedPattern(
+        grammarSource,
+        'mboxEnvelope',
+        "name: 'meta.envelope.mbox.eml'\n    match:"
+      ),
+      extractSingleQuotedPattern(
+        grammarSource,
+        'encodedWord Q',
+        "name: 'meta.encoded-word.eml keyword.control.encoded-word.eml'\n        match:"
+      ),
+      extractSingleQuotedPattern(
+        grammarSource,
+        'rfc2231 extended',
+        "name: 'meta.parameter.rfc2231.eml'\n        match:"
+      ),
+      extractSingleQuotedPattern(
+        grammarSource,
+        'boundaryClosing',
+        "name: 'keyword.control.boundary.end.eml'\n    match:"
+      ),
+    ];
+
+    const pathologicalInputs = [
+      'X-' + 'a-'.repeat(25000) + 'no-colon',
+      'From ' + 'a'.repeat(50000) + ' Mon',
+      '=?utf-8?Q?' + 'a'.repeat(50000),
+      "filename*0*=utf-8'en'" + '%20'.repeat(15000),
+      '--' + 'b'.repeat(50000),
+    ];
+
+    for (const re of regexes) {
+      for (const input of pathologicalInputs) {
+        const start = process.hrtime.bigint();
+        re.test(input);
+        const ms = Number(process.hrtime.bigint() - start) / 1e6;
+        assert.ok(ms < 5.0, `Regex ${re} took ${ms.toFixed(3)}ms (> 5ms) on pathological input`);
+      }
+    }
+  });
+});
+
 test('Menus, keymaps, and Command Palette naming consistency', async (t) => {
   const menuSource = fs.readFileSync(
     path.join(__dirname, '../menus/language-eml.cson'),

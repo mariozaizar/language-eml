@@ -11,7 +11,10 @@ This guide documents the implemented capabilities of `language-eml` for **Pulsar
 
 ## Syntax Highlighting (`grammars/language-eml.cson`)
 
-- Highlights RFC 5322 headers, MIME multipart boundaries, Base64 payloads, Quoted-Printable sequences, IPv4/IPv6 addresses, and embedded HTML bodies (including single-part HTML emails).
+- Highlights RFC 5322 headers, authentication and security headers (`DKIM-Signature`, `ARC-*`, `Authentication-Results`, `Received-SPF`, `DMARC`, `BIMI`), custom `X-*` headers, and structured `Received:` delivery trace clauses (`from`, `by`, `via`, `with`, `id`, `for`, `tls`, RFC 5322 timestamps, parenthesized TLS comments, and IPv4/IPv6 addresses including `[IPv6:...]`).
+- Highlights RFC 2047 encoded-words (`=?charset?B|Q?...?=` across charsets with Q-encoding escapes) and RFC 2231 parameter continuations / extended language tags (`filename*0*=utf-8'en'...`).
+- Embeds syntax highlighting for MIME body types in both multipart and single-part messages (with automatic Base64 transfer-encoding override): HTML (`text/html`), XML (`text/xml`, `application/xml`, `*+xml`), JSON (`application/json`, `*+json`), Calendar invites (`text/calendar`, `.ics`), Diff / Patch (`text/x-diff`, `text/x-patch`, `application/x-patch`), nested emails (`message/rfc822`), and Delivery Status Notifications (`message/delivery-status`).
+- Supports multi-message MBOX `From ` envelope highlighting and context resets across multiline boundaries and embedded bodies.
 - Uses standard TextMate / Pulsar scope selectors compatible with both light and dark UI/syntax themes.
 
 ## Hover Previews (`lib/hover-previews.js` + `lib/hover-controller.js`)
