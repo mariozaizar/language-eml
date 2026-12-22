@@ -1,5 +1,17 @@
 # Change Log
 
+## [v1.10.0](https://github.com/mariozaizar/language-eml/tree/v1.10.0) (2026-12-21)
+[Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.9.0...v1.10.0)
+
+**Navigation & Editing:**
+
+- Add Message Outline / Symbols support (`lib/outline.js`) implementing Pulsar's `symbol.provider` (`v1.0.0`) service for `symbols-view` (`Cmd+R` / `Ctrl+R`) and the `Email: Show Message Outline` command (`language-eml:message-outline`), surfacing MBOX envelopes, Header Sections, `Message-ID` headers, MIME parts (including nested `multipart/*` and embedded `message/rfc822`), and attachments [\#67](https://github.com/mariozaizar/language-eml/pull/67) ([mariozaizar](https://github.com/mariozaizar))
+- Add cross-file `Message-ID` lookup (`lib/message-id-lookup.js`) for `In-Reply-To` and `References` headers via `Email: Go to Referenced Message-ID` (`language-eml:goto-message-id`) and `symbols-view` project symbols / Go to Declaration, searching the active MBOX file and workspace email files (`.eml`, `.msg`, `.mbx`, `.mbox`, `.mboxz`) with bounded file and byte caps [\#67](https://github.com/mariozaizar/language-eml/pull/67) ([mariozaizar](https://github.com/mariozaizar))
+- Add structural code folding (`lib/folding.js`) for header blocks, MIME parts, Base64 payload blocks, and MBOX messages via `Email: Fold Header Blocks`, `Email: Fold MIME Parts`, `Email: Fold Base64 Blocks`, and `Email: Unfold All Email Regions` commands [\#67](https://github.com/mariozaizar/language-eml/pull/67) ([mariozaizar](https://github.com/mariozaizar))
+- Add email template commands (`lib/templates.js`) under **Email > Templates** (`New Plain-Text Email`, `New HTML Email`, `New Multipart Email`) matching `vscode-email` with live RFC 5322 UTC `Date:` and `Message-ID:` headers [\#67](https://github.com/mariozaizar/language-eml/pull/67) ([mariozaizar](https://github.com/mariozaizar))
+- Add unit and linear-time ReDoS test coverage in `spec/navigation.test.js`, register `providedServices['symbol.provider']` in `package.json`, streamline `menus/language-eml.cson` (removing shortcut/UI-only items, reordering groups, renaming labels to `Preview Contents`, `Encoded-Words > Decode`, `Save Attachment`, `See Delivery Report`, and `Anonymize Email Addresses`, and renaming command IDs `language-eml:save-attachment` and `language-eml:see-delivery-report`), and update `FEATURES.md`, `README.md`, and `TODO.md` [\#67](https://github.com/mariozaizar/language-eml/pull/67) ([mariozaizar](https://github.com/mariozaizar))
+- Update light/dark Pulsar screenshots (`docs/images/light.png`, `docs/images/dark.png`), add the Pulsar app badge (`docs/images/app.png`) overlay in the bottom-right corner of the promo site hero screenshot, remove the duplicate `demo/` directory, and align `README.md` with `vscode-email` [\#67](https://github.com/mariozaizar/language-eml/pull/67) ([mariozaizar](https://github.com/mariozaizar))
+
 ## [v1.9.0](https://github.com/mariozaizar/language-eml/tree/v1.9.0) (2026-12-21)
 [Full Changelog](https://github.com/mariozaizar/language-eml/compare/v1.8.1...v1.9.0)
 

@@ -3,6 +3,13 @@
     "url": "https://github.com/mariozaizar/language-eml/issues"
   },
   "main": "./lib/language-eml",
+  "providedServices": {
+    "symbol.provider": {
+      "versions": {
+        "1.0.0": "provideSymbolProvider"
+      }
+    }
+  },
   "scripts": {
     "lint": "eslint . && bash -n scripts/*.sh",
     "test": "node --test spec/*.test.js"
@@ -49,5 +56,5 @@
     "type": "git",
     "url": "https://github.com/mariozaizar/language-eml"
   },
-  "version": "1.9.0"
+  "version": "1.10.0"
 }

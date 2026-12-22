@@ -17,6 +17,12 @@ This guide documents the implemented capabilities of `language-eml` for **Pulsar
 - Supports multi-message MBOX `From ` envelope highlighting and context resets across multiline boundaries and embedded bodies.
 - Uses standard TextMate / Pulsar scope selectors compatible with both light and dark UI/syntax themes.
 
+## Navigation & Folding (`lib/outline.js`, `lib/message-id-lookup.js`, `lib/folding.js`)
+
+- **Message Outline / Symbols** (`symbol.provider` v1.0.0 for Pulsar's `symbols-view`, plus `Email: Show Message Outline` / `language-eml:message-outline`): Provides document symbols (<kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>R</kbd>) for MBOX envelopes, Header Sections, `Message-ID` headers, MIME parts (including nested `multipart/*` and embedded `message/rfc822` messages), and attachments.
+- **Cross-File `Message-ID` Lookup** (`Email: Go to Referenced Message-ID` / `language-eml:goto-message-id`, plus `symbols-view` project symbols & Go to Declaration): Resolves `<msg-id@domain>` tokens in `In-Reply-To:` and `References:` headers across the current MBOX archive and workspace email files (`.eml`, `.msg`, `.mbx`, `.mbox`, `.mboxz`).
+- **Structural Code Folding** (`Email: Fold Header Blocks`, `Email: Fold MIME Parts`, `Email: Fold Base64 Blocks`, `Email: Unfold All Email Regions`): Folds top-level and MIME part header blocks, MIME multipart sections, and Base64 payload blocks using linear-time structural ranges.
+
 ## Hover Previews (`lib/hover-previews.js` + `lib/hover-controller.js`)
 
 Hover tooltips work out of the box using native Pulsar/Atom marker overlays (no third-party IDE packages required) and can be toggled via the **`Enable Hover Previews`** setting (`language-eml.hoverPreviewsEnabled`, enabled by default):
@@ -34,20 +40,21 @@ Hover tooltips work out of the box using native Pulsar/Atom marker overlays (no 
 
 Access email actions from the **Command Palette** (`Email: ...`), the right-click **`Email`** menu, **`Packages > Email`**, or keyboard shortcuts:
 
-- **Export Attachment to File** (`language-eml:export-attachment`): Extracts Base64, Quoted-Printable, or plain-text attachments from the active selection, contiguous Base64 block, or enclosing MIME part; decodes RFC 2047 and RFC 2231 `filename*` names, sanitizes path traversal and reserved characters, and writes to a non-clobbering destination via the save dialog.
-- **Generate Delivery Report** (`language-eml:generate-delivery-report`): Parses chronological `Received:` headers and envelope metadata (`Subject`, `From`, `To`, `Cc`, `Delivered-To`, `Date`) into a split-pane Markdown report containing a fenced `eml` header summary, a Sender → Relay → Recipient delay table (with negative clock-skew warnings), a Mermaid `pie` chart, and a horizontal Mermaid `flowchart LR`.
-- **Anonymize Emails and Names** (`language-eml:anonymize`): 2-pass identity-based redaction that consistently replaces unique email addresses and quoted, unquoted, or RFC 2047 encoded-word display names (plus standalone body mentions) while preserving CRLF/LF line endings, ID/MIME headers, MIME boundaries, Base64 payloads, and system role addresses (`noreply`, `postmaster`, `mailer-daemon`, etc.). Supports single-step Undo.
+- **Save Attachment** (`language-eml:save-attachment`): Extracts Base64, Quoted-Printable, or plain-text attachments from the active selection, contiguous Base64 block, or enclosing MIME part; decodes RFC 2047 and RFC 2231 `filename*` names, sanitizes path traversal and reserved characters, and writes to a non-clobbering destination via the save dialog.
+- **See Delivery Report** (`language-eml:see-delivery-report`): Parses chronological `Received:` headers and envelope metadata (`Subject`, `From`, `To`, `Cc`, `Delivered-To`, `Date`) into a split-pane Markdown report containing a fenced `eml` header summary, a Sender → Relay → Recipient delay table (with negative clock-skew warnings), a Mermaid `pie` chart, and a horizontal Mermaid `flowchart LR`.
+- **Anonymize Email Addresses** (`language-eml:anonymize`): 2-pass identity-based redaction that consistently replaces unique email addresses and quoted, unquoted, or RFC 2047 encoded-word display names (plus standalone body mentions) while preserving CRLF/LF line endings, ID/MIME headers, MIME boundaries, Base64 payloads, and system role addresses (`noreply`, `postmaster`, `mailer-daemon`, etc.). Supports single-step Undo.
 - **RFC 2047 Encoded-Words Decode** (`language-eml:encoded-words-decode`, <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>4</kbd>): Decodes Base64 (`B`) and Quoted-Printable (`Q`) encoded-words in place across UTF-8, Windows-1251, ISO-8859, KOI8-R, Shift-JIS, and more, collapsing adjacent linear whitespace per RFC 2047 §6.2.
 - **Quoted-Printable Decode / Encode** (`language-eml:quoted-printable-decode`, <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>2</kbd>; `language-eml:quoted-printable-encode`): Charset-aware in-place decoding (auto-detecting preceding `Content-Type` charset with UTF-8 and Windows-1251 fallbacks) and encoding.
 - **Base64 Decode / Encode** (`language-eml:base64-decode`, <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>3</kbd>; `language-eml:base64-encode`): Charset-aware in-place decoding and encoding.
 - **Context-Aware Comment Toggling** (`language-eml:toggle-comment`, <kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>/</kbd>): Toggles RFC 5322 `( ... )` comments inside top-level and MIME part header blocks and `> ` reply quotes inside message bodies.
 
-## Email Authoring Snippets
+## Email Authoring Templates & Snippets
 
-- Plain-Text email template
-- HTML email template
-- Multipart email template
-- Attachments email template
+Create new `.eml` files from **Email > Templates** or the Command Palette (`Email: New ...`) with live UTC `Date:` and `Message-ID:` headers, or expand snippets via prefix + <kbd>Tab</kbd>:
+
+- **New Plain-Text Email** (`language-eml:new-plain-text-email` / `eml-text`)
+- **New HTML Email** (`language-eml:new-html-email` / `eml-html`)
+- **New Multipart Email** (`language-eml:new-multipart-email` / `eml-mime` — `multipart/mixed` + `multipart/alternative` + Base64 attachment)
 
 ## Performance, Security & Compatibility
 
