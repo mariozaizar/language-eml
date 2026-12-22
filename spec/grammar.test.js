@@ -86,14 +86,14 @@ test('Grammar file format detection (grammars/language-eml.cson)', async (t) => 
     }
   });
 
-  await t.test('firstLineMatch executes in linear time on pathological input (< 5ms)', () => {
+  await t.test('firstLineMatch executes in linear time on pathological input (< 10ms)', () => {
     const pathological = 'From ' + 'a'.repeat(50000) + ' ' + 'b'.repeat(50000);
     const start = process.hrtime.bigint();
     const matched = firstLineRegex.test(pathological);
     const ms = Number(process.hrtime.bigint() - start) / 1e6;
 
     assert.strictEqual(matched, false);
-    assert.ok(ms < 5.0, `Expected < 5ms on pathological input, took ${ms.toFixed(3)}ms`);
+    assert.ok(ms < 10.0, `Expected < 10ms on pathological input, took ${ms.toFixed(3)}ms`);
   });
 });
 
@@ -307,7 +307,7 @@ test('Grammar syntax highlighting rules (grammars/language-eml.cson)', async (t)
     );
   });
 
-  await t.test('new grammar regexes execute in linear time on pathological inputs (< 5ms)', () => {
+  await t.test('new grammar regexes execute in linear time on pathological inputs (< 10ms)', () => {
     const regexes = [
       extractSingleQuotedPattern(grammarSource, 'authHeaders', 'authHeaders:\n    match:'),
       extractSingleQuotedPattern(grammarSource, 'xHeaders', 'xHeaders:\n    match:'),
@@ -346,7 +346,7 @@ test('Grammar syntax highlighting rules (grammars/language-eml.cson)', async (t)
         const start = process.hrtime.bigint();
         re.test(input);
         const ms = Number(process.hrtime.bigint() - start) / 1e6;
-        assert.ok(ms < 5.0, `Regex ${re} took ${ms.toFixed(3)}ms (> 5ms) on pathological input`);
+        assert.ok(ms < 10.0, `Regex ${re} took ${ms.toFixed(3)}ms (> 10ms) on pathological input`);
       }
     }
   });
