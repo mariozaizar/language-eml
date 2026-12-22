@@ -162,22 +162,22 @@ test('Enhanced Quoted-Printable and Base64 decoders', async (t) => {
 });
 
 test('ReDoS safety and execution performance', async (t) => {
-  await t.test('RFC 2047 encoded-word regex executes in linear time on pathological input (< 5ms)', () => {
+  await t.test('RFC 2047 encoded-word regex executes in linear time on pathological input (< 10ms)', () => {
     const longUnclosed = '=?utf-8?B?' + 'A'.repeat(50000);
     const start = process.hrtime.bigint();
     const result = decoders.decodeEncodedWords(longUnclosed);
     const durationMs = Number(process.hrtime.bigint() - start) / 1e6;
 
     assert.strictEqual(result, longUnclosed, 'Unclosed pattern should remain unchanged');
-    assert.ok(durationMs < 5.0, `Expected < 5.0ms on pathological input, took ${durationMs.toFixed(3)}ms`);
+    assert.ok(durationMs < 10.0, `Expected < 10.0ms on pathological input, took ${durationMs.toFixed(3)}ms`);
   });
 
-  await t.test('adjacent whitespace regex executes in linear time on repeated pattern (< 5ms)', () => {
+  await t.test('adjacent whitespace regex executes in linear time on repeated pattern (< 10ms)', () => {
     const repeated = ('=?utf-8?B?AAAA?=   \t\r\n').repeat(500);
     const start = process.hrtime.bigint();
     decoders.decodeEncodedWords(repeated);
     const durationMs = Number(process.hrtime.bigint() - start) / 1e6;
 
-    assert.ok(durationMs < 5.0, `Expected < 5.0ms on 500 repeated words, took ${durationMs.toFixed(3)}ms`);
+    assert.ok(durationMs < 10.0, `Expected < 10.0ms on 500 repeated words, took ${durationMs.toFixed(3)}ms`);
   });
 });

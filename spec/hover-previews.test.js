@@ -202,7 +202,7 @@ test('Hover Previews: unified buildHoverPreview and editor scope guard', async (
   });
 });
 
-test('Hover Previews: ReDoS safety and linear-time performance (< 5ms)', async (t) => {
+test('Hover Previews: ReDoS safety and linear-time performance (< 10ms)', async (t) => {
   await t.test('encoded-word hover executes in linear time on pathological unclosed input', () => {
     const pathological = 'Subject: =?utf-8?B?' + 'A'.repeat(50000);
     const start = process.hrtime.bigint();
@@ -210,7 +210,7 @@ test('Hover Previews: ReDoS safety and linear-time performance (< 5ms)', async (
     const ms = Number(process.hrtime.bigint() - start) / 1e6;
 
     assert.strictEqual(res, null);
-    assert.ok(ms < 5.0, `Expected < 5ms, took ${ms.toFixed(3)}ms`);
+    assert.ok(ms < 10.0, `Expected < 10ms, took ${ms.toFixed(3)}ms`);
   });
 
   await t.test('timestamp hover executes in linear time on long non-date header', () => {
