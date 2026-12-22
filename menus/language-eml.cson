@@ -1,7 +1,7 @@
 'context-menu':
   '.tree-view .file .name[data-name$=\\.eml]': [
     {
-      'label': "Preview Email",
+      'label': 'Preview Contents',
       'command': 'language-eml:email-preview'
     },
   ],
@@ -9,12 +9,26 @@
     'label': 'Email'
     'submenu': [
       {
-        'label': "Preview HTML",
+        'label': 'Preview Contents',
         'command': 'language-eml:email-preview'
       },
       {
-        'label': "Encoded-Words Decode",
-        'command': 'language-eml:encoded-words-decode'
+        'type': 'separator'
+      },
+      {
+        'label': 'Save Attachment',
+        'command': 'language-eml:save-attachment'
+      },
+      {
+        'label': 'See Delivery Report',
+        'command': 'language-eml:see-delivery-report'
+      },
+      {
+        'label': 'Anonymize Email Addresses',
+        'command': 'language-eml:anonymize'
+      },
+      {
+        'type': 'separator'
       },
       {
         'label': 'Base64',
@@ -43,23 +57,33 @@
         ]
       },
       {
+        'label': 'Encoded-Words',
+        'submenu': [
+          {
+            'label': 'Decode',
+            'command': 'language-eml:encoded-words-decode'
+          }
+        ]
+      },
+      {
         'type': 'separator'
       },
       {
-        'label': 'Export Attachment to File',
-        'command': 'language-eml:export-attachment'
-      },
-      {
-        'label': 'Generate Delivery Report',
-        'command': 'language-eml:generate-delivery-report'
-      },
-      {
-        'label': 'Anonymize Emails and Names',
-        'command': 'language-eml:anonymize'
-      },
-      {
-        'label': 'Toggle Reply Quote / Header Comment',
-        'command': 'language-eml:toggle-comment'
+        'label': 'Templates',
+        'submenu': [
+          {
+            'label': 'New Plain-Text Email',
+            'command': 'language-eml:new-plain-text-email'
+          },
+          {
+            'label': 'New HTML Email',
+            'command': 'language-eml:new-html-email'
+          },
+          {
+            'label': 'New Multipart Email',
+            'command': 'language-eml:new-multipart-email'
+          }
+        ]
       }
     ]
   ]
@@ -71,12 +95,26 @@
       'label': 'Email'
       'submenu': [
         {
-          'label': 'Preview HTML',
+          'label': 'Preview Contents',
           'command': 'language-eml:email-preview'
         },
         {
-          'label': "Encoded-Words Decode",
-          'command': 'language-eml:encoded-words-decode'
+          'type': 'separator'
+        },
+        {
+          'label': 'Save Attachment',
+          'command': 'language-eml:save-attachment'
+        },
+        {
+          'label': 'See Delivery Report',
+          'command': 'language-eml:see-delivery-report'
+        },
+        {
+          'label': 'Anonymize Email Addresses',
+          'command': 'language-eml:anonymize'
+        },
+        {
+          'type': 'separator'
         },
         {
           'label': 'Base64',
@@ -105,23 +143,33 @@
           ]
         },
         {
+          'label': 'Encoded-Words',
+          'submenu': [
+            {
+              'label': 'Decode',
+              'command': 'language-eml:encoded-words-decode'
+            }
+          ]
+        },
+        {
           'type': 'separator'
         },
         {
-          'label': 'Export Attachment to File',
-          'command': 'language-eml:export-attachment'
-        },
-        {
-          'label': 'Generate Delivery Report',
-          'command': 'language-eml:generate-delivery-report'
-        },
-        {
-          'label': 'Anonymize Emails and Names',
-          'command': 'language-eml:anonymize'
-        },
-        {
-          'label': 'Toggle Reply Quote / Header Comment',
-          'command': 'language-eml:toggle-comment'
+          'label': 'Templates',
+          'submenu': [
+            {
+              'label': 'New Plain-Text Email',
+              'command': 'language-eml:new-plain-text-email'
+            },
+            {
+              'label': 'New HTML Email',
+              'command': 'language-eml:new-html-email'
+            },
+            {
+              'label': 'New Multipart Email',
+              'command': 'language-eml:new-multipart-email'
+            }
+          ]
         }
       ]
     ]

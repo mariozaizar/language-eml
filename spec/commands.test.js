@@ -11,7 +11,7 @@ const attachments = require('../lib/attachments');
 const deliveryReport = require('../lib/delivery-report');
 const anonymizer = require('../lib/anonymizer');
 
-test('Attachment extraction and export (language-eml:export-attachment)', async (t) => {
+test('Attachment extraction and export (language-eml:save-attachment)', async (t) => {
   await t.test('extracts Base64 attachment when cursor is inside MIME part', () => {
     const eml = [
       'From: alice@example.com',
@@ -130,7 +130,7 @@ test('Attachment extraction and export (language-eml:export-attachment)', async 
   });
 });
 
-test('Delivery Report generation (language-eml:generate-delivery-report)', async (t) => {
+test('Delivery Report generation (language-eml:see-delivery-report)', async (t) => {
   const sampleEmail = [
     'Delivered-To: recipient@example.org',
     'Received: from mx2.example.org ([198.51.100.2])',

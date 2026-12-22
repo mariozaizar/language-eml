@@ -440,6 +440,7 @@ a {
 }
 
 .screenshot-trigger {
+  position: relative;
   display: block;
   width: 100%;
   padding: 0;
@@ -457,6 +458,16 @@ a {
 .screenshot {
   width: 100%;
   height: auto;
+}
+
+.screenshot-app-badge {
+  position: absolute;
+  right: -5%;
+  bottom: -5%;
+  width: clamp(128px, 12vw, 152px);
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.35));
 }
 
 /* Full-resolution screenshot lightbox */
