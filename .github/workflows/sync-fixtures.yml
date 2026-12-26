@@ -65,12 +65,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: 'npm'
 
       - name: Install dependencies and validate synced fixtures
         if: steps.diff.outputs.changed == 'true'
         run: |
-          npm ci
+          npm install
           npm test
 
       - name: Open or update Pull Request
