@@ -69,6 +69,10 @@ In your editor, open the Command Palette (<kbd>Cmd</kbd>/<kbd>Ctrl</kbd> + <kbd>
 4. Fill out the checklist in the [Pull Request Template](.github/PULL_REQUEST_TEMPLATE.md).
 5. Attach **before / after screenshots** illustrating any visual changes in highlighting or previewing.
 
+## AI Contribution Policy
+
+AI-assisted contributions are welcome when backed by human review, local verification, and human communication; unattended automated pull requests are not permitted. See [AI_POLICY.md](AI_POLICY.md) and [AGENTS.md](AGENTS.md) for details.
+
 ### Pull Request Lifecycle & Review Strategy
 
 - **External Contributors**: You can focus purely on code and tests — you do not need to manually update `CHANGELOG.md` or manage version tags in your PR. Maintainers will handle changelog curation and release versioning upon merge.
